@@ -907,14 +907,14 @@ const Game = {
     // Корабль с палубой: вода идёт через люки и порты, а не через весь борт — приток не больше maxInflow трюма в секунду
     s.inflow = Math.min(inflow * F.inflowRate, s.holdArea * F.maxInflow);
     s.water += s.inflow * dt;
-    // Пробоины от осколков: каждая льёт leak.inflow трюма в секунду, команда заделывает (× доля команды)
+    // Пробоины от осколков: каждая льёт leak.inflow трюма в секунду, команда заделывает (× доля команды).
+    // Команда либо заделывает пробоины, либо откачивает воду — пробоины первыми, откачка только без них
     if (s.alive && s.leaks.length) {
       const L = F.leak;
       s.water += s.holdArea * L.inflow * s.leaks.length * dt;
       for (const h of s.leaks) h.left -= dt * s.crew;
       s.leaks = s.leaks.filter(h => h.left > 0);
-    }
-    if (s.alive) s.water -= s.holdArea * F.pumpFraction * s.crew * dt; // откачивает оставшаяся команда
+    } else if (s.alive) s.water -= s.holdArea * F.pumpFraction * s.crew * dt; // откачивает оставшаяся команда
     s.water = Math.max(0, Math.min(s.holdArea, s.water));
 
     const poly = s.hold.map(v => hull.getWorldPoint(V(v.x, v.y)));
