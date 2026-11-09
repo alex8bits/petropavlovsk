@@ -96,11 +96,11 @@ const Game = {
   },
 
   // Тонкие цели (мачта, пушки): ядро задевает их лишь с вероятностью *HitChance. Решение принимается
-  // один раз для пары «ядро — цель» и держится, пока ядро пролетает сквозь неё (у мачты — все бруски).
+  // один раз для пары «ядро — цель» и держится, пока ядро пролетает сквозь неё (у мачты — все три секции одной мачты).
   passesThin(ball, ud) {
     if (!ud) return false;
     let key, chance;
-    if (ud.kind === 'brick' && ud.tag === 'mast') { key = ud.owner; chance = CFG.ships.mastHitChance; }
+    if (ud.kind === 'brick' && ud.tag === 'mast') { key = ud.mast; chance = CFG.ships.mastHitChance; }
     else if (ud.kind === 'shipGun') { key = ud; chance = CFG.ships.gunHitChance; }
     else if (ud.kind === 'fortGun') { key = ud; chance = CFG.fortGuns.hitChance; }
     else return false;
@@ -181,14 +181,17 @@ const Game = {
         Particles.debris(x, y, CFG.brick.wood.color, 8);
         if (target.hp <= 0) this.breakWheel(target, x, y);
       } else if (target.kind === 'hull' && target.alive) {
-        target.hp -= energy * CFG.ships.damagePerJoule * ball.B.hullDamage;
+        const dmg = energy * CFG.ships.damagePerJoule * ball.B.hullDamage;
+        target.hp -= dmg;
+        this.loseCrew(target, dmg, 'hit');
         // Пробоина — один бросок на взрыв и корабль: решает первый осколок, попавший в корпус
         if (ball.B.shard && ball.burst && !ball.burst.rolled.has(target)) {
           ball.burst.rolled.add(target);
           if (Math.random() < CFG.flood.leak.chance) this.holeHull(target, x, y);
         }
         this.shockwave(x, y, energy * 0.7);
-        Particles.debris(x, y, CFG.brick.wood.color, 10);
+        Particles.debris(x, y, CFG.brick.wood.color, 5);
+        Particles.splinters(x, y, energy);
         if (target.hp <= 0) this.killShip(target);
       } else if (target.kind === 'fortGun' && target.alive && ball.owner !== 'player') {
         this.destroyFortGun(target);
@@ -223,13 +226,14 @@ const Game = {
     let hurt = false;
     for (const s of this.ships) {
       if (!s.alive) continue;
-      // Расстояние — до корпуса (в трюме — 0) или ближайшей доски надстройки
+      // Расстояние — до корпуса (в трюме — 0) или ближайшей доски корабля (мачты, декор)
       let d = this.distToBody(s.hull, x, y);
       for (const b of s.bricks) if (b.alive && d > 0) d = Math.min(d, this.distToBody(b.body, x, y));
       const k = share(d);
       if (k <= 0) continue;
       hurt = true;
       s.hp -= X.hull * k;
+      this.loseCrew(s, X.hull * k, 'blast');
       // Пушки и колесо: осколки по каждой в радиусе
       const parts = s.cannons.filter(g => g.alive).map(g => ({ g, p: Entities.cannonWorld(s, g), kill: () => this.destroyShipGun(g, x, y) }));
       if (s.wheel && s.wheel.alive) parts.push({ g: s.wheel, p: s.hull.getWorldPoint(V(s.wheel.local.x, s.wheel.local.y)), kill: () => this.breakWheel(s.wheel, x, y) });
@@ -434,7 +438,9 @@ const Game = {
       if (s.alive) {
         f.power = Math.min(1, f.power + (F.growth - F.extinguish * s.crew) * dt);
         if (f.power <= 0) continue;
-        s.hp -= F.burnDps * f.power * dt;
+        const burn = F.burnDps * f.power * dt;
+        s.hp -= burn;
+        this.loseCrew(s, burn, 'fire');
         for (const b of s.bricks) {
           if (!b.alive) continue;
           const bp = b.body.getPosition();
@@ -457,9 +463,9 @@ const Game = {
 
   // Доля скорости корабля с учётом повреждений движителей
   speedFactor(s) {
-    if (!s.wheel) return s.mastBroken ? CFG.ships.mastBrokenSpeed : 1;
-    const lost = (s.mastBroken ? 1 : 0) + (s.wheel.alive ? 0 : 1);
-    return 1 - lost * CFG.ships.propulsionLoss;
+    const C = CFG.ships;
+    if (!s.wheel) return C.mastBrokenSpeed + (1 - C.mastBrokenSpeed) * s.sailFrac;
+    return 1 - C.propulsionLoss * ((1 - s.sailFrac) + (s.wheel.alive ? 0 : 1));
   },
 
   // Время перезарядки корабельной пушки — середина интервала fireDelay
@@ -842,24 +848,40 @@ const Game = {
     }
   },
 
-  // Доска надстройки потеряна: уничтожена или сбита со своего места на корпусе
+  // Доска щита или декора потеряна: уничтожена или сбита со своего места на корпусе
   brickLost(s, b) {
     if (!b.alive) return true;
     const l = s.hull.getLocalPoint(b.body.getPosition());
     return Math.hypot(l.x - b.localHome.x, l.y - b.localHome.y) > CFG.ships.lostOffset;
   },
 
-  // Мачта ломается навсегда, если уничтожен хоть один брусок или порвано хоть одно крепление
-  // (по смещению не смотрим: высокая мачта пружинит на волне). Команда — по доскам рубки.
+  // Урон корпусу dmg HP убивает людей: в среднем menMax × dmg / maxHp × crewLoss[source],
+  // дробная часть — с её вероятностью (у частого мелкого урона от огня люди гибнут по одному)
+  loseCrew(ship, dmg, source) {
+    if (!ship.menMax || !ship.alive || !(dmg > 0)) return;
+    const e = ship.menMax * dmg / ship.maxHp * CFG.ships.crewLoss[source];
+    let n = Math.floor(e);
+    if (Math.random() < e - n) n++;
+    if (n > 0) ship.men = Math.max(0, ship.men - n);
+  },
+
+  // Секция мачты потеряна, если уничтожена или порвана её сварка вниз; всё выше неё падает.
+  // Команда — по доле живых людей.
   updateShipDamage(s) {
-    if (!s.mastBroken && s.mastBricks.some(b => !b.alive || b.joints.size < b.initJoints)) {
-      s.mastBroken = true;
-      Sound.event('crash', { x: s.hull.getPosition().x });
+    for (const M of s.masts) {
+      let lost = 3;
+      for (let j = 0; j < 3; j++) {
+        const sec = M.sections[j];
+        if (!sec.alive || !sec.downJoint || sec.downJoint.getUserData().broken) { lost = j; break; }
+      }
+      if (lost < M.lostFrom) {
+        M.lostFrom = lost;
+        Sound.event('crash', { x: s.hull.getPosition().x });
+      }
     }
-    const total = s.cabinBricks.length;
-    const intact = s.cabinBricks.filter(b => !this.brickLost(s, b)).length;
-    const C = CFG.ships.crewMin; // без рубки работают уцелевшие с палубы: доля команды не ниже crewMin
-    s.crew = total ? C + (1 - C) * intact / total : 1;
+    s.sailFrac = s.masts.length ? s.masts.reduce((a, M) => a + M.lostFrom, 0) / (3 * s.masts.length) : 1;
+    const C = CFG.ships.crewMin;
+    s.crew = s.menMax ? C + (1 - C) * s.men / s.menMax : 1;
   },
 
   // Осколок пробил борт: вода идёт в трюм, пока команда не заделает (место пробоины не моделируем)

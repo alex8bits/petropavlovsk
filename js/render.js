@@ -153,6 +153,9 @@ const Render = {
     grass: { soil: '#9c8a62', grass: '#5d8c3e', layer: 'rgba(80, 65, 40, 0.35)' },
   },
 
+  // Окраска корпусов — до сверки с источниками прежняя
+  shipColors: { hull: '#6e4526', hullDead: '#4b3220', trim: '#c8a24a', port: '#1d120a', window: '#e8d9a0' },
+
   drawGround() {
     const ctx = this.ctx, S = CFG.shore, W = CFG.water;
     const C = this.groundColors[S.kind] || this.groundColors.sand;
@@ -242,6 +245,64 @@ const Render = {
       if (dmg > 0.55) { ctx.moveTo(w * 0.35, -h / 2); ctx.lineTo(w * 0.1, h * 0.1); ctx.lineTo(w * 0.3, h / 2); }
       ctx.stroke();
     }
+    ctx.restore();
+  },
+
+  // Рея у верха секции мачты и свёрнутый под ней парус (падают вместе с секцией)
+  drawYard(b, K) {
+    const ctx = this.ctx, s = this.s;
+    const p = b.body.getPosition(), a = b.body.getAngle();
+    const len = (1.5 - 0.35 * (b.section || 0)) * K * s;
+    ctx.save();
+    ctx.translate(this.X(p.x), this.Y(p.y));
+    ctx.rotate(-a);
+    const top = -b.h * s / 2;
+    ctx.fillStyle = '#d8cfb8';
+    ctx.fillRect(-len * 0.45, top, len * 0.9, 0.06 * s);
+    ctx.strokeStyle = '#3a2a18';
+    ctx.lineWidth = Math.max(1, 0.05 * s);
+    ctx.beginPath(); ctx.moveTo(-len / 2, top); ctx.lineTo(len / 2, top); ctx.stroke();
+    ctx.restore();
+  },
+
+  // Шлюпка на борту: трапеция шире сверху, светлая планка по борту; урон — затемнение
+  drawBoat(b) {
+    const ctx = this.ctx, s = this.s;
+    const p = b.body.getPosition(), a = b.body.getAngle();
+    const dmg = 1 - b.hp / b.maxHp;
+    const w = b.w * s, h = b.h * s;
+    ctx.save();
+    ctx.translate(this.X(p.x), this.Y(p.y));
+    ctx.rotate(-a);
+    ctx.beginPath();
+    ctx.moveTo(-w / 2, -h / 2); ctx.lineTo(w / 2, -h / 2); ctx.lineTo(0.35 * w, h / 2); ctx.lineTo(-0.35 * w, h / 2);
+    ctx.closePath();
+    ctx.fillStyle = '#8a5a32'; ctx.fill();
+    ctx.fillStyle = `rgba(0,0,0,${dmg * 0.45})`; ctx.fill();
+    ctx.fillStyle = this.shipColors.trim;
+    ctx.fillRect(-w / 2, -h / 2, w, Math.max(1, 0.04 * s));
+    ctx.strokeStyle = 'rgba(40, 30, 20, 0.55)';
+    ctx.lineWidth = Math.max(1, s * 0.03);
+    ctx.stroke();
+    ctx.restore();
+  },
+
+  // Бушприт: у корпуса (справа) полная высота доски, к носу — половина
+  drawBowsprit(b) {
+    const ctx = this.ctx, s = this.s;
+    const p = b.body.getPosition(), a = b.body.getAngle();
+    const dmg = 1 - b.hp / b.maxHp;
+    const w = b.w * s, h = b.h * s;
+    ctx.save();
+    ctx.translate(this.X(p.x), this.Y(p.y));
+    ctx.rotate(-a);
+    ctx.beginPath();
+    ctx.moveTo(-w / 2, -h / 4); ctx.lineTo(w / 2, -h / 2); ctx.lineTo(w / 2, h / 2); ctx.lineTo(-w / 2, h / 4);
+    ctx.closePath();
+    ctx.fillStyle = this.rgb(b.material.color, b.shade * (1 - dmg * 0.45)); ctx.fill();
+    ctx.strokeStyle = 'rgba(40, 30, 20, 0.55)';
+    ctx.lineWidth = Math.max(1, s * 0.03);
+    ctx.stroke();
     ctx.restore();
   },
 
@@ -421,14 +482,19 @@ const Render = {
     ctx.save();
     ctx.translate(this.X(p.x), this.Y(p.y));
     ctx.rotate(-a);
-    ctx.fillStyle = sh.alive ? '#6e4526' : '#4b3220';
+    const C = this.shipColors, K = sh.T.scale;
+    const hh = sh.verts[2].y, hw = sh.verts[2].x, bw = sh.verts[1].x;
+    // Силуэт: киль, транец, борт с седловатостью (ют и бак приподняты), скруглённый форштевень
+    ctx.fillStyle = sh.alive ? C.hull : C.hullDead;
     ctx.beginPath();
-    sh.verts.forEach((v, i) => i ? ctx.lineTo(v.x * s, -v.y * s) : ctx.moveTo(v.x * s, -v.y * s));
+    ctx.moveTo(-bw * s, hh * s); ctx.lineTo(bw * s, hh * s);
+    ctx.lineTo(hw * s, -(hh + 0.15 * K) * s);
+    ctx.quadraticCurveTo(0, -(hh - 0.08 * K) * s, -hw * s, -(hh + 0.12 * K) * s);
+    ctx.quadraticCurveTo((-hw - 0.1 * K) * s, hh * 0.2 * s, -bw * s, hh * s);
     ctx.closePath(); ctx.fill();
     // Доски обшивки
     ctx.strokeStyle = 'rgba(30,18,8,0.5)';
     ctx.lineWidth = Math.max(1, 0.03 * s);
-    const hh = sh.verts[2].y;
     for (let k = 1; k < 4; k++) {
       const y = -hh + (2 * hh) * k / 4;
       const t = (y + hh) / (2 * hh);
@@ -449,12 +515,58 @@ const Render = {
       ctx.beginPath(); ctx.moveTo(x * s, -hh * s); ctx.lineTo(x * 0.85 * s, -y1 * s); ctx.stroke();
     }
     // Планширь — только по верху бортов
-    ctx.fillStyle = '#c8a24a';
+    ctx.fillStyle = C.trim;
     ctx.fillRect(-W(hh) * s, -hh * s, t * s, 0.1 * s);
     ctx.fillRect((W(hh) - t) * s, -hh * s, t * s, 0.1 * s);
+    // Детали корпуса (у мёртвого корабля — темнее)
+    // у плота-мишени — только контур корпуса
+    if (!sh.T.shieldCols) {
+      ctx.save();
+      if (!sh.alive) ctx.globalAlpha = 0.7;
+      // Полоса портов с квадратными портами
+      const py0 = hh - 0.38 * K, py1 = hh - 0.22 * K, pHalf = W((py0 + py1) / 2) - 0.1 * K;
+      ctx.fillStyle = C.trim;
+      ctx.fillRect(-pHalf * s, -py1 * s, 2 * pHalf * s, (py1 - py0) * s);
+      ctx.fillStyle = C.port;
+      const pw = 0.12 * K, pStep = 0.5 * K, pCount = Math.max(1, Math.floor(2 * pHalf / pStep));
+      for (let i = 0; i < pCount; i++) {
+        const cx = (i - (pCount - 1) / 2) * pStep, cy = (py0 + py1) / 2;
+        ctx.fillRect((cx - pw / 2) * s, -(cy + pw / 2) * s, pw * s, pw * s);
+      }
+      // Бак и ют: фальшборт по линии седловатости, светлее корпуса, сверху полоса trim
+      const sheer = x => {
+        const u = (1 - x / hw) / 2, v = 1 - u;
+        return v * v * (hh + 0.15 * K) + 2 * u * v * (hh - 0.08 * K) + u * u * (hh + 0.12 * K);
+      };
+      const rail = (x0, x1) => {
+        const n = 6;
+        ctx.beginPath(); ctx.moveTo(x0 * s, -hh * s);
+        for (let i = 0; i <= n; i++) { const x = x0 + (x1 - x0) * i / n; ctx.lineTo(x * s, -sheer(x) * s); }
+        ctx.lineTo(x1 * s, -hh * s); ctx.closePath();
+        ctx.fillStyle = sh.alive ? C.hull : C.hullDead; ctx.fill();
+        ctx.fillStyle = 'rgba(255,255,255,0.15)'; ctx.fill();
+        ctx.strokeStyle = C.trim; ctx.lineWidth = Math.max(1, 0.03 * K * s);
+        ctx.beginPath();
+        for (let i = 0; i <= n; i++) { const x = x0 + (x1 - x0) * i / n; i ? ctx.lineTo(x * s, -sheer(x) * s) : ctx.moveTo(x * s, -sheer(x) * s); }
+        ctx.stroke();
+      };
+      rail(-hw, -hw + 0.9 * K);
+      rail(hw - 1.2 * K, hw);
+      // Кормовые окна под ютом
+      ctx.fillStyle = C.window;
+      for (let i = 0; i < 2; i++) ctx.fillRect((hw - 0.3 * K - i * 0.2 * K) * s, -(hh - 0.14 * K + 0.1 * K) * s, 0.12 * K * s, 0.1 * K * s);
+      // Руль у кормовой кромки днища
+      const ry = -hh + 0.5 * K, rx = W(ry);
+      ctx.fillStyle = C.port;
+      ctx.beginPath();
+      ctx.moveTo(bw * s, hh * s); ctx.lineTo((bw - 0.12 * K) * s, hh * s);
+      ctx.lineTo((rx - 0.1 * K) * s, -ry * s); ctx.lineTo(rx * s, -ry * s);
+      ctx.closePath(); ctx.fill();
+      ctx.restore();
+    }
     // Пробоины
     const dmg = 1 - sh.hp / sh.maxHp;
-    ctx.fillStyle = '#1d120a';
+    ctx.fillStyle = C.port;
     const holes = Math.floor(dmg * 6);
     for (let i = 0; i < holes; i++) {
       const hx = Math.sin(i * 12.9898 + sh.maxHp) * sh.verts[1].x * 0.8;
@@ -495,7 +607,15 @@ const Render = {
     }
 
     if (sh.T.funnel) this.drawFunnel(sh);
-    for (const b of sh.bricks) if (b.alive) this.drawBrick(b);
+    for (const b of sh.bricks) {
+      if (!b.alive) continue;
+      if (b.decor === 'boat') this.drawBoat(b);
+      else if (b.decor === 'bowsprit') this.drawBowsprit(b);
+      else {
+        this.drawBrick(b);
+        if (b.tag === 'mast') this.drawYard(b, K);
+      }
+    }
     if (sh.wheel) this.drawWheel(sh);
 
     // Очаги пожара: зарево на корпусе
@@ -510,8 +630,8 @@ const Render = {
       ctx.beginPath(); ctx.arc(this.X(w.x), this.Y(w.y), r, 0, Math.PI * 2); ctx.fill();
     }
 
-    // Флаг (британский или французский) на топе мачты: держится за верхний брусок и падает вместе с ним
-    const top = sh.mastBricks[sh.mastBricks.length - 1];
+    // Флаг (британский или французский) на топе самой высокой мачты: держится за верхнюю секцию и падает вместе с ней
+    const fm = sh.flagMast, top = fm && fm.sections[2];
     if (top && top.alive) {
       const k = sh.T.scale, ang = top.body.getAngle();
       const tp = top.body.getWorldPoint(V(top.w / 2, top.h / 2));
@@ -563,6 +683,12 @@ const Render = {
       const bx = this.X(p.x - 1.5), by = this.Y(p.y + 4.6 * sh.T.scale);
       ctx.fillStyle = 'rgba(0,0,0,0.5)'; ctx.fillRect(bx, by, 3 * s, 0.22 * s);
       ctx.fillStyle = '#e05040'; ctx.fillRect(bx, by, 3 * s * sh.hp / sh.maxHp, 0.22 * s);
+    }
+    // Полоса команды (доля живых людей)
+    if (sh.alive && sh.menMax && sh.men < sh.menMax) {
+      const bx = this.X(p.x - 1.5), by = this.Y(p.y + 4.6 * sh.T.scale) - 0.2 * s;
+      ctx.fillStyle = 'rgba(0,0,0,0.5)'; ctx.fillRect(bx, by, 3 * s, 0.12 * s);
+      ctx.fillStyle = '#e8dcb8'; ctx.fillRect(bx, by, 3 * s * sh.men / sh.menMax, 0.12 * s);
     }
   },
 
@@ -675,7 +801,7 @@ const Render = {
     const ctx = this.ctx, s = this.s;
     for (const p of Particles.list) {
       // 'pour' (вода, затекающая в трюм) рисуется под слоем моря: ниже поверхности её не видно
-      const isFront = p.type === 'smoke' || p.type === 'drop' || p.type === 'flame';
+      const isFront = p.type === 'smoke' || p.type === 'drop' || p.type === 'flame' || (p.type === 'splinter' && p.float);
       if (isFront !== front) continue;
       const a = Math.max(0, p.life / p.max);
       if (p.type === 'flame') {
@@ -685,6 +811,12 @@ const Render = {
       } else if (p.type === 'smoke') {
         ctx.fillStyle = this.rgb(p.color, 1, a * 0.5);
         ctx.beginPath(); ctx.arc(this.X(p.x), this.Y(p.y), p.size * s, 0, Math.PI * 2); ctx.fill();
+      } else if (p.type === 'splinter') {
+        // Щепка — повёрнутая планка
+        ctx.save(); ctx.translate(this.X(p.x), this.Y(p.y)); ctx.rotate(-p.rot);
+        ctx.fillStyle = this.rgb(p.color, 1, Math.min(1, a * 2));
+        const L = p.size * 2.5 * s, T = Math.max(1, p.size * 0.6 * s);
+        ctx.fillRect(-L / 2, -T / 2, L, T); ctx.restore();
       } else {
         ctx.fillStyle = this.rgb(p.color, 1, Math.min(1, a * 1.5));
         const sz = p.size * s;

@@ -192,14 +192,32 @@ const Entities = {
     // Доски масштабируются вместе с кораблём
     const bw_ = m.w * s, bh_ = m.h * s;
     const deck = hh + bh_ / 2;
-    // Рубка — на корме; у учебного щита (cabinCenter) — посередине плота
-    const cabinX0 = T.cabinCenter ? -T.cabinCols * bw_ / 2 : hw - 0.4 * s - T.cabinCols * bw_;
-    for (let r = 0; r < T.cabinRows; r++) {
-      for (let c = 0; c < T.cabinCols; c++) rects.push({ x: cabinX0 + bw_ * (c + 0.5), y: deck + r * bh_, w: bw_, h: bh_, tag: 'cabin' });
+    // Щит учебной мишени — посередине плота
+    if (T.shieldCols) {
+      const x0 = -T.shieldCols * bw_ / 2;
+      for (let r = 0; r < T.shieldRows; r++) {
+        for (let c = 0; c < T.shieldCols; c++) rects.push({ x: x0 + bw_ * (c + 0.5), y: deck + r * bh_, w: bw_, h: bh_, tag: 'shield' });
+      }
     }
-    // Мачта из узких брусков
-    const mh = 0.6 * s;
-    for (let r = 0; r < T.mastHeight; r++) rects.push({ x: T.mastX * s, y: hh + mh / 2 + r * mh, w: 0.22 * s, h: mh, tag: 'mast' });
+    // Мачты: три тонкие секции друг на друге (нижняя мачта, стеньга, брам-стеньга), каждая приварена к нижней
+    const C = CFG.ships;
+    T.masts.forEach((M, mi) => {
+      let y0 = hh, prev = -1;
+      for (let j = 0; j < 3; j++) {
+        const hj = M.h * s * C.mastSections[j];
+        rects.push({ x: M.x * s, y: y0 + hj / 2, w: C.mastWidth[j] * s, h: hj, tag: 'mast', mastIndex: mi, section: j,
+          weld: prev >= 0 ? [prev] : undefined });
+        prev = rects.length - 1;
+        y0 += hj;
+      }
+    });
+    // Декор: бушприт, кормовой фальшборт, шлюпка — разрушаемые доски на борту
+    const decorRects = {
+      bowsprit: { x: -hw - 0.55 * s, y: hh + 0.06 * s, w: 1.3 * s, h: 0.12 * s },
+      taffrail: { x: hw - 0.12 * s, y: hh + 0.2 * s, w: 0.18 * s, h: 0.4 * s },
+      boat: { x: hw - 1.1 * s, y: hh + 0.14 * s, w: 0.9 * s, h: 0.28 * s },
+    };
+    for (const key of T.decor) rects.push({ ...decorRects[key], tag: 'decor', decor: key });
     // Фальшборт у носовой пушки
     if (T.cannons.length) rects.push({ x: Math.min(...T.cannons) * s - 0.75 * s, y: deck, w: 0.3 * s, h: bh_, tag: 'bulwark' });
 
@@ -207,11 +225,28 @@ const Entities = {
       rects, material: m, frame: hull, anchorBody: hull,
       onBase: r => Math.abs(r.y - r.h / 2 - hh) < 0.01, owner: ship,
     });
-    ship.mastBricks = ship.bricks.filter(b => b.tag === 'mast');
-    for (const b of ship.mastBricks) b.initJoints = b.joints.size; // для проверки, цела ли мачта
-    ship.cabinBricks = ship.bricks.filter(b => b.tag === 'cabin');
-    ship.mastBroken = false;
-    ship.crew = 1; // доля команды: от неё зависят откачка воды и ремонт пушек
+    // Мачты: секции и сустав каждой вниз (к нижней секции, у нижней — к корпусу)
+    ship.masts = T.masts.map(M => ({ h: M.h, sections: [], lostFrom: 3 }));
+    rects.forEach((r, i) => {
+      const b = ship.bricks[i];
+      if (r.decor) b.decor = r.decor;
+      if (r.tag !== 'mast') return;
+      const mast = ship.masts[r.mastIndex];
+      b.mast = mast; b.section = r.section;
+      mast.sections[r.section] = b;
+      const below = r.section > 0 ? mast.sections[r.section - 1] : null;
+      for (const j of b.joints) {
+        const d = j.getUserData();
+        if (below ? (d.a === below || d.b === below) : (d.b === null && d.a === b)) { b.downJoint = j; break; }
+      }
+    });
+    // Флаг — на самой высокой мачте
+    ship.flagMast = ship.masts.reduce((best, M) => (!best || M.h > best.h ? M : best), null);
+    ship.sailFrac = 1;
+    // Люди: от доли живых — скорость работ команды
+    ship.menMax = T.crew || 0;
+    ship.men = ship.menMax;
+    ship.crew = 1;
 
     // Балласт: смещаем центр масс корпуса вниз и так, чтобы уравновесить надстройку
     let bm = 0, bx = 0;
@@ -288,6 +323,21 @@ const Particles = {
         size: 0.2 + Math.random() * 0.3, life: 0.8 + Math.random() * 0.6, max: 1.4, color: [180, 170, 155] });
     }
   },
+  // Щепа от удара в корпус: часть плавает на волне, часть тонет
+  splinters(x, y, energy) {
+    const S = CFG.splinters;
+    let alive = 0;
+    for (const p of this.list) if (p.type === 'splinter') alive++;
+    const n = Math.min(6, 2 + Math.floor(energy / 150), S.max - alive);
+    for (let i = 0; i < n; i++) {
+      const float = Math.random() < S.floatShare, life = S.life[0] + Math.random() * (S.life[1] - S.life[0]);
+      const k = 0.8 + Math.random() * 0.4, w = CFG.brick.wood.color;
+      this.spawn({ type: 'splinter', float, x, y, vx: (Math.random() - 0.5) * 6, vy: 1 + Math.random() * 4,
+        size: 0.06 + Math.random() * 0.08, rot: Math.random() * 6, spin: (Math.random() - 0.5) * 16,
+        drift: (Math.random() - 0.5) * 0.4, life, max: life,
+        color: float ? [w[0] * k, w[1] * k, w[2] * k] : [62, 50, 38] });
+    }
+  },
   // Подводный взрыв бомбы на глубине depth под поверхностью y: столб воды и пена — выше и шире, чем от падения ядра
   waterBlast(x, y, depth) {
     const k = Math.max(0.5, 1 - depth / 3); // чем глубже, тем ниже столб
@@ -321,8 +371,27 @@ const Particles = {
         life: 1.6 + Math.random() * 1.2, max: 2.8, color: [75, 70, 64] });
     }
   },
+  // Щепа на воде: плавучая держится на поверхности и сносится, тяжёлая тонет. true — частица уже обновлена
+  updateSplinter(p, dt) {
+    const surf = Physics.waterY(p.x);
+    if (!p.wet && p.y > surf) { p.rot += p.spin * dt; return false; } // ещё летит — общая физика
+    if (!p.wet) { p.wet = true; p.vx *= 0.2; p.vy = 0; p.spin = 0; }
+    p.life -= dt;
+    if (p.float) {
+      p.x += (p.vx + p.drift) * dt; p.vx *= 0.98;
+      p.y = surf;
+      // наклон по волне: разность высоты воды в двух точках рядом
+      p.rot = Math.atan2(Physics.waterY(p.x + 0.1) - Physics.waterY(p.x - 0.1), 0.2);
+    } else {
+      p.x += p.vx * dt; p.vx *= 0.95;
+      p.y -= CFG.splinters.sinkSpeed * dt;
+      p.rot += 0.5 * dt;
+    }
+    return true;
+  },
   update(dt) {
     for (const p of this.list) {
+      if (p.type === 'splinter' && this.updateSplinter(p, dt)) continue;
       p.vy += p.g * dt;
       if (p.type === 'smoke') { p.vx *= 0.97; p.vy *= 0.97; p.size += dt * 0.5; }
       p.x += p.vx * dt; p.y += p.vy * dt;

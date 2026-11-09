@@ -115,10 +115,12 @@ const Physics = {
   // координаты локальные относительно него, иначе — мировые.
   // Касающиеся кирпичи свариваются ломкими соединениями; кирпичи, для которых
   // opts.onBase(rect) == true, привариваются к opts.anchorBody.
+  // r.weld — необязательный список индексов в rects: эти доски свариваются с r явно, даже без касания.
   buildBricks(opts) {
     const { rects, material, frame, anchorBody, onBase, owner } = opts;
     const world = this.world;
     const bricks = [];
+    const welded = new Set();
     const toWorld = (x, y) => frame ? frame.getWorldPoint(V(x, y)) : V(x, y);
     const angle = frame ? frame.getAngle() : 0;
 
@@ -131,7 +133,7 @@ const Physics = {
         kind: 'brick', body, w: r.w, h: r.h, material,
         hp: material.hp, maxHp: material.hp, owner, joints: new Set(),
         alive: true, shade: 0.85 + Math.random() * 0.3, home: toWorld(r.x, r.y),
-        tag: r.tag || null,                         // роль кирпича: 'mast', 'cabin', ...
+        tag: r.tag || null,                         // роль кирпича: 'mast', ...
         localHome: frame ? { x: r.x, y: r.y } : null, // место относительно корпуса
       };
       body.setUserData(brick);
@@ -156,10 +158,29 @@ const Physics = {
         const ovX = right - left, ovY = top - bot;
         const touchV = Math.abs(Math.abs(A.y - B.y) - (A.h + B.h) / 2) < eps && ovX > 0.1;
         const touchH = Math.abs(Math.abs(A.x - B.x) - (A.w + B.w) / 2) < eps && ovY > 0.1;
+        if (touchV || touchH) welded.add(i + ':' + k);
         if (touchV) addWeld(bricks[i], bricks[k].body, bricks[k], toWorld(left + ovX / 2, (A.y + B.y) / 2));
         else if (touchH) addWeld(bricks[i], bricks[k].body, bricks[k], toWorld((A.x + B.x) / 2, bot + ovY / 2));
       }
       if (onBase && onBase(A)) addWeld(bricks[i], anchorBody, null, toWorld(A.x, A.y - A.h / 2));
+    }
+    // Явная сварка: r.weld — индексы досок в rects, к которым приварить эту (тонкие секции мачт
+    // не свариваются по касанию — перекрытие меньше 0,1 м)
+    for (let i = 0; i < rects.length; i++) {
+      const A = rects[i];
+      if (!A.weld) continue;
+      for (const k of A.weld) {
+        const key = Math.min(i, k) + ':' + Math.max(i, k);
+        if (k === i || !rects[k] || welded.has(key)) continue;
+        welded.add(key);
+        const B = rects[k];
+        // Точка сварки — на краю A, обращённом к B (по большей из разниц координат)
+        const dx = B.x - A.x, dy = B.y - A.y;
+        const anchor = Math.abs(dy) >= Math.abs(dx)
+          ? toWorld(A.x, A.y + Math.sign(dy) * A.h / 2)
+          : toWorld(A.x + Math.sign(dx) * A.w / 2, A.y);
+        addWeld(bricks[i], bricks[k].body, bricks[k], anchor);
+      }
     }
     return bricks;
   },
