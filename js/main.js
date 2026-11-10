@@ -149,7 +149,16 @@ const Game = {
       return;
     }
     const ud = bc.body.getUserData(), target = bc.fix.getUserData() || ud;
-    if (this.ownHit(bc.ball, ud) || this.passesThin(bc.ball, target)) contact.setEnabled(false);
+    if (this.ownHit(bc.ball, ud) || this.passesThin(bc.ball, target) || this.heldElsewhere(bc.ball, ud, target)) contact.setEnabled(false);
+  },
+
+  // Ядро лежит в трюме корабля — с другими кораблями (корпус, доски, пушки, колесо) не сталкивается:
+  // они в глубине сцены на других линиях (как корабли друг с другом)
+  heldElsewhere(ball, ud, target) {
+    const h = ball.holdShip;
+    if (!h) return false;
+    const s = this.shipOf(ud) || (target && target.ship) || (ud && ud.ship);
+    return !!s && s !== h;
   },
 
   onContact(contact) {
@@ -157,7 +166,8 @@ const Game = {
     if (!bc || !bc.ball.alive || bc.fix.isSensor()) return;
     const { ball, fix, body: otherBody } = bc;
     const other = fix.getUserData() || otherBody.getUserData();
-    if (this.ownHit(ball, otherBody.getUserData()) || this.passesThin(ball, other)) return;
+    if (this.ownHit(ball, otherBody.getUserData()) || this.passesThin(ball, other) ||
+        this.heldElsewhere(ball, otherBody.getUserData(), other)) return;
 
     const wm = contact.getWorldManifold(null);
     const pt = wm && wm.points && wm.points[0] ? wm.points[0] : ball.body.getPosition();
@@ -870,7 +880,9 @@ const Game = {
       const p = b.body.getPosition(), v = b.body.getLinearVelocity();
       const surf = Physics.waterY(p.x);
       // Ядро в трюме корабля — сухое и остаётся там (утяжеляет корабль)
-      const inHold = this.insideHull(p);
+      // Трюм «свой» держится, пока ядро в нём: проходящий корабль, перекрывший этот, его не перехватывает
+      const inHold = (b.holdShip && !b.holdShip.removed && this.inHullOf(b.holdShip, p)) ? b.holdShip : this.insideHull(p);
+      b.holdShip = inHold;
       const inWater = !inHold && p.y < surf;
       if (inWater && !b.inWater) {
         if (!b.wasWet) b.hits += 2; // в воде ядро теряет силу
@@ -1053,11 +1065,14 @@ const Game = {
   // Корабль, в трюме (внутри корпуса) которого находится точка, или null
   insideHull(p) {
     for (const s of this.ships) {
-      if (s.removed) continue;
-      const l = s.hull.getLocalPoint(p);
-      if (l.y > -s.hh && l.y < s.hh + 0.05 && Math.abs(l.x) < s.halfWidthAt(Math.min(l.y, s.hh))) return s;
+      if (!s.removed && this.inHullOf(s, p)) return s;
     }
     return null;
+  },
+
+  inHullOf(s, p) {
+    const l = s.hull.getLocalPoint(p);
+    return l.y > -s.hh && l.y < s.hh + 0.05 && Math.abs(l.x) < s.halfWidthAt(Math.min(l.y, s.hh));
   },
 
   destroyBrickQuiet(br) {
