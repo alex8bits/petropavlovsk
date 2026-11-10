@@ -573,7 +573,28 @@ const Render = {
       const hy = Math.cos(i * 7.233) * hh * 0.4;
       ctx.beginPath(); ctx.arc(hx * s, -hy * s, 0.16 * s, 0, Math.PI * 2); ctx.fill();
     }
+    // Пробоины у ватерлинии (затопление): рваная дыра в борту; через неё льёт, пока она под водой
+    for (const h of sh.leaks) {
+      ctx.fillStyle = '#1a120b';
+      ctx.beginPath(); ctx.ellipse(h.x * s, -h.y * s, 0.17 * s, 0.12 * s, 0.4, 0, Math.PI * 2); ctx.fill();
+      ctx.strokeStyle = '#c9a877'; ctx.lineWidth = Math.max(1, 0.035 * s);
+      ctx.beginPath();
+      for (let i = 0; i < 6; i++) { // щепа по краю
+        const an = i * 1.05 + 0.3, r0 = 0.15 * s, r1 = 0.24 * s;
+        ctx.moveTo(h.x * s + Math.cos(an) * r0, -h.y * s + Math.sin(an) * r0 * 0.75);
+        ctx.lineTo(h.x * s + Math.cos(an) * r1, -h.y * s + Math.sin(an) * r1 * 0.75);
+      }
+      ctx.stroke();
+    }
     ctx.restore();
+    // Пробоина под водой бурлит: пузыри на поверхности над ней, тем чаще, чем сильнее льёт
+    if (sh.alive) for (const h of sh.leaks) {
+      if (!(h.flow > 0) || Math.random() > Math.min(0.9, 8 * h.flow / sh.holdArea)) continue;
+      const w = sh.hull.getWorldPoint(V(h.x, h.y));
+      const bx = w.x + (Math.random() - 0.5) * 0.5;
+      Particles.spawn({ type: 'pour', x: bx, y: Physics.waterY(bx) + 0.02, vx: (Math.random() - 0.5) * 0.6, vy: 0.6 + Math.random() * 0.8,
+        g: -6, size: 0.05 + Math.random() * 0.05, life: 0.35, max: 0.35, color: [225, 240, 250] });
+    }
 
     // Вода в трюме — горизонтальная, переливается к нижнему борту
     if (sh.waterPoly && sh.waterPoly.length > 2) {
@@ -672,11 +693,23 @@ const Render = {
     }
 
     // Полоска воды в трюме (до уровня, при котором корабль тонет)
-    if (sh.alive && sh.water > 0.01) {
+    // и пробоины — по метке справа от неё на каждую (мигает, пока льёт)
+    if (sh.alive && (sh.water > 0.01 || sh.leaks.length)) {
       const k = sh.water / (sh.holdArea * CFG.flood.sinkFraction);
       const bx = this.X(p.x - 1.5), by = this.Y(p.y + 4.6 * sh.T.scale) + 0.3 * s;
       ctx.fillStyle = 'rgba(0,0,0,0.5)'; ctx.fillRect(bx, by, 3 * s, 0.16 * s);
-      ctx.fillStyle = '#4aa8e0'; ctx.fillRect(bx, by, 3 * s * Math.min(1, k), 0.16 * s);
+      ctx.fillStyle = k > 0.7 ? '#7fd0ff' : '#4aa8e0'; ctx.fillRect(bx, by, 3 * s * Math.min(1, k), 0.16 * s);
+      sh.leaks.forEach((h, i) => { // капля на каждую пробоину
+        const on = !(h.flow > 0) || Math.floor(performance.now() / 300) % 2;
+        const cx = bx + 3.25 * s + i * 0.34 * s, cy = by + 0.1 * s, r = 0.11 * s;
+        ctx.beginPath();
+        ctx.moveTo(cx, cy - 2.2 * r);
+        ctx.quadraticCurveTo(cx + r * 1.1, cy - 0.6 * r, cx + r, cy);
+        ctx.arc(cx, cy, r, 0, Math.PI);
+        ctx.quadraticCurveTo(cx - r * 1.1, cy - 0.6 * r, cx, cy - 2.2 * r);
+        ctx.fillStyle = on ? '#6cc4f5' : '#1d4d6e'; ctx.fill();
+        ctx.strokeStyle = 'rgba(0,0,0,0.7)'; ctx.lineWidth = Math.max(1, 0.02 * s); ctx.stroke();
+      });
     }
     // Полоска HP
     if (sh.alive && sh.hp < sh.maxHp) {

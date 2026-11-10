@@ -4,9 +4,10 @@
 //   Bot.run('training')                    — бот стреляет, профиль без улучшений
 //   Bot.run('training', { passive: true }) — игрок не стреляет (должно кончаться поражением, кроме учебных боёв)
 //   Bot.run('krasny-yar', { profile: 'max', ball: 'heavy' }) — всё прокачано; тяжёлые, пока не кончатся
+//   aimY — точка прицела над центром корпуса, м (0,3 по умолчанию; −0,1 — у ватерлинии, топить пробоинами)
 // profile: 'zero' (по умолчанию) — без улучшений и купленных ядер, 'max' — Profile.maxed(), 'save' — текущее
 // сохранение, или объект профиля.
-// Результат: исход, потоплено, целостность крепости, расход пороха, время и звёзды.
+// Результат: исход, потоплено (flooded — из них водой), целостность крепости, расход пороха, время и звёзды.
 //
 // Кампания целиком (асинхронно, вкладка не зависает; итог — в Bot.report):
 //   Bot.campaign({ profile: 'zero', runs: 3 }) — каждый бой runs раз; Bot.report — сводка по боям
@@ -37,7 +38,7 @@ const Bot = {
     const B = CFG.balls[c.ballType];
     for (let pw = 1; pw <= MAX_POWDER; pw++) {
       const v = CFG.powderSpeed[pw] * B.speedMul;
-      let aim = { x: sp.x, y: sp.y + 0.3 };
+      let aim = { x: sp.x, y: sp.y + this.aimY };
       let th = Game.solveFromMuzzle(c.pivot, pc.barrelLength, 1, aim, v);
       if (th === null) continue;
       const tFlight = (aim.x - c.pivot.x) / (v * Math.cos(th));
@@ -59,13 +60,14 @@ const Bot = {
   },
 
   // ball — тип ядра или список по предпочтению, например ['hot', 'heavy']
-  run(id, { passive = false, maxTime = 600, ball = 'iron', profile = 'zero' } = {}) {
+  run(id, { passive = false, maxTime = 600, ball = 'iron', profile = 'zero', aimY = 0.3 } = {}) {
     const level = Levels.get(id);
     if (!level) throw new Error(`Нет уровня ${id}`);
     Game.stop();
     Game.start(level, this.profileOf(profile));
     Game.paused = true;
     this.balls = Array.isArray(ball) ? ball : [ball];
+    this.aimY = aimY;
     Game.cannon.ballType = this.pickBall();
     const dt = CFG.world.step;
     while (!Game.endReported && Game.time < maxTime) {
@@ -77,6 +79,7 @@ const Bot = {
       id, passive, state: Game.state, sunk: `${r.sunk}/${r.total}`,
       integrity: Math.round(r.integrity * 100), powder: r.powderSpent, time: Math.round(r.time),
       accuracy: Math.round(r.accuracy * 100), stars: r.stars.map(Number).join(''),
+      flooded: Game.ships.filter(s => s.floodSunk).length,
       ammoLeft: { ...Game.ammo },
     };
     Game.stop();
@@ -85,7 +88,7 @@ const Bot = {
 
   // Прогон всех боёв по runs раз. Бомбами, калёным, затем тяжёлым ядром бот стреляет, пока они есть.
   // Bot.report: [{ id, wins, runs, results: [...] }]; Bot.done — закончил ли.
-  async campaign({ profile = 'zero', runs = 3, passive = false, ids = null } = {}) {
+  async campaign({ profile = 'zero', runs = 3, passive = false, ids = null, aimY = 0.3 } = {}) {
     this.report = [];
     this.done = false;
     for (const level of Levels.list) {
@@ -93,8 +96,8 @@ const Bot = {
       const row = { id: level.id, n: level.n, wins: 0, runs, results: [] };
       this.report.push(row);
       for (let i = 0; i < runs; i++) {
-        const r = this.run(level.id, { profile, passive, ball: ['bomb', 'hot', 'heavy'] });
-        row.results.push(`${r.state} ${r.sunk} к${r.integrity} п${r.powder} ★${r.stars}`);
+        const r = this.run(level.id, { profile, passive, aimY, ball: ['bomb', 'hot', 'heavy'] });
+        row.results.push(`${r.state} ${r.sunk} в${r.flooded} к${r.integrity} п${r.powder} ★${r.stars}`);
         if (r.state === 'win') row.wins++;
         await new Promise(res => setTimeout(res, 0)); // дать вкладке подышать
       }

@@ -184,11 +184,7 @@ const Game = {
         const dmg = energy * CFG.ships.damagePerJoule * ball.B.hullDamage;
         target.hp -= dmg;
         this.loseCrew(target, dmg, 'hit');
-        // Пробоина — один бросок на взрыв и корабль: решает первый осколок, попавший в корпус
-        if (ball.B.shard && ball.burst && !ball.burst.rolled.has(target)) {
-          ball.burst.rolled.add(target);
-          if (Math.random() < CFG.flood.leak.chance) this.holeHull(target, x, y);
-        }
+        this.tryLeak(ball, target, x, y, energy);
         this.shockwave(x, y, energy * 0.7);
         Particles.debris(x, y, CFG.brick.wood.color, 5);
         Particles.splinters(x, y, energy);
@@ -884,11 +880,30 @@ const Game = {
     s.crew = s.menMax ? C + (1 - C) * s.men / s.menMax : 1;
   },
 
-  // Осколок пробил борт: вода идёт в трюм, пока команда не заделает (место пробоины не моделируем)
-  holeHull(ship, x, y) {
+  // Пробоина у ватерлинии: удар снаружи в полосу не выше leak.band над морем. Ядро — бросок leakChance своего типа;
+  // осколки бомбы — один бросок chance на взрыв и корабль (решает первый осколок, попавший в полосу).
+  // Ядро бросает один раз — при первом сильном ударе в корпус: в борт снаружи или в днище, упав в трюм
+  // (корпус открыт сверху — так в игре выглядит ядро, пробившее палубу). Ядро, которое катается в трюме, пробоин не делает.
+  tryLeak(ball, ship, x, y, energy) {
     const L = CFG.flood.leak;
-    if (ship.leaks.length < L.max) ship.leaks.push({ left: L.patchTime });
-    else ship.leaks[ship.leaks.length - 1].left = L.patchTime;
+    if (!ship.alive || ball.leakRolled || Math.sqrt(energy / 400) < 0.15) return;
+    if (!ball.B.shard) ball.leakRolled = true;
+    if (y > Physics.waterY(x) + L.band) return;
+    let chance;
+    if (ball.B.shard) {
+      if (!ball.burst || ball.burst.rolled.has(ship)) return;
+      ball.burst.rolled.add(ship);
+      chance = L.chance;
+    } else chance = ball.B.leakChance || 0;
+    if (Math.random() < chance) this.holeHull(ship, x, y);
+  },
+
+  // Борт пробит в точке (x, y): вода идёт в трюм, пока пробоина под водой и команда её не заделала
+  holeHull(ship, x, y) {
+    const L = CFG.flood.leak, l = ship.hull.getLocalPoint(V(x, y));
+    const h = { x: l.x, y: l.y, left: L.patchTime, flow: 0 };
+    if (ship.leaks.length < L.max) ship.leaks.push(h);
+    else ship.leaks[ship.leaks.length - 1] = h; // больше не помещается — новая на месте последней
     Particles.splash(x, y, 4);
   },
 
@@ -907,14 +922,26 @@ const Game = {
     // Корабль с палубой: вода идёт через люки и порты, а не через весь борт — приток не больше maxInflow трюма в секунду
     s.inflow = Math.min(inflow * F.inflowRate, s.holdArea * F.maxInflow);
     s.water += s.inflow * dt;
-    // Пробоины от осколков: каждая льёт leak.inflow трюма в секунду, команда заделывает (× доля команды).
-    // Команда либо заделывает пробоины, либо откачивает воду — пробоины первыми, откачка только без них
+    // Пробоины: каждая льёт, пока под водой, по напору — от моря до пробоины или до воды в трюме, если та выше.
+    // Команда заделывает по одной (сначала ту, что льёт сильнее; × доля команды) и, пока льёт хоть одна, не откачивает
+    let flowing = false;
     if (s.alive && s.leaks.length) {
       const L = F.leak;
-      s.water += s.holdArea * L.inflow * s.leaks.length * dt;
-      for (const h of s.leaks) h.left -= dt * s.crew;
+      let inner = -Infinity; // уровень воды в трюме (с прошлого шага)
+      if (s.waterPoly) for (const v of s.waterPoly) inner = Math.max(inner, v.y);
+      for (const h of s.leaks) {
+        const w = hull.getWorldPoint(V(h.x, h.y));
+        const head = Physics.waterY(w.x) - Math.max(w.y, inner);
+        h.flow = head > 0 ? s.holdArea * L.inflow * Math.min(L.maxMul, Math.sqrt(head / L.refDepth)) : 0;
+        s.water += h.flow * dt;
+        if (h.flow > 0) flowing = true;
+      }
+      let cur = s.leaks[0];
+      for (const h of s.leaks) if (h.flow > cur.flow) cur = h;
+      cur.left -= dt * s.crew;
       s.leaks = s.leaks.filter(h => h.left > 0);
-    } else if (s.alive) s.water -= s.holdArea * F.pumpFraction * s.crew * dt; // откачивает оставшаяся команда
+    }
+    if (s.alive && !flowing) s.water -= s.holdArea * F.pumpFraction * s.crew * dt; // откачивает оставшаяся команда
     s.water = Math.max(0, Math.min(s.holdArea, s.water));
 
     const poly = s.hold.map(v => hull.getWorldPoint(V(v.x, v.y)));
