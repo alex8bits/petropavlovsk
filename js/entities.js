@@ -153,6 +153,7 @@ const Entities = {
       water: 0, waterPoly: null,
       hp: T.hp * (opts.hpMul || 1), maxHp: T.hp * (opts.hpMul || 1), alive: true, deadTime: 0, stopX,
       name: opts.name || T.name, flag: opts.flag || 'uk', speedMul: opts.speedMul || 1, retreat: false,
+      routed: false, // отступает разбитым (CFG.ships.rout)
       leaveAt: opts.leaveAt ?? null, // с от начала боя: тогда корабль уходит (не потопили — бой проигран)
       cannons: [], bricks: [], removed: false,
       leaks: [], // пробоины у ватерлинии: { x, y } — место в координатах корпуса, left — с работы до заделки, flow — приток сейчас

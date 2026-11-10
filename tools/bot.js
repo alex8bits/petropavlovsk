@@ -7,7 +7,7 @@
 //   aimY — точка прицела над центром корпуса, м (0,3 по умолчанию; −0,1 — у ватерлинии, топить пробоинами)
 // profile: 'zero' (по умолчанию) — без улучшений и купленных ядер, 'max' — Profile.maxed(), 'save' — текущее
 // сохранение, или объект профиля.
-// Результат: исход, потоплено (flooded — из них водой), целостность крепости, расход пороха, время и звёзды.
+// Результат: исход, потоплено, ушло разбитыми (о), flooded — из потопленных водой), целостность крепости, расход пороха, время и звёзды.
 //
 // Кампания целиком (асинхронно, вкладка не зависает; итог — в Bot.report):
 //   Bot.campaign({ profile: 'zero', runs: 3 }) — каждый бой runs раз; Bot.report — сводка по боям
@@ -20,18 +20,22 @@ const Bot = {
     return Profile.fresh();
   },
 
-  // Цель — ближайший живой корабль на экране; заряд — наименьший, которым ядро долетает
+  // Цель — ближайший живой корабль на экране; разбитые (routed) — только если других нет.
+  // Заряд — наименьший, которым ядро долетает
   // (с упреждением на ход корабля). Выстрел — как только пушка готова и хватает пороха.
   aim() {
     const c = Game.cannon, pc = CFG.playerCannon;
     if (c.reload > 0 || c.hp <= 0) return;
-    let target = null;
+    let target = null, spare = null;
     for (const s of Game.ships) {
       if (!s.alive) continue;
       const x = s.hull.getPosition().x;
       if (x > CFG.world.width - 2) continue;
-      if (!target || x < target.hull.getPosition().x) target = s;
+      if (s.routed) {
+        if (!spare || x < spare.hull.getPosition().x) spare = s;
+      } else if (!target || x < target.hull.getPosition().x) target = s;
     }
+    target = target || spare;
     if (!target) return;
     const sp = target.hull.getPosition(), sv = target.hull.getLinearVelocity();
     c.ballType = this.pickBall();
@@ -76,7 +80,7 @@ const Bot = {
     }
     const r = Game.state === 'play' ? { ...Game.results(), message: 'время вышло' } : Game.results();
     const out = {
-      id, passive, state: Game.state, sunk: `${r.sunk}/${r.total}`,
+      id, passive, state: Game.state, sunk: `${r.sunk}/${r.total}`, routed: r.routed || 0,
       integrity: Math.round(r.integrity * 100), powder: r.powderSpent, time: Math.round(r.time),
       accuracy: Math.round(r.accuracy * 100), stars: r.stars.map(Number).join(''),
       flooded: Game.ships.filter(s => s.floodSunk).length,
@@ -97,7 +101,7 @@ const Bot = {
       this.report.push(row);
       for (let i = 0; i < runs; i++) {
         const r = this.run(level.id, { profile, passive, aimY, ball: ['bomb', 'hot', 'heavy'] });
-        row.results.push(`${r.state} ${r.sunk} в${r.flooded} к${r.integrity} п${r.powder} ★${r.stars}`);
+        row.results.push(`${r.state} ${r.sunk} о${r.routed} в${r.flooded} к${r.integrity} п${r.powder} ★${r.stars}`);
         if (r.state === 'win') row.wins++;
         await new Promise(res => setTimeout(res, 0)); // дать вкладке подышать
       }

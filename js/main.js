@@ -52,7 +52,9 @@ const Game = {
     this.sunk = 0;
     this.sunkTypes = {};   // потоплено по типам кораблей — для награды в казну
     this.ammo = { ...CFG.ammo };
-    this.escaped = 0;      // кораблей, ушедших живыми (запись эскадры с leaveAt)
+    this.routed = 0;       // кораблей, ушедших разбитыми (CFG.ships.rout) — побеждены, как потопленные
+    this.routedTypes = {}; // по типам — для награды в казну
+    this.escaped = 0;     // кораблей, ушедших живыми (запись эскадры с leaveAt)
     this.endTimer = 0;
     this.endReported = false;
     this.shots = 0;        // выстрелов игрока
@@ -345,15 +347,17 @@ const Game = {
     }
     if (gun.reload > 0) return;
 
-    // Цель — ближайший живой корабль в пределах экрана
-    let target = null;
+    // Цель — ближайший живой неразбитый корабль в пределах экрана; разбитый — если других нет
+    let target = null, spare = null;
     for (const s of this.ships) {
       if (!s.alive) continue;
       const sp = s.hull.getPosition();
       if (sp.x > CFG.world.width - 1) continue;
       if (sp.x - gun.body.getPosition().x > CFG.fortGuns.maxRange) continue; // далеко — не достанем
-      if (!target || sp.x < target.hull.getPosition().x) target = s;
+      if (s.routed) { if (!spare || sp.x < spare.hull.getPosition().x) spare = s; }
+      else if (!target || sp.x < target.hull.getPosition().x) target = s;
     }
+    target = target || spare;
     if (!target) { gun.reload = 0.5; return; }
 
     const pv = Entities.fortGunPivot(gun);
@@ -631,6 +635,8 @@ const Game = {
 
   shipAI(ship, dt) {
     for (const gun of ship.cannons) if (!gun.alive) this.repairGun(ship, gun, dt);
+    // Отходит (разбит, ушёл по сроку или бой кончен) — не стреляет; ремонт идёт
+    if (ship.retreat) { for (const gun of ship.cannons) gun.aimPending = null; return; }
     if (ship.hull.getPosition().x > CFG.world.width - 2) return; // ещё за краем экрана
     for (const gun of ship.cannons) if (gun.alive) this.gunAI(ship, gun, dt);
   },
@@ -744,7 +750,7 @@ const Game = {
         const v = s.hull.getLinearVelocity();
         const x = s.hull.getPosition().x;
         const speed = s.T.speed * s.speedMul * this.speedFactor(s);
-        // После боя на удержание уцелевшие корабли уходят из губы
+        // Отход — разбит, вышел срок (leaveAt) или бой на удержание кончен
         const targetV = s.retreat ? speed : x > s.stopX ? -speed : 0;
         // Тяга: компенсируем сопротивление воды на целевой скорости + подруливаем к ней
         const dragAtTarget = targetV * CFG.water.dragX * sub * CFG.water.density;
@@ -754,7 +760,8 @@ const Game = {
       // Время корабля вышло (leaveAt) — разворачивается и уходит
       if (s.alive && s.leaveAt !== null && this.time >= s.leaveAt && this.state === 'play') s.retreat = true;
       if (s.retreat && s.alive && s.hull.getPosition().x > CFG.world.width + 8) {
-        if (this.state === 'play') this.escaped++;
+        if (s.routed) { this.routed++; this.routedTypes[s.type] = (this.routedTypes[s.type] || 0) + 1; }
+        else if (this.state === 'play') this.escaped++;
         this.removeShip(s);
       }
       if (!s.alive && (s.deadTime > 14 || s.hull.getPosition().y < CFG.water.seabedY + 0.5 && s.deadTime > 6)) {
@@ -862,7 +869,7 @@ const Game = {
   },
 
   // Секция мачты потеряна, если уничтожена или порвана её сварка вниз; всё выше неё падает.
-  // Команда — по доле живых людей.
+  // Команда — по доле живых людей. Разбитый (CFG.ships.rout) — отступает.
   updateShipDamage(s) {
     for (const M of s.masts) {
       let lost = 3;
@@ -878,6 +885,13 @@ const Game = {
     s.sailFrac = s.masts.length ? s.masts.reduce((a, M) => a + M.lostFrom, 0) / (3 * s.masts.length) : 1;
     const C = CFG.ships.crewMin;
     s.crew = s.menMax ? C + (1 - C) * s.men / s.menMax : 1;
+    // Разбит — выходит из боя (решение необратимо): молчит и уходит к правому краю
+    const R = CFG.ships.rout;
+    if (!s.routed && s.T.rout !== false &&
+        (s.hp <= s.maxHp * R.hp || (s.menMax && s.men <= s.menMax * R.men))) {
+      s.routed = true;
+      s.retreat = true;
+    }
   },
 
   // Пробоина у ватерлинии: удар снаружи в полосу не выше leak.band над морем. Ядро — бросок leakChance своего типа;
@@ -992,12 +1006,13 @@ const Game = {
   checkEnd() {
     if (this.state !== 'play') return;
     if (this.fortressIntegrity() < CFG.lose.fortressMinIntegrity) { this.state = 'lose'; this.message = 'Крепость разрушена'; return; }
-    if (this.escaped > 0 && this.spawnIndex >= CFG.fleet.length && this.sunk + this.escaped >= CFG.fleet.length) {
+    if (this.escaped > 0 && this.spawnIndex >= CFG.fleet.length && this.sunk + this.routed + this.escaped >= CFG.fleet.length) {
       this.state = 'lose'; this.message = this.escaped > 1 ? 'Корабли ушли' : 'Корабль ушёл';
       return;
     }
-    if (this.spawnIndex >= CFG.fleet.length && this.sunk >= CFG.fleet.length) {
-      this.state = 'win'; this.message = 'Все корабли потоплены!';
+    if (this.spawnIndex >= CFG.fleet.length && this.sunk + this.routed >= CFG.fleet.length) {
+      this.state = 'win';
+      this.message = this.routed ? `Неприятель отбит: потоплено ${this.sunk}, отступило ${this.routed}` : 'Все корабли потоплены!';
       return;
     }
     // Бой на удержание: батарея продержалась до отхода эскадры
@@ -1031,6 +1046,7 @@ const Game = {
     return {
       win, message: this.message,
       sunk: this.sunk, total: CFG.fleet.length, sunkTypes: { ...this.sunkTypes },
+      routed: this.routed, routedTypes: { ...this.routedTypes },
       shots: this.shots, hits: this.hits,
       accuracy: this.shots ? this.hits / this.shots : 0,
       powderSpent: this.powderSpent, integrity, time: this.time,

@@ -33,7 +33,7 @@ function starConditions(level) {
   const S = level.stars, W = level.win;
   const list = [W.type === 'survive'
     ? `Победа: продержаться ${fmtTime(W.time)} до отхода эскадры`
-    : level.fleet.every(e => e.type === 'target') ? 'Победа: потопить все щиты' : 'Победа: потопить все корабли'];
+    : level.fleet.every(e => e.type === 'target') ? 'Победа: потопить все щиты' : 'Победа: потопить все корабли или заставить отступить'];
   list.push(`Крепость цела больше чем на ${Math.round(S.fortress * 100)}%`);
   list.push(isFinite(S.powder) ? `Потратить не больше ${S.powder} ${plural(S.powder, 'мешка', 'мешков', 'мешков')} пороха` : 'Без ограничения пороха');
   return list;
@@ -328,6 +328,7 @@ const Screens = {
         <ul class="conds">${conds.map((c, i) => `<li>${starsHtml([res.stars[i]], 'one')} ${c}</li>`).join('')}</ul>
         <dl>
           <dt>Потоплено</dt><dd>${res.sunk} из ${res.total}</dd>
+          ${res.routed ? `<dt>Отступило</dt><dd>${res.routed} — ушли разбитыми</dd>` : ''}
           <dt>Крепость</dt><dd>${Math.round(res.integrity * 100)}%</dd>
           <dt>Порох</dt><dd>${res.powderSpent} ${plural(res.powderSpent, 'мешок', 'мешка', 'мешков')}</dd>
           <dt>Точность</dt><dd>${res.shots ? `${Math.round(res.accuracy * 100)}% (${res.hits} из ${res.shots})` : 'не стреляли'}</dd>

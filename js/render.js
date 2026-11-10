@@ -715,13 +715,24 @@ const Render = {
     if (sh.alive && sh.hp < sh.maxHp) {
       const bx = this.X(p.x - 1.5), by = this.Y(p.y + 4.6 * sh.T.scale);
       ctx.fillStyle = 'rgba(0,0,0,0.5)'; ctx.fillRect(bx, by, 3 * s, 0.22 * s);
-      ctx.fillStyle = '#e05040'; ctx.fillRect(bx, by, 3 * s * sh.hp / sh.maxHp, 0.22 * s);
+      ctx.fillStyle = sh.routed ? '#8a7f78' : '#e05040'; ctx.fillRect(bx, by, 3 * s * sh.hp / sh.maxHp, 0.22 * s);
     }
     // Полоса команды (доля живых людей)
     if (sh.alive && sh.menMax && sh.men < sh.menMax) {
       const bx = this.X(p.x - 1.5), by = this.Y(p.y + 4.6 * sh.T.scale) - 0.2 * s;
       ctx.fillStyle = 'rgba(0,0,0,0.5)'; ctx.fillRect(bx, by, 3 * s, 0.12 * s);
       ctx.fillStyle = '#e8dcb8'; ctx.fillRect(bx, by, 3 * s * sh.men / sh.menMax, 0.12 * s);
+    }
+    // Подпись: разбитый корабль отходит
+    if (sh.alive && sh.routed) {
+      ctx.save();
+      ctx.font = `italic ${Math.max(10, 0.32 * s)}px ${this.FONT}`;
+      ctx.textAlign = 'center'; ctx.textBaseline = 'alphabetic';
+      const tx = this.X(p.x), ty = this.Y(p.y + 4.6 * sh.T.scale) - 0.35 * s;
+      ctx.lineWidth = Math.max(2, 0.05 * s); ctx.strokeStyle = 'rgba(0,0,0,0.6)';
+      ctx.strokeText('отходит', tx, ty);
+      ctx.fillStyle = '#f3ead2'; ctx.fillText('отходит', tx, ty);
+      ctx.restore();
     }
   },
 
@@ -971,7 +982,8 @@ const Render = {
     ctx.fillStyle = '#fff';
     const remain = game.surviveLeft(), leave = game.leaveLeft();
     const mmss = t => { const n = Math.ceil(t); return `${Math.floor(n / 60)}:${String(n % 60).padStart(2, '0')}`; };
-    const status = `Потоплено: ${game.sunk} / ${CFG.fleet.length}`;
+    const drill = CFG.fleet.every(e => e.type === 'target');
+    const status = drill ? `Потоплено: ${game.sunk} / ${CFG.fleet.length}` : `Побеждено: ${game.sunk + (game.routed || 0)} / ${CFG.fleet.length}`;
     if (leave !== null) ctx.fillStyle = leave < 15 ? '#ff8a7a' : '#fff';
     ctx.fillText(remain !== null ? `${status} · держаться ${mmss(remain)}` : leave !== null ? `${status} · уйдёт ${mmss(leave)}` : status,
       rx + 12 * u, ry + 18 * u);

@@ -208,10 +208,12 @@ const Profile = {
   },
 
   // Награда за бой: { ships, stars, newStars, total } (record — запись боя до этого результата)
+  // Корабли — потопленные и ушедшие разбитыми, по одной цене.
   rewardFor(record, res) {
     const E = BASE_CFG.economy;
     const newStars = res.win ? res.stars.filter((got, i) => got && !record.stars[i]).length : 0;
-    const ships = Object.entries(res.sunkTypes || {}).reduce((sum, [t, n]) => sum + (E.shipReward[t] || 0) * n, 0);
+    const pay = types => Object.entries(types || {}).reduce((sum, [t, n]) => sum + (E.shipReward[t] || 0) * n, 0);
+    const ships = pay(res.sunkTypes) + pay(res.routedTypes);
     return { ships, stars: newStars * E.starReward, newStars, total: ships + newStars * E.starReward };
   },
 
