@@ -23,26 +23,9 @@ const Bot = {
   // Цель — ближайший живой корабль на экране; разбитые (routed) — только если других нет.
   // Заряд — наименьший, которым ядро долетает
   // (с упреждением на ход корабля). Выстрел — как только пушка готова и хватает пороха.
-  // Бой с десантом (Landing.active): пока «Аврора» цела хотя бы наполовину, сперва бьём десант у целой пушки
-  // батареи, где ломает больше всего людей (точка чуть перед пушкой, без упреждения); нет такой
-  // или нет дуги через рельеф — обычный выбор корабля.
   aim() {
     const c = Game.cannon, pc = CFG.playerCannon;
     if (c.reload > 0 || c.hp <= 0) return;
-    if (Landing.active && Game.state === 'play') {
-      const aurora = Game.allies.find(s => s.key);
-      let gun = null, most = 0;
-      Landing.guns.forEach((g, i) => {
-        if (g.lost) return;
-        const n = Landing.workers(i);
-        if (n > most) { most = n; gun = g; }
-      });
-      if (gun && (!aurora || aurora.hp / aurora.maxHp >= 0.5)) {
-        c.ballType = this.pickBall();
-        const aim = { x: gun.x - 0.6, y: Entities.groundY(gun.x) + 0.1 };
-        if (this.fireArc(aim, 0, CFG.balls[c.ballType])) return;
-      }
-    }
     let target = null, spare = null;
     for (const s of Game.ships) {
       if (!s.alive || s.ally) continue;
@@ -58,7 +41,27 @@ const Bot = {
     c.ballType = this.pickBall();
     const B = CFG.balls[c.ballType];
     if (CFG.scene === 'harbour') {
-      this.fireArc({ x: sp.x, y: sp.y + this.aimY }, sv.x, B);
+      // Бой у ковша: дуга через сопку — низкий или навесной корень, упреждение тем же корнем
+      for (let pw = 1; pw <= MAX_POWDER; pw++) {
+        const v = CFG.powderSpeed[pw] * B.speedMul;
+        const aim = { x: sp.x, y: sp.y + this.aimY };
+        for (const high of [false, true]) {
+          let th = Game.solveFromMuzzle(c.pivot, pc.barrelLength, 1, aim, v, high);
+          if (th === null) continue;
+          const tFlight = (aim.x - c.pivot.x) / (v * Math.cos(th));
+          const lead = { x: sp.x + sv.x * tFlight, y: aim.y };
+          th = Game.solveFromMuzzle(c.pivot, pc.barrelLength, 1, lead, v, high);
+          if (th === null) continue;
+          const deg = th * 180 / Math.PI;
+          if (deg < pc.minAngle || deg > pc.maxAngle) continue;
+          if (!Game.arcClears(c.pivot, pc.barrelLength, 1, th, v, lead)) continue;
+          if (Game.powder < pw) return; // ждём подвоза: заряд не урезаем
+          c.angle = deg;
+          c.powder = pw;
+          Game.playerFire();
+          return;
+        }
+      }
       return;
     }
     for (let pw = 1; pw <= MAX_POWDER; pw++) {
@@ -77,32 +80,6 @@ const Bot = {
       Game.playerFire();
       return;
     }
-  },
-
-  // Бой у ковша: дуга через сопку — низкий или навесной корень, упреждение (vx — скорость цели) тем же корнем.
-  // true — выстрелил или ждёт подвоза (заряд не урезаем); false — ни одна дуга не проходит над рельефом.
-  fireArc(aim, vx, B) {
-    const c = Game.cannon, pc = CFG.playerCannon;
-    for (let pw = 1; pw <= MAX_POWDER; pw++) {
-      const v = CFG.powderSpeed[pw] * B.speedMul;
-      for (const high of [false, true]) {
-        let th = Game.solveFromMuzzle(c.pivot, pc.barrelLength, 1, aim, v, high);
-        if (th === null) continue;
-        const tFlight = (aim.x - c.pivot.x) / (v * Math.cos(th));
-        const lead = { x: aim.x + vx * tFlight, y: aim.y };
-        th = Game.solveFromMuzzle(c.pivot, pc.barrelLength, 1, lead, v, high);
-        if (th === null) continue;
-        const deg = th * 180 / Math.PI;
-        if (deg < pc.minAngle || deg > pc.maxAngle) continue;
-        if (!Game.arcClears(c.pivot, pc.barrelLength, 1, th, v, lead)) continue;
-        if (Game.powder < pw) return true; // ждём подвоза: заряд не урезаем
-        c.angle = deg;
-        c.powder = pw;
-        Game.playerFire();
-        return true;
-      }
-    }
-    return false;
   },
 
   // Первый тип из предпочтений, которым ещё есть чем стрелять (иначе чугунное)

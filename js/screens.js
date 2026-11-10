@@ -31,15 +31,10 @@ const fmtTime = sec => `${Math.floor(sec / 60)}:${String(Math.floor(sec % 60)).p
 
 function starConditions(level) {
   const S = level.stars, W = level.win;
-  const list = [W.type === 'retake'
-    ? `Победа: продержаться ${fmtTime(W.time)} до подхода отряда или заставить десант уйти`
-    : W.type === 'survive'
+  const list = [W.type === 'survive'
     ? `Победа: продержаться ${fmtTime(W.time)} до отхода эскадры`
     : level.fleet.every(e => e.type === 'target') ? 'Победа: потопить все щиты' : 'Победа: потопить все корабли или заставить отступить'];
-  if (S.guns != null) {
-    const landing = (level.config && level.config.landing) || Batteries[level.battery].config.landing;
-    list.push(`Спасти не меньше ${S.guns} ${plural(S.guns, 'пушки', 'пушек', 'пушек')} батареи из ${landing.guns.length}`);
-  } else list.push(S.allies ? 'Все свои корабли на плаву' : `Крепость цела больше чем на ${Math.round(S.fortress * 100)}%`);
+  list.push(S.allies ? 'Все свои корабли на плаву' : `Крепость цела больше чем на ${Math.round(S.fortress * 100)}%`);
   list.push(isFinite(S.powder) ? `Потратить не больше ${S.powder} ${plural(S.powder, 'мешка', 'мешков', 'мешков')} пороха` : 'Без ограничения пороха');
   return list;
 }

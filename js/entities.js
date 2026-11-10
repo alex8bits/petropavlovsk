@@ -80,23 +80,6 @@ const Entities = {
     });
   },
 
-  // Бруствер занятой батареи в бою с десантом: ряды камня без перевязки на ровной площадке (CFG.landing.parapet).
-  // Мест под пушки поддержки не создаёт
-  createParapet(ground) {
-    const P = CFG.landing && CFG.landing.parapet;
-    if (!P) return [];
-    const m = CFG.brick.stone, { x0, cols, rows } = P;
-    const top = this.groundY(x0 + cols * m.w / 2);
-    const rects = [];
-    for (let r = 0; r < rows; r++) {
-      for (let c = 0; c < cols; c++) rects.push({ x: x0 + c * m.w + m.w / 2, y: top + m.h / 2 + r * m.h, w: m.w, h: m.h });
-    }
-    return Physics.buildBricks({
-      rects, material: m, frame: null, anchorBody: ground,
-      onBase: r => Math.abs(r.y - r.h / 2 - top) < 0.01, owner: 'fortress',
-    });
-  },
-
   // ---------- Земляной вал ----------
   // Статичная насыпь вплотную к стене со стороны моря: тыл отвесный, гребень, откос к пушке игрока.
   // Высота — доля высоты стены по уровню прокачки; без прокачки вала нет (null).
