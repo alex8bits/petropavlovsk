@@ -126,12 +126,12 @@ const BASE_CFG = {
     // (нижняя мачта, стеньга, брам-стеньга); decor — разрушаемые украшения: 'bowsprit' (бушприт),
     // 'taffrail' (кормовой фальшборт), 'boat' (шлюпка на корме).
     sloop: {
-      name: 'Шлюп', hp: 600, scale: 0.7, hullDensity: 1.2,
+      name: 'Шлюп', hp: 700, scale: 0.7, hullDensity: 1.2,
       speed: 0.9, fireDelay: [4.5, 6.5], aimError: 1.5,
       cannons: [-2.2], crew: 40, masts: [{ x: -1.2, h: 3.6 }, { x: 1.0, h: 3.2 }], decor: ['bowsprit', 'taffrail'],
     },
     frigate: {
-      name: 'Фрегат', hp: 960, scale: 0.9, hullDensity: 1.2,
+      name: 'Фрегат', hp: 1000, scale: 0.9, hullDensity: 1.2,
       speed: 0.6, fireDelay: [5.0, 7.0], aimError: 1.0,
       cannons: [-2.6, -0.3], crew: 60, masts: [{ x: -1.6, h: 4.6 }, { x: 0.5, h: 5.2 }, { x: 2.2, h: 4.0 }],
       decor: ['bowsprit', 'taffrail', 'boat'],
@@ -139,21 +139,21 @@ const BASE_CFG = {
     // Парусно-паровой шлюп (как Virago): мачты и гребное колесо посередине борта, труба над колесом.
     // Колесо — отдельная мишень (wheelHp); потеря парусов (по доле сбитых секций) или колеса — до трети скорости каждое.
     steamer: {
-      name: 'Пароход', hp: 667, scale: 0.72, hullDensity: 1.2,
+      name: 'Пароход', hp: 750, scale: 0.72, hullDensity: 1.2,
       speed: 1.0, fireDelay: [4.5, 6.5], aimError: 1.5,
       cannons: [-2.4], crew: 40, masts: [{ x: -1.5, h: 3.4 }, { x: 1.4, h: 3.0 }, { x: 2.6, h: 2.6 }], decor: ['bowsprit', 'taffrail'],
       wheel: { x: 0.3, r: 0.75 }, funnel: { x: 0.3, h: 1.7, w: 0.32 },
     },
     // Флагман: крупнее фрегата, три пушки, прочный корпус и большая команда
     flagship: {
-      name: 'Флагман', hp: 1280, scale: 1.0, hullDensity: 1.2,
+      name: 'Флагман', hp: 1350, scale: 1.0, hullDensity: 1.2,
       speed: 0.5, fireDelay: [5.0, 7.0], aimError: 1.0,
       cannons: [-2.6, -1.5, 0.0], crew: 80, masts: [{ x: -0.75, h: 5.0 }, { x: 1.1, h: 5.6 }, { x: 2.6, h: 4.4 }],
       decor: ['bowsprit', 'taffrail', 'boat'],
     },
     // Учебный щит: плот с дощатым щитом (shieldCols × shieldRows досок), без пушек и мачт; стоит на якоре; не отступает (rout: false)
     target: {
-      name: 'Учебный щит', hp: 120, scale: 0.55, hullDensity: 1.2,
+      name: 'Учебный щит', hp: 150, scale: 0.55, hullDensity: 1.2,
       speed: 1.6, fireDelay: [5, 5], aimError: 0,
       cannons: [], crew: 0, masts: [], decor: [], shieldCols: 3, shieldRows: 3, rout: false,
     },
@@ -185,7 +185,7 @@ const BASE_CFG = {
     crewLoss: { hit: 0.6, blast: 0.6, fire: 1.2 },
     // Отступление: корабль, у которого корпус ≤ hp от maxHp или людей ≤ men от menMax, прекращает огонь
     // и уходит к правому краю; ушёл разбитым — побеждён (как потоплен). Тип с rout: false не отступает.
-    // HP кораблей подняты × 4/3 (было 450/720/500/960), чтобы до отхода снималась прежняя прочность.
+    // HP кораблей подняты вместе с отступлением: шлюп 700, фрегат 1000, пароход 750, флагман 1350 (было 450/720/500/960).
     rout: { hp: 0.25, men: 0.3 },
     lostOffset: 0.4,        // доска щита или декора сдвинута от своего места на столько, м — считается потерянной
     shellPower: 1.5,    // множитель энергии вражеских ядер по кирпичам крепости

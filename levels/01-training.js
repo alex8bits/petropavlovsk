@@ -43,5 +43,6 @@ Levels.add({
   ],
 
   win: 'sinkAll',
-  stars: { fortress: 0.75, powder: 50 },
+  // Бот без прокачки тратит 29–68 мешков (медиана 40)
+  stars: { fortress: 0.75, powder: 45 },
 });
