@@ -1,5 +1,8 @@
 // Отрисовка на Canvas: небо, берег, кирпичи, корабли, вода, интерфейс.
 
+// Смещения колёс лафета пушки десанта (по оси x, в метрах)
+const LANDING_WHEEL_DX = [-0.2, 0.2];
+
 const Render = {
   canvas: null, ctx: null, s: 30, ox: 0, buttons: [], clouds: [],
   // Шрифты канваса — те же, что в css/ui.css (грузятся с Google Fonts)
@@ -133,6 +136,7 @@ const Render = {
       return;
     }
     for (const b of game.fortress) if (b.alive) this.drawBrick(b);
+    if (Landing.active) this.drawLanding(game);
     if (game.rampart) this.drawRampart(game.rampart);
     this.drawPlayerCannon(game.cannon);
     for (const g of game.fortGuns) if (g.alive) this.drawFortGun(g);
@@ -472,6 +476,125 @@ const Render = {
       ctx.beginPath(); ctx.arc(dx * s, g.hh * 0.6 * s, 0.13 * s, 0, Math.PI * 2); ctx.fill();
     }
     ctx.restore();
+  },
+
+  // Десант на площадке батареи: флаг, пушки с шагами порчи, фигурки, шлюпки (только рисунок)
+  drawLanding(game) {
+    const ctx = this.ctx, s = this.s, L = Landing, P = L.P, F = CFG.flagpole;
+    const t = Physics.time;
+    // Флаг над батареей: французский, после победы — Андреевский
+    const fx = P.area[0] + 0.3, fy = this.groundY(fx);
+    ctx.strokeStyle = '#3b2b1d';
+    ctx.lineWidth = Math.max(2, 0.12 * s);
+    ctx.beginPath(); ctx.moveTo(this.X(fx), this.Y(fy)); ctx.lineTo(this.X(fx), this.Y(fy + 2.6)); ctx.stroke();
+    ctx.fillStyle = '#c8a24a';
+    ctx.beginPath(); ctx.arc(this.X(fx), this.Y(fy + 2.7), 0.13 * s, 0, Math.PI * 2); ctx.fill();
+    Flags.draw(this, game.state === 'win' ? 'andrew' : 'france', fx + 0.06, fy + 2.5, 0, F.flagW, F.flagW * 2 / 3, t);
+
+    // Пушки батареи
+    for (const g of L.guns) {
+      if (g.lostBy === 'wreck' && g.fallT > 1.5) continue;
+      const shot = g.lostBy === 'shot', fall = g.lostBy === 'wreck' ? g.fallT : 0;
+      const gx = g.x + fall * 2, gy = this.groundY(g.x) - fall * fall * 4;
+      ctx.save();
+      ctx.translate(this.X(gx), this.Y(gy));
+      ctx.rotate(-fall * 2);
+      ctx.fillStyle = shot ? '#2a1d11' : '#6b4a2b';
+      ctx.fillRect(-0.35 * s, -0.3 * s, 0.7 * s, 0.3 * s);
+      ctx.fillStyle = '#3d2a18';
+      for (const dx of LANDING_WHEEL_DX) {
+        ctx.beginPath(); ctx.arc(dx * s, -0.1 * s, 0.13 * s, 0, Math.PI * 2); ctx.fill();
+      }
+      if (g.step >= 1) {
+        ctx.strokeStyle = '#d8cfae';
+        ctx.lineWidth = Math.max(1, 0.04 * s);
+        ctx.beginPath();
+        ctx.moveTo(-0.3 * s, -0.3 * s); ctx.lineTo(-0.55 * s, -0.12 * s);
+        ctx.moveTo(0.3 * s, -0.3 * s); ctx.lineTo(0.5 * s, -0.05 * s);
+        ctx.stroke();
+      }
+      ctx.restore();
+      const ang = shot ? -0.4 : g.step >= 2 ? -0.15 : 0.05;
+      // Ось ствола поднята на 0,4 м над основанием, поворот при падении учтён
+      const ox = -0.4 * Math.sin(fall * 2), oy = 0.4 * Math.cos(fall * 2);
+      this.drawBarrel(gx + ox, gy + oy, ang + fall * 2, 1.2, 0.24, 0, '#2c2f33', 0.2);
+      if (g.step >= 2 && !fall) {
+        ctx.fillStyle = '#8a8d90';
+        ctx.fillRect(this.X(gx + 0.55), this.Y(gy + 0.12), 0.14 * s, 0.1 * s);
+      }
+      if (!g.lost) {
+        // Полоса порчи
+        const w = 1, x0 = g.x - w / 2, y0 = gy + 0.95;
+        ctx.fillStyle = 'rgba(0,0,0,0.45)';
+        ctx.fillRect(this.X(x0), this.Y(y0), w * s, 0.1 * s);
+        ctx.fillStyle = g.wreck < 1 / 3 ? '#e0c050' : g.step >= P.steps.length - 1 ? '#e05040' : '#e08a40';
+        ctx.fillRect(this.X(x0), this.Y(y0), w * s * Math.min(1, g.wreck), 0.1 * s);
+        ctx.fillStyle = '#fff';
+        for (const st of P.steps) ctx.fillRect(this.X(x0 + w * st) - 0.5, this.Y(y0) - 0.02 * s, 1, 0.14 * s);
+      }
+    }
+
+    // Фигурки
+    const lw = Math.max(1.5, 0.06 * s), h = P.manHeight;
+    for (const m of L.men) {
+      const dead = m.state === 'dead';
+      const base = this.groundY(m.x), dir = m.dir || 1;
+      const moving = m.state === 'walk' || m.state === 'flee' || m.state === 'leave';
+      const sw = moving ? Math.sin(m.phase) * 0.18 * h : 0;
+      ctx.save();
+      if (dead) ctx.globalAlpha = Math.max(0, 1 - m.t / P.deadTime);
+      ctx.translate(this.X(m.x), this.Y(base));
+      let lean = m.state === 'flee' ? 0.35 * dir : m.state === 'work' ? 0.25 * dir : 0;
+      if (dead) lean = Math.PI / 2 * dir;
+      ctx.rotate(lean);
+      const u1 = h * s;
+      ctx.lineCap = 'round';
+      ctx.lineWidth = lw;
+      // Ноги
+      ctx.strokeStyle = '#d8d4c8';
+      ctx.beginPath();
+      ctx.moveTo(0, -0.5 * u1); ctx.lineTo(-sw * s, 0);
+      ctx.moveTo(0, -0.5 * u1); ctx.lineTo(sw * s, 0);
+      ctx.stroke();
+      // Туловище
+      ctx.strokeStyle = '#2c3f7a';
+      ctx.lineWidth = lw * 1.6;
+      ctx.beginPath(); ctx.moveTo(0, -0.5 * u1); ctx.lineTo(0, -0.82 * u1); ctx.stroke();
+      ctx.lineWidth = lw;
+      // Руки и ружьё
+      ctx.beginPath();
+      if (m.state === 'work') {
+        ctx.moveTo(0, -0.78 * u1); ctx.lineTo(0.2 * dir * u1, -0.55 * u1);
+      } else {
+        ctx.moveTo(0, -0.78 * u1); ctx.lineTo(0.1 * dir * u1, -0.58 * u1);
+      }
+      ctx.stroke();
+      if (m.state !== 'work') {
+        ctx.strokeStyle = '#2a2420';
+        ctx.beginPath(); ctx.moveTo(-0.08 * dir * u1, -0.6 * u1); ctx.lineTo(0.05 * dir * u1, -1.05 * u1); ctx.stroke();
+      }
+      // Голова и шапка
+      ctx.fillStyle = '#e0bf9a';
+      ctx.beginPath(); ctx.arc(0, -0.9 * u1, 0.075 * u1, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = '#23252b';
+      ctx.fillRect(-0.075 * u1, -1.0 * u1, 0.15 * u1, 0.07 * u1);
+      ctx.restore();
+    }
+
+    // Шлюпки у подножия обрыва
+    for (let i = 0; i < 3; i++) {
+      const x = P.edgeX + 2 + i * 1.6, wy = Physics.waterY(x);
+      const tilt = Math.sin(t * 1.6 + i * 1.7) * 0.08;
+      ctx.save();
+      ctx.translate(this.X(x), this.Y(wy));
+      ctx.rotate(-tilt);
+      ctx.fillStyle = '#3b2a1c';
+      ctx.beginPath();
+      ctx.moveTo(-0.6 * s, -0.25 * s); ctx.lineTo(0.6 * s, -0.25 * s);
+      ctx.lineTo(0.45 * s, 0.05 * s); ctx.lineTo(-0.45 * s, 0.05 * s);
+      ctx.closePath(); ctx.fill();
+      ctx.restore();
+    }
   },
 
   // Труба парохода над колесом (только рисунок, ядра её не задевают)
@@ -986,6 +1109,11 @@ const Render = {
       delete this.hud.fortress;
       this.hud.allies = box(rx + 4 * u, ry + 59 * u, rw - 8 * u, 52 * u);
       this.hud.fortGuns = box(rx + 4 * u, ry + 113 * u, rw - 8 * u, 26 * u);
+      if (Landing.active) {
+        this.hud.landing = box(rx + 4 * u, ry + 111 * u, rw - 8 * u, 26 * u);
+        this.hud.batteryGuns = box(rx + 4 * u, ry + 137 * u, rw - 8 * u, 26 * u);
+        this.hud.fortGuns = box(rx + 4 * u, ry + 163 * u, rw - 8 * u, 26 * u);
+      }
     }
     ctx.fillStyle = 'rgba(15, 25, 35, 0.72)';
     this.roundRect(px, py, pw, ph, 8 * u); ctx.fill();
@@ -1076,14 +1204,14 @@ const Render = {
     // Правая панель: состояние
     ctx.font = `${13 * u}px ${this.FONT}`;
     ctx.fillStyle = 'rgba(15, 25, 35, 0.72)';
-    this.roundRect(rx, ry, rw, (harbour ? 146 : 120) * u, 8 * u); ctx.fill();
+    this.roundRect(rx, ry, rw, ((harbour ? 146 : 120) + (harbour && Landing.active ? 52 : 0)) * u, 8 * u); ctx.fill();
     ctx.fillStyle = '#fff';
     const remain = game.surviveLeft(), leave = game.leaveLeft();
     const mmss = t => { const n = Math.ceil(t); return `${Math.floor(n / 60)}:${String(n % 60).padStart(2, '0')}`; };
     const drill = CFG.fleet.every(e => e.type === 'target');
     const status = drill ? `Потоплено: ${game.sunk} / ${CFG.fleet.length}` : `Побеждено: ${game.sunk + (game.routed || 0)} / ${CFG.fleet.length}`;
     if (leave !== null) ctx.fillStyle = leave < 15 ? '#ff8a7a' : '#fff';
-    ctx.fillText(remain !== null ? `${status} · держаться ${mmss(remain)}` : leave !== null ? `${status} · уйдёт ${mmss(leave)}` : status,
+    ctx.fillText(remain !== null ? `${status} · ${CFG.win.type === 'retake' ? 'отряд через' : 'держаться'} ${mmss(remain)}` : leave !== null ? `${status} · уйдёт ${mmss(leave)}` : status,
       rx + 12 * u, ry + 18 * u);
     const bar = (label, k, y, color) => {
       ctx.fillStyle = '#fff';
@@ -1106,8 +1234,18 @@ const Render = {
           ctx.fillText('на дне', rx + 96 * u, y);
         }
       });
+      let supY = 126;
+      if (Landing.active) {
+        bar('Десант', Landing.alive() / Landing.total, ry + 124 * u, '#7a8fd0');
+        ctx.fillStyle = '#fff';
+        ctx.textAlign = 'center';
+        ctx.fillText(`${Landing.alive()} / ${Landing.total}`, rx + 162.5 * u, ry + 124 * u);
+        ctx.textAlign = 'left';
+        ctx.fillText(`Пушки батареи: ${Landing.gunsSaved()} / ${Landing.guns.length}`, rx + 12 * u, ry + 150 * u);
+        supY = 176;
+      }
       ctx.fillStyle = '#fff';
-      ctx.fillText(`Пушки поддержки: ${game.fortGuns.filter(g => g.alive).length} / ${game.fortGuns.length}`, rx + 12 * u, ry + 126 * u);
+      ctx.fillText(`Пушки поддержки: ${game.fortGuns.filter(g => g.alive).length} / ${game.fortGuns.length}`, rx + 12 * u, ry + supY * u);
     } else {
       const integ = game.fortressIntegrity();
       bar('Крепость', integ, ry + 72 * u, integ < CFG.lose.fortressMinIntegrity + 0.15 ? '#e05040' : '#7bc36a');

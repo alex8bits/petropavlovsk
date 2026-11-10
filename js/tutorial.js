@@ -6,7 +6,8 @@
 // Шаг: { text: строка или (game) => строка, focus?: что подсветить, when?(game), done(game, since), after? }
 //   focus — 'cannon' (пушка на берегу) или элемент интерфейса: 'angle', 'store', 'powder', 'ball', 'fire',
 //           'status', 'cannonHp', 'fortress', 'fortGuns',
-//           'allies' (полосы своих кораблей, бой у ковша)
+//           'allies' (полосы своих кораблей, бой у ковша), 'landing' (полоса десанта),
+//           'batteryGuns' (пушки батареи, бой с десантом)
 //   since — снимок боя в момент показа шага: { angle, powder, shots, hits, sunk, ballType, time }
 //   after — шаг уходит сам через столько секунд (вместо done или вместе с ним: что раньше)
 

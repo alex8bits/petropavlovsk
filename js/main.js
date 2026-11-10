@@ -37,6 +37,7 @@ const Game = {
     this.ground = null; this.cannon = null; this.rampart = null; this.ammo = {};
     this.fortress = []; this.fortGuns = []; this.allies = []; this.ships = []; this.balls = []; this.impacts = [];
     this.keys = {};
+    Landing.stop();
     Tutorial.stop();
   },
 
@@ -79,6 +80,8 @@ const Game = {
       this.cannon = Entities.createPlayerCannon(this.allies[hostIdx]);
       const mounts = this.allies.filter((s, i) => CFG.allies[i].support).slice(0, CFG.fortGuns.count);
       this.fortGuns = mounts.map(s => Entities.createShipFortGun(s));
+      // Бой с десантом: бруствер занятой батареи на площадке
+      if (CFG.landing) this.fortress = Entities.createParapet(this.ground);
     } else {
       this.fortress = Entities.createFortress(this.ground);
       this.rampart = Entities.createRampart();
@@ -87,6 +90,7 @@ const Game = {
     }
     Physics.world.on('begin-contact', c => this.onContact(c));
     Physics.world.on('pre-solve', c => this.onPreSolve(c));
+    Landing.reset();
   },
 
   // ---------- Попадания ----------
@@ -179,6 +183,8 @@ const Game = {
   processImpacts() {
     for (const imp of this.impacts) {
       const { ball, target, x, y } = imp;
+      // Десант: удар ядра игрока у площадки (Landing сам отсеет дальние)
+      if (Landing.active && ball.owner === 'player') Landing.onImpact(ball, x, y, imp.energy, ball.B.damage);
       // Точность игрока: ядро его пушки задело корабль (считается один раз на ядро)
       if (ball.owner === 'player' && !ball.fromFort && !ball.scored &&
           !ball.B.shard && (target.kind === 'shipGun' || target.kind === 'wheel' || this.shipOf(target))) { ball.scored = true; this.hits++; }
@@ -279,6 +285,7 @@ const Game = {
       br.body.applyLinearImpulse(V(n.x * X.impulse * k, (n.y + 0.3) * X.impulse * k), p, true);
       this.damageBrick(br, X.brick * k);
     }
+    if (Landing.active && ball.owner === 'player' && !under) Landing.onBlast(x, y);
     if (under) {
       Particles.waterBlast(x, surf, surf - y);
       Sound.event('blast', { x, power: 0.7 });
@@ -811,6 +818,9 @@ const Game = {
     // Пушки крепости
     for (const g of this.fortGuns) if (g.alive) this.fortGunAI(g, dt);
 
+    // Десант на площадке батареи
+    if (Landing.active) Landing.step(dt, this.state === 'play');
+
     // Корабли: плавучесть, ход, ИИ
     for (const s of this.ships) {
       if (s.removed) continue;
@@ -868,6 +878,8 @@ const Game = {
       if (!b.alive) continue;
       b.age += dt;
       const p = b.body.getPosition(), v = b.body.getLinearVelocity();
+      // Ядро игрока низко над площадкой сбивает десант
+      if (Landing.active && b.owner === 'player') Landing.sweepBall(b, p.x, p.y, Math.hypot(v.x, v.y), b.B.radius);
       const surf = Physics.waterY(p.x);
       // Ядро в трюме корабля — сухое и остаётся там (утяжеляет корабль)
       const inHold = this.insideHull(p);
@@ -1092,7 +1104,19 @@ const Game = {
       this.state = 'lose'; this.message = this.escaped > 1 ? 'Корабли ушли' : 'Корабль ушёл';
       return;
     }
+    // Бой «отбить батарею»: победа — отряд подошёл или десант ушёл с потерями; поражение — испорчены все пушки
+    if (CFG.win.type === 'retake' && Landing.active) {
+      if (Landing.allLost()) { this.state = 'lose'; this.message = 'Десант испортил пушки батареи'; return; }
+      if (Landing.routedByLoss || this.time >= CFG.win.time) {
+        this.state = 'win';
+        this.message = Landing.routedByLoss ? 'Десант понёс потери и ушёл к шлюпкам' : (CFG.win.message || 'Отряд подошёл — десант ушёл к шлюпкам');
+        Landing.startLeave();
+        for (const s of this.ships) if (s.alive && !s.ally) s.retreat = true;
+        return;
+      }
+    }
     if (this.spawnIndex >= CFG.fleet.length && this.sunk + this.routed >= CFG.fleet.length) {
+      if (Landing.active) Landing.startLeave();
       this.state = 'win';
       this.message = this.routed ? `Неприятель отбит: потоплено ${this.sunk}, отступило ${this.routed}` : 'Все корабли потоплены!';
       return;
@@ -1106,7 +1130,7 @@ const Game = {
 
   // Сколько секунд осталось продержаться (только в бою на удержание), иначе null
   surviveLeft() {
-    return CFG.win.type === 'survive' ? Math.max(0, CFG.win.time - this.time) : null;
+    return ['survive', 'retake'].includes(CFG.win.type) ? Math.max(0, CFG.win.time - this.time) : null;
   },
 
   // Через сколько секунд уйдёт ближайший корабль со сроком (leaveAt), иначе null
@@ -1122,19 +1146,21 @@ const Game = {
 
   // Итоги боя и звёзды: 1 — победа, 2 — крепость цела больше чем на stars.fortress,
   // 3 — пороха потрачено не больше stars.powder. Без победы звёзд нет.
-  // В бою со stars.allies вторая звезда — все свои корабли на плаву.
+  // В бою со stars.allies вторая звезда — все свои корабли на плаву; со stars.guns — спасено не меньше guns пушек батареи.
   results() {
     const S = this.level.stars, win = this.state === 'win';
     const integrity = CFG.scene === 'harbour' ? null : this.fortressIntegrity();
+    const gunsSaved = Landing.active ? Landing.gunsSaved() : null;
     return {
       win, message: this.message,
+      gunsSaved, gunsTotal: Landing.active ? Landing.guns.length : null,
       sunk: this.sunk, total: CFG.fleet.length, sunkTypes: { ...this.sunkTypes },
       routed: this.routed, routedTypes: { ...this.routedTypes },
       shots: this.shots, hits: this.hits,
       accuracy: this.shots ? this.hits / this.shots : 0,
       powderSpent: this.powderSpent, integrity, time: this.time,
       alliesAfloat: this.allies.filter(s => s.alive).length, alliesTotal: this.allies.length,
-      stars: [win, win && (S.allies ? this.allies.every(s => s.alive) : integrity > S.fortress), win && this.powderSpent <= S.powder],
+      stars: [win, win && (S.guns != null ? gunsSaved >= S.guns : S.allies ? this.allies.every(s => s.alive) : integrity > S.fortress), win && this.powderSpent <= S.powder],
     };
   },
 };

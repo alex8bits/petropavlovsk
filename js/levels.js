@@ -14,14 +14,18 @@
 //               подвоз идёт, только когда запас ниже вместимости).
 //               powderStore.resupply: false — подвоза нет весь бой (прокачка «Подвоз» не действует)
 //               ammo — покупные ядра, выданные на этот бой сверх купленных игроком
+//               scene/shore/allies/landing можно задать и в уровне — поверх батареи
 //   fleet     — эскадра: [{ t, type, stopX, x0?, name?, flag?, speedMul?, hpMul?, leaveAt? }] — когда (с), какой
 //               корабль, где встаёт на якорь; x0 — где корабль появляется, м (по умолчанию за правым краем, width + 6);
 //               name — историческое имя, flag — 'uk' (по умолчанию) или 'france';
 //               leaveAt — на какой секунде боя корабль уходит: ушёл живым — бой проигран
-//   win       — условие победы: 'sinkAll' (потопить всех) или { type: 'survive', time: с, message? } —
-//               продержаться столько секунд (потопить всех — тоже победа); message — текст победы вместо «Батарея выстояла…»
+//   win       — условие победы: 'sinkAll' (потопить всех), { type: 'survive', time: с, message? } —
+//               продержаться столько секунд (потопить всех — тоже победа); message — текст победы вместо «Батарея выстояла…»,
+//               { type: 'retake', time: с, message? } — бой с десантом (config.landing): победа — прошло time с (подошёл отряд)
+//               или десант ушёл (людей ≤ landingDefaults.rout); поражение — потеряны все пушки батареи или свой корабль с key
 //   stars     — { fortress: доля целой кладки для 2-й звезды, powder: мешков пороха не больше для 3-й,
-//               allies: true — вторая звезда за то, что все свои корабли на плаву (вместо fortress) }
+//               allies: true — вторая звезда за то, что все свои корабли на плаву (вместо fortress),
+//               guns: N — вторая звезда за то, что спасено не меньше N пушек батареи (бой с десантом) }
 //   tutorial  — необязательно: подсказки по ходу боя [{ text, focus?, when?, done?, after? }] (формат — в js/tutorial.js);
 //               показываются, пока бой не выигран и подсказки включены в настройках
 
@@ -128,11 +132,13 @@ const Levels = {
     }
     if (this.get(def.id)) throw new Error(`Уровень ${def.id} добавлен дважды`);
     if (!Batteries[def.battery]) throw new Error(`Уровень ${def.id}: неизвестная батарея ${def.battery}`);
-    const BC = Batteries[def.battery].config;
-    if (BC.scene === 'harbour') {
-      if (!(BC.allies || []).some(a => a.key)) throw new Error(`Место ${def.battery}: нет своего корабля с key`);
-      if (!(BC.allies || []).some(a => a.player)) throw new Error(`Место ${def.battery}: нет своего корабля с player`);
-      for (const a of BC.allies) {
+    // Сцена и свои корабли — из уровня или из батареи (уровень может включить harbour сам)
+    const BC = Batteries[def.battery].config, LC = def.config || {};
+    const scene = LC.scene || BC.scene, allies = LC.allies || BC.allies || [];
+    if (scene === 'harbour') {
+      if (!allies.some(a => a.key)) throw new Error(`Место ${def.battery}: нет своего корабля с key`);
+      if (!allies.some(a => a.player)) throw new Error(`Место ${def.battery}: нет своего корабля с player`);
+      for (const a of allies) {
         if (!BASE_CFG.ships[a.type] || typeof BASE_CFG.ships[a.type] !== 'object') throw new Error(`Место ${def.battery}: неизвестный корабль ${a.type}`);
       }
     }
@@ -144,8 +150,12 @@ const Levels = {
     }
     let win = def.win || 'sinkAll';
     if (typeof win === 'string') win = { type: win };
-    if (!['sinkAll', 'survive'].includes(win.type)) throw new Error(`Уровень ${def.id}: неизвестное условие победы ${win.type}`);
+    if (!['sinkAll', 'survive', 'retake'].includes(win.type)) throw new Error(`Уровень ${def.id}: неизвестное условие победы ${win.type}`);
     if (win.type === 'survive' && !(win.time > 0)) throw new Error(`Уровень ${def.id}: у боя на удержание нет time`);
+    if (win.type === 'retake' && !(win.time > 0)) throw new Error(`Уровень ${def.id}: у боя с десантом нет time`);
+    if (win.type === 'retake' && !(LC.landing || BC.landing)) throw new Error(`Уровень ${def.id}: у боя с десантом нет config.landing`);
+    const guns = (def.stars || {}).guns;
+    if (guns !== undefined && !(Number.isInteger(guns) && guns >= 1)) throw new Error(`Уровень ${def.id}: stars.guns — не целое число ≥ 1`);
     def = { config: {}, ...def, win, stars: { fortress: 0.75, powder: Infinity, ...def.stars } };
     this.list.push(def);
     this.list.sort((a, b) => a.n - b.n);
