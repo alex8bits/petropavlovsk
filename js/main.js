@@ -11,7 +11,7 @@ const Game = {
   onEnd: null,   // вызывается с итогами боя, когда бой кончился и прошла пауза endDelay
   endDelay: 2.5, // с: дать досмотреть, как тонет последний корабль
   time: 0,
-  ground: null, rampart: null, fortress: [], cannon: null, fortGuns: [], ships: [], balls: [], looseBricks: [],
+  ground: null, rampart: null, fortress: [], cannon: null, fortGuns: [], allies: [], ships: [], balls: [], looseBricks: [],
   ammo: {},      // запас покупных ядер на этот бой: тип → штук (чугунное — без счёта)
   spawnIndex: 0, sunk: 0, impacts: [], message: '',
   keys: {},
@@ -35,7 +35,7 @@ const Game = {
     Physics.world = null;
     Particles.list = [];
     this.ground = null; this.cannon = null; this.rampart = null; this.ammo = {};
-    this.fortress = []; this.fortGuns = []; this.ships = []; this.balls = []; this.impacts = [];
+    this.fortress = []; this.fortGuns = []; this.allies = []; this.ships = []; this.balls = []; this.impacts = [];
     this.keys = {};
     Tutorial.stop();
   },
@@ -50,6 +50,7 @@ const Game = {
     this.impacts = [];
     this.spawnIndex = 0;
     this.sunk = 0;
+    this.keyLost = null;
     this.sunkTypes = {};   // потоплено по типам кораблей — для награды в казну
     this.ammo = { ...CFG.ammo };
     this.routed = 0;       // кораблей, ушедших разбитыми (CFG.ships.rout) — побеждены, как потопленные
@@ -63,10 +64,27 @@ const Game = {
     this.powder = CFG.powderStore.start; // мешков на складе
     this.powderTimer = 0;                  // сколько прошло с последнего подвоза
     this.ground = Entities.createGround();
-    this.fortress = Entities.createFortress(this.ground);
-    this.rampart = Entities.createRampart();
-    this.cannon = Entities.createPlayerCannon();
-    this.fortGuns = Entities.fortGunSpots.map(p => Entities.createFortGun(p.x, p.y));
+    this.allies = [];
+    if (CFG.scene === 'harbour') {
+      this.fortress = [];
+      this.rampart = null;
+      Entities.fortGunSpots = [];
+      for (const A of CFG.allies) {
+        const s = Entities.createShip(A.type, A.x, A.x, { ...A, facing: A.facing ?? 1, ally: true });
+        this.ships.push(s);
+        this.allies.push(s);
+      }
+      const hostIdx = CFG.allies.findIndex(A => A.player);
+      if (hostIdx === -1) throw new Error('Сцена harbour: нет своего корабля с player');
+      this.cannon = Entities.createPlayerCannon(this.allies[hostIdx]);
+      const mounts = this.allies.filter((s, i) => CFG.allies[i].support).slice(0, CFG.fortGuns.count);
+      this.fortGuns = mounts.map(s => Entities.createShipFortGun(s));
+    } else {
+      this.fortress = Entities.createFortress(this.ground);
+      this.rampart = Entities.createRampart();
+      this.cannon = Entities.createPlayerCannon();
+      this.fortGuns = Entities.fortGunSpots.map(p => Entities.createFortGun(p.x, p.y));
+    }
     Physics.world.on('begin-contact', c => this.onContact(c));
     Physics.world.on('pre-solve', c => this.onPreSolve(c));
   },
@@ -93,6 +111,12 @@ const Game = {
   // ядро пушки крепости — кладку крепости и наши пушки (ствол торчит над зубцами)
   ownHit(ball, ud) {
     if (!ud) return false;
+    // Ядро игрока и пушек поддержки не задевает свои корабли и пушки на них (бой у ковша)
+    if (ball.owner === 'player') {
+      const sh = this.shipOf(ud);
+      if (sh && sh.ally) return true;
+      if (ud.kind === 'fortGun' && ud.host) return true;
+    }
     if (ball.fromFort) return (ud.kind === 'brick' && ud.owner === 'fortress') || ud.kind === 'fortGun' || ud.kind === 'cannon' || ud.kind === 'rampart';
     return ball.owner !== 'player' && this.shipOf(ud) === ball.owner;
   },
@@ -223,7 +247,7 @@ const Game = {
     const share = d => Math.max(0, 1 - d / R);
     let hurt = false;
     for (const s of this.ships) {
-      if (!s.alive) continue;
+      if (!s.alive || (s.ally && ball.owner === 'player')) continue;
       // Расстояние — до корпуса (в трюме — 0) или ближайшей доски корабля (мачты, декор)
       let d = this.distToBody(s.hull, x, y);
       for (const b of s.bricks) if (b.alive && d > 0) d = Math.min(d, this.distToBody(b.body, x, y));
@@ -247,6 +271,7 @@ const Game = {
     // Доски и кирпичи: урон, разрыв соединений, толчок от центра
     for (const br of this.allBricks()) {
       if (!br.alive || br.tag === 'mast') continue;
+      if (ball.owner === 'player' && br.owner && br.owner.ally) continue;
       const p = br.body.getPosition(), d = Math.hypot(p.x - x, p.y - y), k = share(d);
       if (k <= 0) continue;
       for (const j of [...br.joints]) if (Math.random() < k * X.joints) Physics.breakJoint(j);
@@ -350,7 +375,7 @@ const Game = {
     // Цель — ближайший живой неразбитый корабль в пределах экрана; разбитый — если других нет
     let target = null, spare = null;
     for (const s of this.ships) {
-      if (!s.alive) continue;
+      if (!s.alive || s.ally) continue;
       const sp = s.hull.getPosition();
       if (sp.x > CFG.world.width - 1) continue;
       if (sp.x - gun.body.getPosition().x > CFG.fortGuns.maxRange) continue; // далеко — не достанем
@@ -363,8 +388,11 @@ const Game = {
     const pv = Entities.fortGunPivot(gun);
     const sp = target.hull.getPosition(), sv = target.hull.getLinearVelocity();
     // Подходящие заряды; берём случайный. Упреждение на ход корабля — по настройке.
-    const options = [];
-    for (let powder = 1; powder <= MAX_POWDER; powder++) {
+    // Бой у ковша: дуги через сопку (оба корня), без упреждения
+    let options = [];
+    if (CFG.scene === 'harbour') options = this.aimOptions(pv, F.barrelLength, 1, { x: sp.x, y: sp.y + 0.2 },
+      p => CFG.powderSpeed[p] * CFG.balls[F.ball].speedMul, 0.05, CFG.ships.highArcMax);
+    else for (let powder = 1; powder <= MAX_POWDER; powder++) {
       const v = CFG.powderSpeed[powder];
       let aim = { x: sp.x, y: sp.y + 0.2 }, th = this.solveFromMuzzle(pv, F.barrelLength, 1, aim, v);
       if (th !== null && F.leadTarget) {
@@ -535,8 +563,12 @@ const Game = {
     ship.alive = false;
     ship.hp = 0;
     ship.deadTime = 0;
-    this.sunk++;
-    this.sunkTypes[ship.type] = (this.sunkTypes[ship.type] || 0) + 1;
+    if (ship.ally) {
+      if (ship.key && !this.keyLost) this.keyLost = ship;
+    } else {
+      this.sunk++;
+      this.sunkTypes[ship.type] = (this.sunkTypes[ship.type] || 0) + 1;
+    }
     Sound.event('sink', { x: ship.hull.getPosition().x });
     // Надстройка разваливается
     for (const br of ship.bricks) for (const j of [...br.joints]) if (Math.random() < 0.5) Physics.breakJoint(j);
@@ -613,24 +645,54 @@ const Game = {
     c.recoil = 1;
   },
 
-  // Решение баллистической задачи: угол возвышения для попадания в цель (низкая траектория)
+  // Решение баллистической задачи: угол возвышения для попадания в цель
+  // (по умолчанию — низкая траектория, high — навесная).
   // Угол возвышения с учётом того, что ядро стартует из дула (на расстоянии L от оси).
   // dir: +1 — стрельба вправо, -1 — влево. Несколько итераций сходятся быстро.
-  solveFromMuzzle(pivot, L, dir, target, v) {
-    let th = this.solveAngle(dir * (target.x - pivot.x), target.y - pivot.y, v);
+  solveFromMuzzle(pivot, L, dir, target, v, high = false) {
+    let th = this.solveAngle(dir * (target.x - pivot.x), target.y - pivot.y, v, high);
     for (let k = 0; k < 4 && th !== null; k++) {
       const mx = pivot.x + dir * Math.cos(th) * L, my = pivot.y + Math.sin(th) * L;
-      th = this.solveAngle(dir * (target.x - mx), target.y - my, v);
+      th = this.solveAngle(dir * (target.x - mx), target.y - my, v, high);
     }
     return th;
   },
 
-  solveAngle(dx, dy, v) {
+  solveAngle(dx, dy, v, high = false) {
     const g = CFG.world.gravity;
     const v2 = v * v;
     const disc = v2 * v2 - g * (g * dx * dx + 2 * dy * v2);
     if (disc < 0) return null;
-    return Math.atan2(v2 - Math.sqrt(disc), g * dx);
+    return Math.atan2(v2 + (high ? 1 : -1) * Math.sqrt(disc), g * dx);
+  },
+
+  // Дуга из дула (угол th, скорость v, dir ±1) проходит над рельефом до цели: точки через 0,25 м по x
+  // выше земли на clear м (вода не мешает — ядро падает в неё только у цели)
+  arcClears(pivot, L, dir, th, v, target, clear = 0.3) {
+    const g = CFG.world.gravity, c = Math.cos(th), t = Math.tan(th);
+    const x0 = pivot.x + dir * c * L, y0 = pivot.y + Math.sin(th) * L;
+    const span = dir * (target.x - x0);
+    for (let d = 0.25; d < span - 0.5; d += 0.25) {
+      const y = y0 + t * d - g * d * d / (2 * v * v * c * c);
+      if (y < Entities.groundY(x0 + dir * d) + clear) return false;
+    }
+    return true;
+  },
+
+  // Все годные дуги на цель: заряды 1…MAX_POWDER, оба корня; угол в (minTh, maxTh), дуга над рельефом.
+  // speed(p) — скорость ядра на заряде p
+  aimOptions(pivot, L, dir, target, speed, minTh, maxTh) {
+    const out = [];
+    for (let p = 1; p <= MAX_POWDER; p++) {
+      const v = speed(p);
+      for (const high of [false, true]) {
+        const th = this.solveFromMuzzle(pivot, L, dir, target, v, high);
+        if (th === null || th <= minTh || th >= maxTh) continue;
+        if (out.some(o => o.powder === p && Math.abs(o.th - th) < 0.01)) continue; // корни совпали
+        if (this.arcClears(pivot, L, dir, th, v, target)) out.push({ powder: p, th, high });
+      }
+    }
+    return out;
   },
 
   shipAI(ship, dt) {
@@ -666,6 +728,23 @@ const Game = {
 
     gun.fireTimer -= dt;
     if (gun.fireTimer > 0) return;
+
+    if (CFG.scene === 'harbour') {
+      // Цель — свой корабль по весам aimWeight, точка — палуба со случайным сдвигом вдоль корпуса
+      const alive = this.allies.filter(s => s.alive);
+      if (!alive.length) { gun.fireTimer = 1; return; }
+      let r = Math.random() * alive.reduce((a, s) => a + s.aimWeight, 0), pickShip = alive[0];
+      for (const s of alive) { r -= s.aimWeight; if (r <= 0) { pickShip = s; break; } }
+      const half = pickShip.halfWidthAt(pickShip.hh);
+      const tp = pickShip.hull.getWorldPoint(V((Math.random() * 2 - 1) * 0.6 * half, pickShip.hh));
+      const cw = Entities.cannonWorld(ship, gun), L = 1.0 * T.scale;
+      const options = this.aimOptions(cw, L, -1, { x: tp.x, y: tp.y }, p => CFG.powderSpeed[p], 0.05, CFG.ships.highArcMax);
+      if (!options.length) { gun.fireTimer = 1; return; }
+      const pick = options[(Math.random() * options.length) | 0];
+      gun.barrelTarget = (Math.PI - pick.th) - ship.hull.getAngle();
+      gun.aimPending = { t: CFG.ships.aimToFire, powder: pick.powder };
+      return;
+    }
 
     // Выбор цели: пушка игрока, пушка крепости или случайный кирпич крепости
     let target;
@@ -703,11 +782,12 @@ const Game = {
     const lvl = CFG.fleet;
     while (this.spawnIndex < lvl.length && this.time >= lvl[this.spawnIndex].t) {
       const e = lvl[this.spawnIndex++];
-      this.ships.push(Entities.createShip(e.type, CFG.world.width + 6, e.stopX, e));
+      this.ships.push(Entities.createShip(e.type, e.x0 ?? CFG.world.width + 6, e.stopX, e));
     }
 
     // Пушка игрока
     const c = this.cannon, pc = CFG.playerCannon;
+    Entities.updateCannonPivot(c);
     if (this.state === 'play' && c.hp > 0) {
       if (this.keys.ArrowUp || this.keys.KeyW) c.angle = Math.min(pc.maxAngle, c.angle + pc.turnSpeed * dt);
       if (this.keys.ArrowDown || this.keys.KeyS) c.angle = Math.max(pc.minAngle, c.angle - pc.turnSpeed * dt);
@@ -723,7 +803,7 @@ const Game = {
 
     // Подвоз пороха: 1 мешок раз в resupplyEvery секунд, пока склад не полон
     const PS = CFG.powderStore;
-    if (this.powder < PS.capacity) {
+    if (PS.resupply !== false && this.powder < PS.capacity) {
       this.powderTimer += dt;
       if (this.powderTimer >= PS.resupplyEvery) { this.powderTimer -= PS.resupplyEvery; this.powder++; }
     } else this.powderTimer = 0;
@@ -751,7 +831,8 @@ const Game = {
         const x = s.hull.getPosition().x;
         const speed = s.T.speed * s.speedMul * this.speedFactor(s);
         // Отход — разбит, вышел срок (leaveAt) или бой на удержание кончен
-        const targetV = s.retreat ? speed : x > s.stopX ? -speed : 0;
+        const targetV = s.ally ? Math.max(-0.3, Math.min(0.3, (s.stopX - x) * 0.5))
+          : s.retreat ? speed : x > s.stopX ? -speed : 0;
         // Тяга: компенсируем сопротивление воды на целевой скорости + подруливаем к ней
         const dragAtTarget = targetV * CFG.water.dragX * sub * CFG.water.density;
         s.hull.applyForceToCenter(V((targetV - v.x) * s.hull.getMass() * 3 + dragAtTarget, 0), true);
@@ -1005,7 +1086,8 @@ const Game = {
 
   checkEnd() {
     if (this.state !== 'play') return;
-    if (this.fortressIntegrity() < CFG.lose.fortressMinIntegrity) { this.state = 'lose'; this.message = 'Крепость разрушена'; return; }
+    if (this.keyLost) { this.state = 'lose'; this.message = this.keyLost.lostMessage || `Потерян корабль «${this.keyLost.name}»`; return; }
+    if (CFG.scene !== 'harbour' && this.fortressIntegrity() < CFG.lose.fortressMinIntegrity) { this.state = 'lose'; this.message = 'Крепость разрушена'; return; }
     if (this.escaped > 0 && this.spawnIndex >= CFG.fleet.length && this.sunk + this.routed + this.escaped >= CFG.fleet.length) {
       this.state = 'lose'; this.message = this.escaped > 1 ? 'Корабли ушли' : 'Корабль ушёл';
       return;
@@ -1017,8 +1099,8 @@ const Game = {
     }
     // Бой на удержание: батарея продержалась до отхода эскадры
     if (CFG.win.type === 'survive' && this.time >= CFG.win.time) {
-      this.state = 'win'; this.message = 'Батарея выстояла — эскадра отходит';
-      for (const s of this.ships) if (s.alive) s.retreat = true;
+      this.state = 'win'; this.message = CFG.win.message || 'Батарея выстояла — эскадра отходит';
+      for (const s of this.ships) if (s.alive && !s.ally) s.retreat = true;
     }
   },
 
@@ -1031,7 +1113,7 @@ const Game = {
   leaveLeft() {
     let left = null;
     for (const s of this.ships) {
-      if (!s.alive || s.retreat || s.leaveAt === null) continue;
+      if (!s.alive || s.ally || s.retreat || s.leaveAt === null) continue;
       const l = Math.max(0, s.leaveAt - this.time);
       if (left === null || l < left) left = l;
     }
@@ -1040,9 +1122,10 @@ const Game = {
 
   // Итоги боя и звёзды: 1 — победа, 2 — крепость цела больше чем на stars.fortress,
   // 3 — пороха потрачено не больше stars.powder. Без победы звёзд нет.
+  // В бою со stars.allies вторая звезда — все свои корабли на плаву.
   results() {
     const S = this.level.stars, win = this.state === 'win';
-    const integrity = this.fortressIntegrity();
+    const integrity = CFG.scene === 'harbour' ? null : this.fortressIntegrity();
     return {
       win, message: this.message,
       sunk: this.sunk, total: CFG.fleet.length, sunkTypes: { ...this.sunkTypes },
@@ -1050,7 +1133,8 @@ const Game = {
       shots: this.shots, hits: this.hits,
       accuracy: this.shots ? this.hits / this.shots : 0,
       powderSpent: this.powderSpent, integrity, time: this.time,
-      stars: [win, win && integrity > S.fortress, win && this.powderSpent <= S.powder],
+      alliesAfloat: this.allies.filter(s => s.alive).length, alliesTotal: this.allies.length,
+      stars: [win, win && (S.allies ? this.allies.every(s => s.alive) : integrity > S.fortress), win && this.powderSpent <= S.powder],
     };
   },
 };

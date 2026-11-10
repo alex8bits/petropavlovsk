@@ -3,9 +3,10 @@
 // в новую по цепочке MIGRATIONS, поэтому формат можно менять, не теряя прогресс.
 
 const SAVE_KEY = 'petropavlovsk.save';
-const SAVE_VERSION = 2;
+const SAVE_VERSION = 3;
 
 // Переходы между версиями: MIGRATIONS[n] переводит запись версии n в версию n + 1.
+// 3 — бой 7 у ковша вставлен в середину кампании, номера боёв сдвинуты: сохранения версий 1–2 сбрасываются (решение пользователя), перехода нет
 const MIGRATIONS = {
   // 2 — мастерская: за уже полученные звёзды начисляется казна, место пушки поддержки — на стене
   1: d => {
@@ -171,8 +172,10 @@ const Profile = {
     return Levels.list.reduce((n, l) => n + this.starCount(l.id), 0);
   },
 
-  // Бой открыт, если выигран предыдущий; первому бою главы нужно ещё и набрать звёзды главы
+  // Бой открыт, если выигран предыдущий; первому бою главы нужно ещё и набрать звёзды главы.
+  // Выигранный бой не закрывается никогда (новый бой в середине кампании не теряет пройденные)
   isUnlocked(level) {
+    if (this.levelRecord(level.id).won) return true;
     const prev = Levels.prev(level);
     if (prev && !this.levelRecord(prev.id).won) return false;
     return this.starsMissing(level) === 0;

@@ -34,7 +34,7 @@ function starConditions(level) {
   const list = [W.type === 'survive'
     ? `Победа: продержаться ${fmtTime(W.time)} до отхода эскадры`
     : level.fleet.every(e => e.type === 'target') ? 'Победа: потопить все щиты' : 'Победа: потопить все корабли или заставить отступить'];
-  list.push(`Крепость цела больше чем на ${Math.round(S.fortress * 100)}%`);
+  list.push(S.allies ? 'Все свои корабли на плаву' : `Крепость цела больше чем на ${Math.round(S.fortress * 100)}%`);
   list.push(isFinite(S.powder) ? `Потратить не больше ${S.powder} ${plural(S.powder, 'мешка', 'мешков', 'мешков')} пороха` : 'Без ограничения пороха');
   return list;
 }
@@ -74,8 +74,6 @@ function mapSvg(nextLevel) {
       <text class="geo" x="244" y="146" text-anchor="end">Никольская</text>
       <text class="geo" x="382" y="196" text-anchor="middle">ковш</text>
       <text class="geo town" x="420" y="128" text-anchor="middle">Петропавловск</text>
-      <g class="ship-own"><rect x="364" y="210" width="18" height="6" rx="2"/></g>
-      <text class="geo" x="373" y="230" text-anchor="middle">«Аврора»</text>
       <text class="geo bay" x="40" y="290">Авачинская губа</text>
       <g class="squadron">
         <path d="M120,316 l22,0 l-4,6 l-14,0 z"/><path d="M152,334 l22,0 l-4,6 l-14,0 z"/>
@@ -199,13 +197,20 @@ const Screens = {
     const cfg = Levels.buildConfig(level, Profile.data);
     const fog = cfg.weather.fog, PS = cfg.powderStore;
     const support = cfg.fortGuns.count, slots = Levels.buildConfig(level, Profile.maxed()).fortGuns.count;
-    const spotChoice = support === 1 && slots === 2;
+    const harbour = cfg.scene === 'harbour';
+    const spotChoice = !harbour && support === 1 && slots === 2;
+    const genitive = { 'Аврора': '«Авроре»', 'Двина': '«Двине»' };
+    const aboard = (cfg.allies || []).filter(a => a.support).slice(0, support)
+      .map(a => genitive[a.name] || `«${a.name}»`).join(' и ');
     const ammo = Object.entries(cfg.ammo).filter(([, n]) => n > 0)
       .map(([t, n]) => `${esc(cfg.balls[t].name.toLowerCase())} — ${n} шт.`).join(', ');
     const supportText = support
-      ? `${support} ${plural(support, 'пушка', 'пушки', 'пушек')} на крепости` +
+      ? `${support} ${plural(support, 'пушка', 'пушки', 'пушек')} ${harbour ? `— на ${esc(aboard)}` : 'на крепости'}` +
         (spotChoice ? `: <span class="seg">${['wall', 'tower'].map(k => `<button class="${cfg.fortGuns.spot === k ? 'on' : ''}" data-act="fortSpot" data-spot="${k}" data-id="${esc(level.id)}">${k === 'wall' ? 'на стене' : 'на башне'}</button>`).join('')}</span>` : '')
       : slots ? `нет — купите в мастерской (на батарее ${slots} ${plural(slots, 'место', 'места', 'мест')})` : 'нет — стреляете только вы';
+    const powderText = PS.resupply === false
+      ? `${PS.start} ${plural(PS.start, 'мешок', 'мешка', 'мешков')} в погребе, подвоза нет`
+      : `${PS.start} ${plural(PS.start, 'мешок', 'мешка', 'мешков')} ${PS.start > PS.capacity ? `завезено заранее (склад вмещает ${PS.capacity})` : `на складе (вмещает ${PS.capacity})`}, подвоз — мешок за ${String(PS.resupplyEvery).replace('.', ',')} с`;
     return `
       <div class="panel wide">
         <p class="sub">Глава ${level.chapter} · бой ${level.n} · ${esc(level.date || '')}</p>
@@ -213,12 +218,14 @@ const Screens = {
         ${level.history ? `<p class="history">${esc(level.history)}</p>` : ''}
         ${level.briefing ? `<p>${esc(level.briefing)}</p>` : ''}
         <dl>
-          <dt>Батарея</dt><dd>${esc(bat.name)} — ${esc(bat.place)}. Командир — ${esc(bat.commander)}; ${esc(bat.guns)}</dd>
+          ${harbour
+            ? `<dt>Место</dt><dd>${esc(bat.name)} — ${esc(bat.place)}${bat.commander !== '—' ? `. Командир — ${esc(bat.commander)}` : ''}; ${esc(bat.guns)}</dd>`
+            : `<dt>Батарея</dt><dd>${esc(bat.name)} — ${esc(bat.place)}. Командир — ${esc(bat.commander)}; ${esc(bat.guns)}</dd>`}
           <dt>Эскадра</dt><dd>${fleetHtml(level)}</dd>
           <dt>Поддержка</dt><dd>${supportText}</dd>
-          <dt>Порох</dt><dd>${PS.start} ${plural(PS.start, 'мешок', 'мешка', 'мешков')} ${PS.start > PS.capacity ? `завезено заранее (склад вмещает ${PS.capacity})` : `на складе (вмещает ${PS.capacity})`}, подвоз — мешок за ${String(PS.resupplyEvery).replace('.', ',')} с</dd>
+          <dt>Порох</dt><dd>${powderText}</dd>
           <dt>Ядра</dt><dd>чугунные без счёта${ammo ? `; ${ammo}` : ''}</dd>
-          ${cfg.rampart.level ? `<dt>Вал</dt><dd>${esc(UPGRADES.rampart.value(cfg.rampart.level))} перед стеной</dd>` : ''}
+          ${!harbour && cfg.rampart.level ? `<dt>Вал</dt><dd>${esc(UPGRADES.rampart.value(cfg.rampart.level))} перед стеной</dd>` : ''}
           ${fog ? `<dt>Погода</dt><dd>туман и волнение</dd>` : ''}
         </dl>
         <ul class="conds">${starConditions(level).map((c, i) => `<li>${starsHtml([rec.stars[i]], 'one')} ${c}</li>`).join('')}</ul>
@@ -329,7 +336,9 @@ const Screens = {
         <dl>
           <dt>Потоплено</dt><dd>${res.sunk} из ${res.total}</dd>
           ${res.routed ? `<dt>Отступило</dt><dd>${res.routed} — ушли разбитыми</dd>` : ''}
-          <dt>Крепость</dt><dd>${Math.round(res.integrity * 100)}%</dd>
+          ${res.integrity === null
+            ? `<dt>Корабли</dt><dd>${res.alliesAfloat} из ${res.alliesTotal} на плаву</dd>`
+            : `<dt>Крепость</dt><dd>${Math.round(res.integrity * 100)}%</dd>`}
           <dt>Порох</dt><dd>${res.powderSpent} ${plural(res.powderSpent, 'мешок', 'мешка', 'мешков')}</dd>
           <dt>Точность</dt><dd>${res.shots ? `${Math.round(res.accuracy * 100)}% (${res.hits} из ${res.shots})` : 'не стреляли'}</dd>
           <dt>Время</dt><dd>${fmtTime(res.time)}</dd>

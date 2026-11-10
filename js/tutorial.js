@@ -5,7 +5,8 @@
 //
 // Шаг: { text: строка или (game) => строка, focus?: что подсветить, when?(game), done(game, since), after? }
 //   focus — 'cannon' (пушка на берегу) или элемент интерфейса: 'angle', 'store', 'powder', 'ball', 'fire',
-//           'status', 'cannonHp', 'fortress', 'fortGuns'
+//           'status', 'cannonHp', 'fortress', 'fortGuns',
+//           'allies' (полосы своих кораблей, бой у ковша)
 //   since — снимок боя в момент показа шага: { angle, powder, shots, hits, sunk, ballType, time }
 //   after — шаг уходит сам через столько секунд (вместо done или вместе с ним: что раньше)
 
@@ -23,7 +24,7 @@ const Tutorial = {
   stop() { this.steps = null; },
 
   // Для when: корабль уже вышел на экран
-  shipInView(g) { return g.ships.some(s => s.alive && s.hull.getPosition().x < CFG.world.width - 2); },
+  shipInView(g) { return g.ships.some(s => s.alive && !s.ally && s.hull.getPosition().x < CFG.world.width - 2); },
 
   snapshot(g) {
     const c = g.cannon;

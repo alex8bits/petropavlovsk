@@ -156,7 +156,37 @@ const Render = {
   // Окраска корпусов — до сверки с источниками прежняя
   shipColors: { hull: '#6e4526', hullDead: '#4b3220', trim: '#c8a24a', port: '#1d120a', window: '#e8d9a0' },
 
+  // Суша при заданном профиле берега: почва по ломаной и трава на участках выше воды
+  drawGroundProfile() {
+    const ctx = this.ctx, S = CFG.shore;
+    const C = this.groundColors[S.kind] || this.groundColors.sand;
+    const pts = Entities.groundPoints();
+    ctx.fillStyle = C.soil;
+    ctx.beginPath();
+    ctx.moveTo(this.X(-1), this.Y(this.groundY(-1)));
+    for (const p of pts) if (p.x > -1 && p.x < 60) ctx.lineTo(this.X(p.x), this.Y(p.y));
+    ctx.lineTo(this.X(60), this.Y(this.groundY(60)));
+    ctx.lineTo(this.X(60), this.Y(-20));
+    ctx.lineTo(this.X(-1), this.Y(-20));
+    ctx.closePath();
+    ctx.fill();
+    ctx.strokeStyle = C.grass;
+    ctx.lineWidth = 0.25 * this.s;
+    ctx.lineJoin = 'round';
+    const lim = CFG.water.level + 0.3;
+    for (let i = 1; i < pts.length; i++) {
+      const a = pts[i - 1], b = pts[i];
+      if (a.y > lim && b.y > lim) {
+        ctx.beginPath();
+        ctx.moveTo(this.X(a.x), this.Y(a.y));
+        ctx.lineTo(this.X(b.x), this.Y(b.y));
+        ctx.stroke();
+      }
+    }
+  },
+
   drawGround() {
+    if (CFG.shore.profile) return this.drawGroundProfile();
     const ctx = this.ctx, S = CFG.shore, W = CFG.water;
     const C = this.groundColors[S.kind] || this.groundColors.sand;
     ctx.fillStyle = C.soil;
@@ -296,6 +326,7 @@ const Render = {
     ctx.save();
     ctx.translate(this.X(p.x), this.Y(p.y));
     ctx.rotate(-a);
+    if (b.owner && b.owner.facing === 1) ctx.scale(-1, 1);
     ctx.beginPath();
     ctx.moveTo(-w / 2, -h / 4); ctx.lineTo(w / 2, -h / 2); ctx.lineTo(w / 2, h / 2); ctx.lineTo(-w / 2, h / 4);
     ctx.closePath();
@@ -338,7 +369,7 @@ const Render = {
     for (let t = 0; t < 8; t += dt) {
       vy -= g * dt; x += vx * dt; y += vy * dt;
       if (x > CFG.world.width + 1) break;
-      const floor = x < CFG.shore.edgeX ? CFG.shore.topY : Physics.waterY(x);
+      const floor = Math.max(Entities.groundY(x), Physics.waterY(x));
       if (y < floor) { hit = { x, y: floor }; break; }
       pts.push({ x, y });
     }
@@ -365,6 +396,7 @@ const Render = {
   },
 
   drawPlayerCannon(c) {
+    if (c.host && !c.host.alive && c.host.deadTime > 3) return; // корабль на дне
     const ctx = this.ctx, s = this.s;
     const top = CFG.shore.topY;
     const a = c.angle * Math.PI / 180;
@@ -380,6 +412,25 @@ const Render = {
       ctx.strokeStyle = 'rgba(255,255,255,0.6)'; ctx.lineWidth = Math.max(1, 0.02 * s); ctx.strokeRect(bx, by, bw, bh);
     }
     // Лафет
+    if (c.host) {
+      // на корабле: тот же рисунок в системе оси, повёрнутой по корпусу
+      ctx.save();
+      ctx.translate(this.X(c.pivot.x), this.Y(c.pivot.y));
+      ctx.rotate(-c.host.hull.getAngle());
+      ctx.fillStyle = '#6b4a2b';
+      ctx.beginPath();
+      ctx.moveTo(-0.75 * s, 0.7 * s);
+      ctx.lineTo(0.6 * s, 0.7 * s);
+      ctx.lineTo(0.25 * s, 0);
+      ctx.lineTo(-0.5 * s, 0);
+      ctx.closePath(); ctx.fill();
+      ctx.fillStyle = '#3d2a18';
+      for (const dx of [-0.45, 0.35]) {
+        ctx.beginPath(); ctx.arc(dx * s, 0.6 * s, 0.27 * s, 0, Math.PI * 2); ctx.fill();
+      }
+      ctx.restore();
+      return;
+    }
     ctx.fillStyle = '#6b4a2b';
     ctx.beginPath();
     ctx.moveTo(this.X(c.pivot.x - 0.75), this.Y(top + 0.15));
@@ -395,6 +446,7 @@ const Render = {
 
   // Флагшток за крепостью с флагом Российской империи (декорация, в физике не участвует)
   drawFlagpole() {
+    if (CFG.scene === 'harbour') return;
     const ctx = this.ctx, s = this.s, F = CFG.flagpole;
     ctx.strokeStyle = '#3b2b1d';
     ctx.lineWidth = Math.max(2, 0.12 * s);
@@ -482,6 +534,8 @@ const Render = {
     ctx.save();
     ctx.translate(this.X(p.x), this.Y(p.y));
     ctx.rotate(-a);
+    const fx = sh.facing === 1 ? -1 : 1; // корабль носом вправо — рисунок корпуса зеркально
+    if (fx < 0) ctx.scale(-1, 1);
     const C = this.shipColors, K = sh.T.scale;
     const hh = sh.verts[2].y, hw = sh.verts[2].x, bw = sh.verts[1].x;
     // Силуэт: киль, транец, борт с седловатостью (ют и бак приподняты), скруглённый форштевень
@@ -576,13 +630,13 @@ const Render = {
     // Пробоины у ватерлинии (затопление): рваная дыра в борту; через неё льёт, пока она под водой
     for (const h of sh.leaks) {
       ctx.fillStyle = '#1a120b';
-      ctx.beginPath(); ctx.ellipse(h.x * s, -h.y * s, 0.17 * s, 0.12 * s, 0.4, 0, Math.PI * 2); ctx.fill();
+      ctx.beginPath(); ctx.ellipse(h.x * fx * s, -h.y * s, 0.17 * s, 0.12 * s, 0.4, 0, Math.PI * 2); ctx.fill();
       ctx.strokeStyle = '#c9a877'; ctx.lineWidth = Math.max(1, 0.035 * s);
       ctx.beginPath();
       for (let i = 0; i < 6; i++) { // щепа по краю
         const an = i * 1.05 + 0.3, r0 = 0.15 * s, r1 = 0.24 * s;
-        ctx.moveTo(h.x * s + Math.cos(an) * r0, -h.y * s + Math.sin(an) * r0 * 0.75);
-        ctx.lineTo(h.x * s + Math.cos(an) * r1, -h.y * s + Math.sin(an) * r1 * 0.75);
+        ctx.moveTo(h.x * fx * s + Math.cos(an) * r0, -h.y * s + Math.sin(an) * r0 * 0.75);
+        ctx.lineTo(h.x * fx * s + Math.cos(an) * r1, -h.y * s + Math.sin(an) * r1 * 0.75);
       }
       ctx.stroke();
     }
@@ -651,12 +705,12 @@ const Render = {
       ctx.beginPath(); ctx.arc(this.X(w.x), this.Y(w.y), r, 0, Math.PI * 2); ctx.fill();
     }
 
-    // Флаг (британский или французский) на топе самой высокой мачты: держится за верхнюю секцию и падает вместе с ней
+    // Флаг (британский, французский или Андреевский) на топе самой высокой мачты: держится за верхнюю секцию и падает вместе с ней
     const fm = sh.flagMast, top = fm && fm.sections[2];
     if (top && top.alive) {
       const k = sh.T.scale, ang = top.body.getAngle();
       const tp = top.body.getWorldPoint(V(top.w / 2, top.h / 2));
-      const fw = sh.flag === 'uk' ? 1.1 : 0.85; // Юнион Джек 1:2, триколор 2:3
+      const fw = sh.flag === 'uk' ? 1.1 : 0.85; // Юнион Джек 1:2, триколор и Андреевский 2:3
       Flags.draw(this, sh.flag, tp.x, tp.y, ang, fw * k, 0.55 * k, sh.hull.getPosition().x);
     }
 
@@ -779,13 +833,51 @@ const Render = {
 
   // Высота берега/дна в точке x (тот же профиль, что у физического тела берега)
   groundY(x) {
-    const S = CFG.shore, W = CFG.water;
-    if (x <= S.edgeX) return S.topY;
-    if (x >= S.slopeEndX) return W.seabedY;
-    return S.topY + (W.seabedY - S.topY) * (x - S.edgeX) / (S.slopeEndX - S.edgeX);
+    return Entities.groundY(x);
+  },
+
+  // Вода при заданном профиле берега: полигон между волной и рельефом на каждом «мокром» отрезке
+  drawWaterProfile() {
+    const ctx = this.ctx, s = this.s, W = CFG.water;
+    const x1 = CFG.world.width + 1;
+    const spans = [];
+    let xa = null, xb = null;
+    for (let x = -1; x <= x1; x += 0.05) {
+      if (this.groundY(x) < Physics.waterY(x)) {
+        if (xa === null) xa = x;
+        xb = x;
+      } else if (xa !== null) {
+        spans.push([xa, xb]);
+        xa = null;
+      }
+    }
+    if (xa !== null) spans.push([xa, xb]);
+    const g = ctx.createLinearGradient(0, this.Y(W.level + 0.5), 0, this.Y(W.seabedY));
+    g.addColorStop(0, 'rgba(40, 110, 150, 0.72)');
+    g.addColorStop(1, 'rgba(10, 40, 70, 0.92)');
+    for (const [a, b] of spans) {
+      ctx.beginPath();
+      ctx.moveTo(this.X(a), this.Y(Physics.waterY(a)));
+      for (let x = a + 0.25; x < b; x += 0.25) ctx.lineTo(this.X(x), this.Y(Physics.waterY(x)));
+      ctx.lineTo(this.X(b), this.Y(Physics.waterY(b)));
+      for (let x = b; x > a; x -= 0.25) ctx.lineTo(this.X(x), this.Y(this.groundY(x)));
+      ctx.lineTo(this.X(a), this.Y(this.groundY(a)));
+      ctx.closePath();
+      ctx.fillStyle = g;
+      ctx.fill();
+      // Пена на гребнях
+      ctx.strokeStyle = 'rgba(230, 245, 255, 0.7)';
+      ctx.lineWidth = Math.max(1, 0.06 * s);
+      ctx.beginPath();
+      ctx.moveTo(this.X(a), this.Y(Physics.waterY(a)));
+      for (let x = a + 0.25; x < b; x += 0.25) ctx.lineTo(this.X(x), this.Y(Physics.waterY(x)));
+      ctx.lineTo(this.X(b), this.Y(Physics.waterY(b)));
+      ctx.stroke();
+    }
   },
 
   drawWater() {
+    if (CFG.shore.profile) return this.drawWaterProfile();
     const ctx = this.ctx, s = this.s, W = CFG.water, S = CFG.shore;
     const x1 = CFG.world.width + 1;
     // Где поверхность воды встречается со склоном берега (волна набегает — точка гуляет)
@@ -889,6 +981,12 @@ const Render = {
       status: box(rx + 4 * u, ry + 5 * u, rw - 8 * u, 26 * u), cannonHp: box(rx + 4 * u, ry + 33 * u, rw - 8 * u, 26 * u),
       fortress: box(rx + 4 * u, ry + 59 * u, rw - 8 * u, 26 * u), fortGuns: box(rx + 4 * u, ry + 87 * u, rw - 8 * u, 26 * u),
     };
+    const harbour = CFG.scene === 'harbour';
+    if (harbour) {
+      delete this.hud.fortress;
+      this.hud.allies = box(rx + 4 * u, ry + 59 * u, rw - 8 * u, 52 * u);
+      this.hud.fortGuns = box(rx + 4 * u, ry + 113 * u, rw - 8 * u, 26 * u);
+    }
     ctx.fillStyle = 'rgba(15, 25, 35, 0.72)';
     this.roundRect(px, py, pw, ph, 8 * u); ctx.fill();
     ctx.fillStyle = '#fff';
@@ -898,7 +996,7 @@ const Render = {
     const enough = game.canAffordShot();
     ctx.fillStyle = enough ? '#fff' : '#ff8a7a';
     ctx.fillText(`Склад: ${game.powder} / ${PS.capacity} меш.`, px + 104 * u, py + 18 * u);
-    if (game.powder < PS.capacity) {
+    if (PS.resupply !== false && game.powder < PS.capacity) {
       const k = game.powderTimer / PS.resupplyEvery;
       ctx.fillStyle = 'rgba(255,255,255,0.15)'; ctx.fillRect(px + 240 * u, py + 14 * u, 48 * u, 8 * u);
       ctx.fillStyle = '#c99a52'; ctx.fillRect(px + 240 * u, py + 14 * u, 48 * u * k, 8 * u);
@@ -978,7 +1076,7 @@ const Render = {
     // Правая панель: состояние
     ctx.font = `${13 * u}px ${this.FONT}`;
     ctx.fillStyle = 'rgba(15, 25, 35, 0.72)';
-    this.roundRect(rx, ry, rw, 120 * u, 8 * u); ctx.fill();
+    this.roundRect(rx, ry, rw, (harbour ? 146 : 120) * u, 8 * u); ctx.fill();
     ctx.fillStyle = '#fff';
     const remain = game.surviveLeft(), leave = game.leaveLeft();
     const mmss = t => { const n = Math.ceil(t); return `${Math.floor(n / 60)}:${String(n % 60).padStart(2, '0')}`; };
@@ -998,13 +1096,27 @@ const Render = {
     // Пока пушку чинят, шкала показывает ход ремонта (серым)
     if (c.repair > 0) bar('Ремонт', 1 - c.repair / c.repairTotal, ry + 46 * u, '#9a9a9a');
     else bar('Пушка', c.hp / c.maxHp, ry + 46 * u, '#e0a040');
-    const integ = game.fortressIntegrity();
-    bar('Крепость', integ, ry + 72 * u, integ < CFG.lose.fortressMinIntegrity + 0.15 ? '#e05040' : '#7bc36a');
-    // Отметка порога поражения
-    ctx.fillStyle = '#fff';
-    ctx.fillRect(rx + 90 * u + 145 * u * CFG.lose.fortressMinIntegrity, ry + 63 * u, 2 * u, 18 * u);
-    ctx.fillStyle = '#fff';
-    ctx.fillText(`Пушки крепости: ${game.fortGuns.filter(g => g.alive).length} / ${game.fortGuns.length}`, rx + 12 * u, ry + 100 * u);
+    if (harbour) {
+      // Свои корабли: полоса корпуса каждого
+      game.allies.slice(0, 2).forEach((ship, i) => {
+        const y = ry + (72 + 26 * i) * u, k = ship.hp / ship.maxHp;
+        bar(ship.name, ship.alive ? k : 0, y, ship.key && k < 0.35 ? '#e05040' : '#7bc36a');
+        if (!ship.alive) {
+          ctx.fillStyle = '#fff';
+          ctx.fillText('на дне', rx + 96 * u, y);
+        }
+      });
+      ctx.fillStyle = '#fff';
+      ctx.fillText(`Пушки поддержки: ${game.fortGuns.filter(g => g.alive).length} / ${game.fortGuns.length}`, rx + 12 * u, ry + 126 * u);
+    } else {
+      const integ = game.fortressIntegrity();
+      bar('Крепость', integ, ry + 72 * u, integ < CFG.lose.fortressMinIntegrity + 0.15 ? '#e05040' : '#7bc36a');
+      // Отметка порога поражения
+      ctx.fillStyle = '#fff';
+      ctx.fillRect(rx + 90 * u + 145 * u * CFG.lose.fortressMinIntegrity, ry + 63 * u, 2 * u, 18 * u);
+      ctx.fillStyle = '#fff';
+      ctx.fillText(`Пушки крепости: ${game.fortGuns.filter(g => g.alive).length} / ${game.fortGuns.length}`, rx + 12 * u, ry + 100 * u);
+    }
 
     this.drawHint(game, u);
 

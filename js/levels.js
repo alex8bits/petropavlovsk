@@ -5,26 +5,30 @@
 //   id        — строка, ключ в сохранении (не менять после выпуска: иначе прогресс потеряется)
 //   n         — порядковый номер в кампании (1, 2, …); бой n+1 открывается победой в бою n
 //   chapter   — номер главы (описание глав — в Levels.chapters ниже)
-//   battery   — ключ из Batteries: рельеф берега, кладка, пушки крепости, точка на карте
+//   battery   — ключ из Batteries (место: рельеф, кладка или свои корабли, точка на карте)
 //   title, date, briefing — тексты для карты и брифинга; history — историческая справка (2–3 строки)
 //   config    — переопределения поверх базы и батареи (глубокое слияние), например
 //               { powderStore: { start: 60 }, water: { waves: [...] }, weather: { fog: 0.6 }, ammo: { heavy: 6 } }
 //               Вместимость и подвоз пороха, точность, пушки поддержки и прочность крепости — из мастерской
 //               (UPGRADES в js/profile.js), уровень задаёт только стартовый запас пороха (он может превышать вместимость:
 //               подвоз идёт, только когда запас ниже вместимости).
+//               powderStore.resupply: false — подвоза нет весь бой (прокачка «Подвоз» не действует)
 //               ammo — покупные ядра, выданные на этот бой сверх купленных игроком
-//   fleet     — эскадра: [{ t, type, stopX, name?, flag?, speedMul?, hpMul?, leaveAt? }] — когда (с), какой
-//               корабль, где встаёт на якорь; name — историческое имя, flag — 'uk' (по умолчанию) или 'france';
+//   fleet     — эскадра: [{ t, type, stopX, x0?, name?, flag?, speedMul?, hpMul?, leaveAt? }] — когда (с), какой
+//               корабль, где встаёт на якорь; x0 — где корабль появляется, м (по умолчанию за правым краем, width + 6);
+//               name — историческое имя, flag — 'uk' (по умолчанию) или 'france';
 //               leaveAt — на какой секунде боя корабль уходит: ушёл живым — бой проигран
-//   win       — условие победы: 'sinkAll' (потопить всех) или { type: 'survive', time: с } —
-//               продержаться столько секунд (потопить всех — тоже победа)
-//   stars     — { fortress: доля целой кладки для 2-й звезды, powder: мешков пороха не больше для 3-й }
+//   win       — условие победы: 'sinkAll' (потопить всех) или { type: 'survive', time: с, message? } —
+//               продержаться столько секунд (потопить всех — тоже победа); message — текст победы вместо «Батарея выстояла…»
+//   stars     — { fortress: доля целой кладки для 2-й звезды, powder: мешков пороха не больше для 3-й,
+//               allies: true — вторая звезда за то, что все свои корабли на плаву (вместо fortress) }
 //   tutorial  — необязательно: подсказки по ходу боя [{ text, focus?, when?, done?, after? }] (формат — в js/tutorial.js);
 //               показываются, пока бой не выигран и подсказки включены в настройках
 
 // Батареи Петропавловского порта (по статье «Петропавловская оборона»).
 // config — рельеф и кладка батареи; map — точка на схеме карты кампании (viewBox 600×400),
 // side — с какой стороны от точки подпись (по умолчанию: левее середины схемы — слева).
+// config.scene = 'harbour' — бой у ковша: shore.profile — рельеф, allies — свои корабли (формат — в BASE_CFG.allies, js/config.js).
 const Batteries = {
   signal: {
     name: 'Батарея № 1 «Сигнальная»',
@@ -87,6 +91,24 @@ const Batteries = {
       fortGuns: { count: 1 },
     },
   },
+  // Бой у ковша: не батарея, а стоянка «Авроры» и «Двины» за косой Кошка. Сопка посередине закрывает
+  // корабли от рейда — бьют навесом. Пушка игрока — на «Авроре», пушки поддержки — на «Авроре» и «Двине».
+  aurora: {
+    name: '«Аврора» и «Двина»',
+    place: 'портовый ковш за косой Кошка, за Никольской сопкой',
+    commander: '—', // командир в августе 1854 г. по источникам не сверен (Изыльметьев или Тироль)
+    guns: 'орудие на палубе «Авроры»',
+    map: { x: 373, y: 213, side: 'right' },
+    config: {
+      scene: 'harbour',
+      shore: { kind: 'grass', profile: [[-3, 3.5], [-1, -5], [13, -5], [16, 3], [18.5, 7], [20.5, 8.5], [22.5, 7.5], [25, 3], [28, -5], [90, -5]] },
+      fortGuns: { count: 2 },
+      allies: [
+        { type: 'aurora', x: 9.5, name: 'Аврора', flag: 'andrew', key: true, player: true, support: true, lostMessage: '«Аврора» потоплена' },
+        { type: 'dvina', x: 3, name: 'Двина', flag: 'andrew', support: true, hpMul: 1.3 }, // 780 HP: с 600 «Двина» тонула и при полной прокачке (2 из 4 прогонов)
+      ],
+    },
+  },
 };
 
 const Levels = {
@@ -106,10 +128,19 @@ const Levels = {
     }
     if (this.get(def.id)) throw new Error(`Уровень ${def.id} добавлен дважды`);
     if (!Batteries[def.battery]) throw new Error(`Уровень ${def.id}: неизвестная батарея ${def.battery}`);
+    const BC = Batteries[def.battery].config;
+    if (BC.scene === 'harbour') {
+      if (!(BC.allies || []).some(a => a.key)) throw new Error(`Место ${def.battery}: нет своего корабля с key`);
+      if (!(BC.allies || []).some(a => a.player)) throw new Error(`Место ${def.battery}: нет своего корабля с player`);
+      for (const a of BC.allies) {
+        if (!BASE_CFG.ships[a.type] || typeof BASE_CFG.ships[a.type] !== 'object') throw new Error(`Место ${def.battery}: неизвестный корабль ${a.type}`);
+      }
+    }
     if (!this.chapters[def.chapter]) throw new Error(`Уровень ${def.id}: нет главы ${def.chapter}`);
     for (const e of def.fleet) {
       const T = BASE_CFG.ships[e.type];
       if (!T || typeof T !== 'object') throw new Error(`Уровень ${def.id}: неизвестный корабль ${e.type}`);
+      if (e.x0 !== undefined && !(typeof e.x0 === 'number' && isFinite(e.x0))) throw new Error(`Уровень ${def.id}: x0 — не число`);
     }
     let win = def.win || 'sinkAll';
     if (typeof win === 'string') win = { type: win };

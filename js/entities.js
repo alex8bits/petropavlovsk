@@ -2,15 +2,32 @@
 
 const Entities = {
   // ---------- Берег и дно ----------
+  // Вершины рельефа слева направо: из CFG.shore.profile или прежний берег (ровная часть, склон, дно)
+  groundPoints() {
+    const S = CFG.shore;
+    if (S.profile) return S.profile.map(p => ({ x: p[0], y: p[1] }));
+    const seabed = CFG.water.seabedY;
+    return [{ x: -3, y: S.topY }, { x: S.edgeX, y: S.topY }, { x: S.slopeEndX, y: seabed }, { x: 90, y: seabed }];
+  },
+
+  // Высота рельефа в точке x (линейная интерполяция; за краями — высота крайней точки)
+  groundY(x) {
+    const pts = this.groundPoints();
+    if (x <= pts[0].x) return pts[0].y;
+    for (let i = 1; i < pts.length; i++) {
+      const a = pts[i - 1], b = pts[i];
+      if (x <= b.x) return b.x > a.x ? a.y + (b.y - a.y) * (x - a.x) / (b.x - a.x) : b.y;
+    }
+    return pts[pts.length - 1].y;
+  },
+
   createGround() {
-    const S = CFG.shore, W = CFG.water;
     const body = Physics.world.createBody({ type: 'static' });
-    // Плоская часть берега
-    body.createFixture(new pl.Polygon([V(-3, -10), V(S.edgeX, -10), V(S.edgeX, S.topY), V(-3, S.topY)]), { friction: 0.9 });
-    // Склон
-    body.createFixture(new pl.Polygon([V(S.edgeX, -10), V(S.slopeEndX, -10), V(S.slopeEndX, W.seabedY), V(S.edgeX, S.topY)]), { friction: 0.9 });
-    // Дно
-    body.createFixture(new pl.Polygon([V(S.slopeEndX, -10), V(90, -10), V(90, W.seabedY), V(S.slopeEndX, W.seabedY)]), { friction: 0.9 });
+    const pts = this.groundPoints();
+    for (let i = 1; i < pts.length; i++) {
+      const a = pts[i - 1], b = pts[i];
+      if (b.x > a.x) body.createFixture(new pl.Polygon([V(a.x, -10), V(b.x, -10), V(b.x, b.y), V(a.x, a.y)]), { friction: 0.9 });
+    }
     body.setUserData({ kind: 'ground' });
     return body;
   },
@@ -103,9 +120,31 @@ const Entities = {
     return gun.body.getWorldPoint(V(gun.pivotLocal.x, gun.pivotLocal.y));
   },
 
+  // Пушка поддержки на палубе своего корабля: сварена с корпусом, качается и тонет вместе с ним
+  createShipFortGun(ship) {
+    const T = ship.T, s = T.scale;
+    const p = ship.hull.getWorldPoint(V(T.supportMount * s * ship.mx, ship.hh));
+    const gun = this.createFortGun(p.x, p.y);
+    gun.host = ship;
+    Physics.world.createJoint(new pl.WeldJoint({}, ship.hull, gun.body, gun.body.getPosition()));
+    return gun;
+  },
+
   // ---------- Пушка игрока ----------
-  createPlayerCannon() {
-    const c = CFG.playerCannon, top = CFG.shore.topY;
+  // host — свой корабль (сцена harbour): пушка на его палубе, ось следует за корпусом
+  createPlayerCannon(host) {
+    const c = CFG.playerCannon;
+    if (host) {
+      const T = host.T, s = T.scale;
+      const lx = T.playerMount * s * host.mx;
+      const cannon = { kind: 'cannon', owner: 'player', body: host.hull, host,
+        local: { x: lx, y: host.hh + 0.75 }, pivot: { x: 0, y: 0 },
+        angle: 35, powder: 4, ballType: 'iron', reload: 0, hp: c.hp, maxHp: c.hp, recoil: 0, repair: 0, repairTotal: 0 };
+      cannon.fixture = host.hull.createFixture(new pl.Box(0.6, 0.3, V(lx, host.hh + 0.3), 0), { density: 3, friction: 0.6, userData: cannon });
+      this.updateCannonPivot(cannon);
+      return cannon;
+    }
+    const top = CFG.shore.topY;
     const body = Physics.world.createBody({ type: 'static', position: V(c.x, top + 0.4) });
     body.createFixture(new pl.Box(0.75, 0.4), { friction: 0.8 });
     const cannon = {
@@ -119,11 +158,23 @@ const Entities = {
     return cannon;
   },
 
+  // Ось пушки на корабле — мировая точка палубы (качка двигает ось, угол ствола остаётся мировым)
+  updateCannonPivot(c) {
+    if (!c.host) return;
+    const p = c.host.hull.getWorldPoint(V(c.local.x, c.local.y));
+    c.pivot.x = p.x; c.pivot.y = p.y;
+  },
+
   // ---------- Корабль ----------
   // opts — из записи эскадры в уровне: name (историческое имя), flag ('uk' | 'france'),
-  // speedMul, hpMul — множители скорости и прочности этого корабля, leaveAt — когда он уходит
+  // speedMul, hpMul — множители скорости и прочности этого корабля, leaveAt — когда он уходит,
+  // facing (1 — нос вправо, иначе влево), ally (свой корабль), key (его потеря — поражение),
+  // aimWeight (вес при выборе цели врагом), lostMessage (текст поражения при его потере)
   createShip(typeKey, x, stopX, opts = {}) {
     const T = CFG.ships[typeKey], s = T.scale;
+    // facing: -1 — нос влево (враги, по умолчанию), 1 — нос вправо (свои в ковше).
+    // mx — множитель местных x палубы: у корабля носом вправо всё зеркально
+    const facing = opts.facing === 1 ? 1 : -1, mx = facing === 1 ? -1 : 1;
     const hw = 3.5 * s, bw = 2.6 * s, hh = 0.85 * s; // высокие борта — запас от заливания на обычной волне
     const y = CFG.water.level + 0.15;
     const hull = Physics.world.createBody({ type: 'dynamic', position: V(x, y), angularDamping: 0.3 });
@@ -158,6 +209,11 @@ const Entities = {
       cannons: [], bricks: [], removed: false,
       leaks: [], // пробоины у ватерлинии: { x, y } — место в координатах корпуса, left — с работы до заделки, flow — приток сейчас
       fires: [], // очаги пожара: { x, y } в координатах корпуса, power 0…1
+      facing, mx,
+      ally: !!opts.ally,          // свой корабль (бой у ковша): не цель игрока, не в счёт потопленных
+      key: !!opts.key,            // свой корабль, потеря которого — поражение
+      aimWeight: opts.aimWeight ?? 1, // вес при выборе цели врагом
+      lostMessage: opts.lostMessage || null,
     };
     ship.holdArea = Physics.polyArea(ship.hold);
     hull.setUserData(ship);
@@ -166,9 +222,9 @@ const Entities = {
     T.cannons.forEach((cx, i) => {
       const gun = {
         kind: 'shipGun', ship, alive: true, hp: CFG.ships.gunHp, maxHp: CFG.ships.gunHp,
-        local: { x: cx * s, y: hh + 0.32 * s },
-        barrelRel: Math.PI - 0.4,      // угол ствола относительно корпуса
-        barrelTarget: Math.PI - 0.4,
+        local: { x: cx * s * mx, y: hh + 0.32 * s },
+        barrelRel: mx === 1 ? Math.PI - 0.4 : 0.4,      // угол ствола относительно корпуса
+        barrelTarget: mx === 1 ? Math.PI - 0.4 : 0.4,
         fireTimer: 2 + i * 1.5 + Math.random() * 2,
         aimPending: null, recoil: 0,
       };
@@ -181,7 +237,7 @@ const Entities = {
     // Гребное колесо (пароход): свой фикстур на борту, как у пушки, — по нему ловим попадания
     if (T.wheel) {
       ship.wheel = { kind: 'wheel', ship, alive: true, hp: CFG.ships.wheelHp, maxHp: CFG.ships.wheelHp,
-        local: { x: T.wheel.x * s, y: hh - 0.1 * s }, r: T.wheel.r * s, angle: 0 };
+        local: { x: T.wheel.x * s * mx, y: hh - 0.1 * s }, r: T.wheel.r * s, angle: 0 };
       ship.wheel.fixture = hull.createFixture(new pl.Circle(V(ship.wheel.local.x, ship.wheel.local.y), ship.wheel.r), {
         density: 0.5, friction: 0.6, userData: ship.wheel,
       });
@@ -206,7 +262,7 @@ const Entities = {
       let y0 = hh, prev = -1;
       for (let j = 0; j < 3; j++) {
         const hj = M.h * s * C.mastSections[j];
-        rects.push({ x: M.x * s, y: y0 + hj / 2, w: C.mastWidth[j] * s, h: hj, tag: 'mast', mastIndex: mi, section: j,
+        rects.push({ x: M.x * s * mx, y: y0 + hj / 2, w: C.mastWidth[j] * s, h: hj, tag: 'mast', mastIndex: mi, section: j,
           weld: prev >= 0 ? [prev] : undefined });
         prev = rects.length - 1;
         y0 += hj;
@@ -218,9 +274,12 @@ const Entities = {
       taffrail: { x: hw - 0.12 * s, y: hh + 0.2 * s, w: 0.18 * s, h: 0.4 * s },
       boat: { x: hw - 1.1 * s, y: hh + 0.14 * s, w: 0.9 * s, h: 0.28 * s },
     };
-    for (const key of T.decor) rects.push({ ...decorRects[key], tag: 'decor', decor: key });
+    for (const key of T.decor) {
+      const d = decorRects[key];
+      rects.push({ ...d, x: d.x * mx, tag: 'decor', decor: key });
+    }
     // Фальшборт у носовой пушки
-    if (T.cannons.length) rects.push({ x: Math.min(...T.cannons) * s - 0.75 * s, y: deck, w: 0.3 * s, h: bh_, tag: 'bulwark' });
+    if (T.cannons.length) rects.push({ x: (Math.min(...T.cannons) * s - 0.75 * s) * mx, y: deck, w: 0.3 * s, h: bh_, tag: 'bulwark' });
 
     ship.bricks = Physics.buildBricks({
       rects, material: m, frame: hull, anchorBody: hull,

@@ -28,7 +28,7 @@ const Bot = {
     if (c.reload > 0 || c.hp <= 0) return;
     let target = null, spare = null;
     for (const s of Game.ships) {
-      if (!s.alive) continue;
+      if (!s.alive || s.ally) continue;
       const x = s.hull.getPosition().x;
       if (x > CFG.world.width - 2) continue;
       if (s.routed) {
@@ -40,6 +40,30 @@ const Bot = {
     const sp = target.hull.getPosition(), sv = target.hull.getLinearVelocity();
     c.ballType = this.pickBall();
     const B = CFG.balls[c.ballType];
+    if (CFG.scene === 'harbour') {
+      // Бой у ковша: дуга через сопку — низкий или навесной корень, упреждение тем же корнем
+      for (let pw = 1; pw <= MAX_POWDER; pw++) {
+        const v = CFG.powderSpeed[pw] * B.speedMul;
+        const aim = { x: sp.x, y: sp.y + this.aimY };
+        for (const high of [false, true]) {
+          let th = Game.solveFromMuzzle(c.pivot, pc.barrelLength, 1, aim, v, high);
+          if (th === null) continue;
+          const tFlight = (aim.x - c.pivot.x) / (v * Math.cos(th));
+          const lead = { x: sp.x + sv.x * tFlight, y: aim.y };
+          th = Game.solveFromMuzzle(c.pivot, pc.barrelLength, 1, lead, v, high);
+          if (th === null) continue;
+          const deg = th * 180 / Math.PI;
+          if (deg < pc.minAngle || deg > pc.maxAngle) continue;
+          if (!Game.arcClears(c.pivot, pc.barrelLength, 1, th, v, lead)) continue;
+          if (Game.powder < pw) return; // ждём подвоза: заряд не урезаем
+          c.angle = deg;
+          c.powder = pw;
+          Game.playerFire();
+          return;
+        }
+      }
+      return;
+    }
     for (let pw = 1; pw <= MAX_POWDER; pw++) {
       const v = CFG.powderSpeed[pw] * B.speedMul;
       let aim = { x: sp.x, y: sp.y + this.aimY };
@@ -81,9 +105,10 @@ const Bot = {
     const r = Game.state === 'play' ? { ...Game.results(), message: 'время вышло' } : Game.results();
     const out = {
       id, passive, state: Game.state, sunk: `${r.sunk}/${r.total}`, routed: r.routed || 0,
-      integrity: Math.round(r.integrity * 100), powder: r.powderSpent, time: Math.round(r.time),
+      integrity: r.integrity == null ? null : Math.round(r.integrity * 100),
+      allies: r.alliesTotal ? `${r.alliesAfloat}/${r.alliesTotal}` : undefined, powder: r.powderSpent, time: Math.round(r.time),
       accuracy: Math.round(r.accuracy * 100), stars: r.stars.map(Number).join(''),
-      flooded: Game.ships.filter(s => s.floodSunk).length,
+      flooded: Game.ships.filter(s => s.floodSunk && !s.ally).length,
       ammoLeft: { ...Game.ammo },
     };
     Game.stop();
