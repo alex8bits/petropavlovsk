@@ -53,17 +53,17 @@ const BASE_CFG = {
 
   // Типы ядер. spread — разброс угла (±градусы), speedSpread — разброс скорости (±доля)
   balls: {
-    iron:  { name: 'Чугунное', radius: 0.17, density: 20, damage: 1.0, hullDamage: 1.0, leakChance: 0.5, speedMul: 1, spread: 1.5, speedSpread: 0.04, reload: 2.0, color: '#2b2b2b' },
-    heavy: { name: 'Тяжёлое',  radius: 0.23, density: 20, damage: 1.0, hullDamage: 1.0, leakChance: 0.7, speedMul: 0.85, spread: 1.0, speedSpread: 0.03, reload: 3.5, color: '#4a3a2a' },
+    iron:  { name: 'Чугунное', radius: 0.17, density: 20, damage: 1.0, hullDamage: 1.0, leakChance: 0.2, speedMul: 1, spread: 1.5, speedSpread: 0.04, reload: 2.0, color: '#2b2b2b' },
+    heavy: { name: 'Тяжёлое',  radius: 0.23, density: 20, damage: 1.0, hullDamage: 1.0, leakChance: 0.3, speedMul: 0.85, spread: 1.0, speedSpread: 0.03, reload: 3.5, color: '#4a3a2a' },
     // Калёное: раскалено в печи (ignite) — поджигает деревянный корабль; греется дольше, чем заряжают чугунное
-    hot:   { name: 'Калёное',  radius: 0.17, density: 20, damage: 1.0, hullDamage: 1.0, leakChance: 0.5, speedMul: 1, spread: 1.5, speedSpread: 0.04, reload: 4.0, color: '#c8501e', ignite: true },
+    hot:   { name: 'Калёное',  radius: 0.17, density: 20, damage: 1.0, hullDamage: 1.0, leakChance: 0.2, speedMul: 1, spread: 1.5, speedSpread: 0.04, reload: 4.0, color: '#c8501e', ignite: true },
     // Бомбическое: полое ядро с порохом, крупнее и легче чугунного. Рвётся при первом ударе обо что угодно,
     // кроме воды (упавшее в воду гаснет и тонет): осколки и ударная волна — CFG.blast
     bomb:  { name: 'Бомбическое', radius: 0.2, density: 9, damage: 1.0, hullDamage: 1.0, leakChance: 0.4, speedMul: 0.95, spread: 1.8, speedSpread: 0.05, reload: 5.0, color: '#33302b', explosive: true }, // перезарядка была 4 с
     // Осколок бомбы (игроку не выдаётся): квадрат со стороной 2 × radius, масса задаётся при взрыве
     shard: { name: 'Осколок', radius: 0.05, density: 20, damage: 1.0, hullDamage: 1.0, speedMul: 1, spread: 0, speedSpread: 0, reload: 0, color: '#2a2622', shard: true },
     // Ядро малого калибра для пушек на крепости (игроку не выдаётся)
-    light: { name: 'Лёгкое',   radius: 0.12, density: 20, damage: 1.0, hullDamage: 1.0, leakChance: 0.3, speedMul: 1, spread: 2.0, speedSpread: 0.05, reload: 2.0, color: '#3a3a3a' },
+    light: { name: 'Лёгкое',   radius: 0.12, density: 20, damage: 1.0, hullDamage: 1.0, leakChance: 0.1, speedMul: 1, spread: 2.0, speedSpread: 0.05, reload: 2.0, color: '#3a3a3a' },
   },
 
   brick: {
@@ -206,6 +206,7 @@ const BASE_CFG = {
     // пока льёт хоть одна — не откачивает. max — пробоин одновременно.
     // Было: только осколки бомбы, 30%, место не моделировалось, 2% в секунду, заделка 3 с, до 2 — затопление почти не топило;
     // потом 0,03 / 1,5 / 12 с при шансах на 0,1 ниже — пробоины редкие, а одна при ¾ команды почти смертельна. Теперь чаще и слабее.
+    // Течи — прежде всего от бомб: leakChance у прочих ядер снижен (чугун/калёное 0,5 → 0,2, тяжёлое 0,7 → 0,3, лёгкое 0,3 → 0,1).
     leak: { band: 0.25, chance: 0.5, inflow: 0.02, refDepth: 0.3, maxMul: 1.3, patchTime: 8, max: 4 },
   },
 
