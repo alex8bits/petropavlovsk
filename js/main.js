@@ -182,8 +182,17 @@ const Game = {
     if (ball.fuse && ball.fuseTimer == null && (!ball.wasWet || (other && (this.shipOf(other) || other.ship))))
       ball.fuseTimer = CFG.blast.delay;
     if (rel < CFG.brick.minImpactSpeed || !other) return;
-    const energy = 0.5 * ball.body.getMass() * rel * rel * hitFactor;
+    const energy = 0.5 * ball.body.getMass() * rel * rel * hitFactor * this.rangeFactor(ball, pt);
     this.impacts.push({ ball, target: other, energy, x: pt.x, y: pt.y });
+  },
+
+  // Ослабление удара с дистанцией от ствола (CFG.rangeFalloff); только у ядер пушки игрока (есть ball.origin)
+  rangeFactor(ball, pt) {
+    const F = CFG.rangeFalloff;
+    if (!ball.origin || !F) return 1;
+    const d = Math.hypot(pt.x - ball.origin.x, pt.y - ball.origin.y);
+    if (d <= F.full) return 1;
+    return Math.max(F.min, 1 - (1 - F.min) * (d - F.full) / (F.far - F.full));
   },
 
   processImpacts() {
@@ -645,7 +654,8 @@ const Game = {
     const a = c.angle * Math.PI / 180;
     const L = CFG.playerCannon.barrelLength;
     const type = c.ballType;
-    this.fireBall('player', type, c.pivot.x + Math.cos(a) * L, c.pivot.y + Math.sin(a) * L, a, c.powder, this.playerAccuracy());
+    const shot = this.fireBall('player', type, c.pivot.x + Math.cos(a) * L, c.pivot.y + Math.sin(a) * L, a, c.powder, this.playerAccuracy());
+    shot.origin = { x: c.pivot.x, y: c.pivot.y }; // от этой точки считается ослабление удара (CFG.rangeFalloff)
     Sound.event('shot', { x: c.pivot.x, power: c.powder / MAX_POWDER });
     if (type !== 'iron') {
       this.ammo[type]--;
