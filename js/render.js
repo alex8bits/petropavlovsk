@@ -356,23 +356,24 @@ const Render = {
     ctx.restore();
   },
 
-  // Предпросмотр траектории: та же баллистика, что у настоящего ядра (в воздухе сопротивления нет).
+  // Предпросмотр траектории: та же баллистика, что у настоящего ядра (с сопротивлением воздуха, Game.flyArc).
   // Длина задаётся CFG.playerCannon.trajectoryPreview — доля полёта (1 = до падения).
   drawTrajectory(c, a) {
     const ctx = this.ctx, s = this.s;
-    const L = CFG.playerCannon.barrelLength, g = CFG.world.gravity;
+    const L = CFG.playerCannon.barrelLength;
+    const k = Game.dragK('player', c.ballType);
     const v = CFG.powderSpeed[c.powder] * CFG.balls[c.ballType].speedMul;
     let x = c.pivot.x + Math.cos(a) * L, y = c.pivot.y + Math.sin(a) * L;
     let vx = Math.cos(a) * v, vy = Math.sin(a) * v;
-    const dt = 1 / 60, pts = [];
+    const pts = [];
     let hit = null;
-    for (let t = 0; t < 8; t += dt) {
-      vy -= g * dt; x += vx * dt; y += vy * dt;
-      if (x > CFG.world.width + 1) break;
-      const floor = Math.max(Entities.groundY(x), Physics.waterY(x));
-      if (y < floor) { hit = { x, y: floor }; break; }
-      pts.push({ x, y });
-    }
+    Game.flyArc(x, y, vx, vy, k, (px, py) => {
+      if (px > CFG.world.width + 1) return true;
+      const floor = Math.max(Entities.groundY(px), Physics.waterY(px));
+      if (py < floor) { hit = { x: px, y: floor }; return true; }
+      pts.push({ x: px, y: py });
+      return false;
+    }, 8);
     const frac = CFG.playerCannon.trajectoryPreview;
     const n = Math.floor(pts.length * frac);
     if (frac < 1) hit = null;

@@ -40,21 +40,22 @@ const Bot = {
     const sp = target.hull.getPosition(), sv = target.hull.getLinearVelocity();
     c.ballType = this.pickBall();
     const B = CFG.balls[c.ballType];
+    const k = Game.dragK('player', c.ballType);
     if (CFG.scene === 'harbour') {
       // Бой у ковша: дуга через сопку — низкий или навесной корень, упреждение тем же корнем
       for (let pw = 1; pw <= MAX_POWDER; pw++) {
         const v = CFG.powderSpeed[pw] * B.speedMul;
         const aim = { x: sp.x, y: sp.y + this.aimY };
         for (const high of [false, true]) {
-          let th = Game.solveFromMuzzle(c.pivot, pc.barrelLength, 1, aim, v, high);
-          if (th === null) continue;
-          const tFlight = (aim.x - c.pivot.x) / (v * Math.cos(th));
-          const lead = { x: sp.x + sv.x * tFlight, y: aim.y };
-          th = Game.solveFromMuzzle(c.pivot, pc.barrelLength, 1, lead, v, high);
-          if (th === null) continue;
+          const r0 = Game.solveShot(c.pivot, pc.barrelLength, 1, aim, v, high, k);
+          if (!r0) continue;
+          const lead = { x: sp.x + sv.x * r0.t, y: aim.y };
+          const r = Game.solveShot(c.pivot, pc.barrelLength, 1, lead, v, high, k);
+          if (!r) continue;
+          const th = r.th;
           const deg = th * 180 / Math.PI;
           if (deg < pc.minAngle || deg > pc.maxAngle) continue;
-          if (!Game.arcClears(c.pivot, pc.barrelLength, 1, th, v, lead)) continue;
+          if (!Game.arcClears(c.pivot, pc.barrelLength, 1, th, v, lead, 0.3, k)) continue;
           if (Game.powder < pw) return; // ждём подвоза: заряд не урезаем
           c.angle = deg;
           c.powder = pw;
@@ -66,13 +67,12 @@ const Bot = {
     }
     for (let pw = 1; pw <= MAX_POWDER; pw++) {
       const v = CFG.powderSpeed[pw] * B.speedMul;
-      let aim = { x: sp.x, y: sp.y + this.aimY };
-      let th = Game.solveFromMuzzle(c.pivot, pc.barrelLength, 1, aim, v);
-      if (th === null) continue;
-      const tFlight = (aim.x - c.pivot.x) / (v * Math.cos(th));
-      th = Game.solveFromMuzzle(c.pivot, pc.barrelLength, 1, { x: sp.x + sv.x * tFlight, y: aim.y }, v);
-      if (th === null) continue;
-      const deg = th * 180 / Math.PI;
+      const aim = { x: sp.x, y: sp.y + this.aimY };
+      const r0 = Game.solveShot(c.pivot, pc.barrelLength, 1, aim, v, false, k);
+      if (!r0) continue;
+      const r = Game.solveShot(c.pivot, pc.barrelLength, 1, { x: sp.x + sv.x * r0.t, y: aim.y }, v, false, k);
+      if (!r) continue;
+      const deg = r.th * 180 / Math.PI;
       if (deg < pc.minAngle || deg > pc.maxAngle) continue;
       if (Game.powder < pw) return; // ждём подвоза: заряд не урезаем
       c.angle = deg;

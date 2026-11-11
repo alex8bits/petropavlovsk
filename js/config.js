@@ -63,26 +63,28 @@ const BASE_CFG = {
   // ступени — прежние 11/14/17/20/23, уменьшенные пропорционально (× 20/23)
   powderSpeed: [0, 9.6, 12.2, 14.8, 17.4, 20],
 
-  // Ослабление удара с дистанцией (условное сопротивление воздуха; траектория — прежняя парабола):
-  // энергия удара ядра пушки игрока × 1 до full м от оси пушки, линейно до × min на far м и дальше.
-  // Корабли встают на позицию в 19–31 м от пушки (stopX 27–39 при пушке на x 8,4) — там удар полный;
-  // ослаблен только огонь по подходящим (появляются в ~40 м). Огонь кораблей и пушек поддержки не меняется,
-  // осколки и волна бомбы — без ослабления
-  rangeFalloff: { full: 30, far: 42, min: 0.5 },
+  // Сопротивление воздуха: в полёте ядро тормозит с ускорением a = −k·|v|·v (квадратичное сопротивление, 1/м),
+  // k = airDrag[сторона] × balls[тип].dragMul. Сторона: player — пушка игрока, support — пушки поддержки,
+  // enemy — пушки кораблей. 0 — полёт без сопротивления (парабола). В воде и в трюме не действует.
+  // При 0,003 чугунное на 5 мешках летит ~39 м до уровня моря (без сопротивления ~43 м), удар на 20–31 м
+  // слабее на 10–16%. Заменило прежнее ослабление удара с дистанцией (× 1 до 30 м, × 0,5 на 42 м)
+  airDrag: { player: 0.003, support: 0.003, enemy: 0.003 },
 
-  // Типы ядер. spread — разброс угла (±градусы), speedSpread — разброс скорости (±доля)
+  // Типы ядер. spread — разброс угла (±градусы), speedSpread — разброс скорости (±доля).
+  // dragMul — поправка сопротивления воздуха к airDrag (по физике ∝ 1/(плотность × радиус), чугунное = 1;
+  // бомба по физике ≈ 1,9 — взято 1,3, чтобы доставала дальние корабли; осколок 0 — летит без сопротивления)
   balls: {
-    iron:  { name: 'Чугунное', radius: 0.17, density: 20, damage: 1.0, hullDamage: 1.0, leakChance: 0.2, speedMul: 1, spread: 1.5, speedSpread: 0.04, reload: 2.0, color: '#2b2b2b' },
-    heavy: { name: 'Тяжёлое',  radius: 0.23, density: 20, damage: 1.0, hullDamage: 1.0, leakChance: 0.3, speedMul: 0.85, spread: 1.0, speedSpread: 0.03, reload: 3.5, color: '#4a3a2a' },
+    iron:  { name: 'Чугунное', radius: 0.17, density: 20, damage: 1.0, hullDamage: 1.0, leakChance: 0.2, speedMul: 1, dragMul: 1, spread: 1.5, speedSpread: 0.04, reload: 2.0, color: '#2b2b2b' },
+    heavy: { name: 'Тяжёлое',  radius: 0.23, density: 20, damage: 1.0, hullDamage: 1.0, leakChance: 0.3, speedMul: 0.85, dragMul: 0.75, spread: 1.0, speedSpread: 0.03, reload: 3.5, color: '#4a3a2a' },
     // Калёное: раскалено в печи (ignite) — поджигает деревянный корабль; греется дольше, чем заряжают чугунное
-    hot:   { name: 'Калёное',  radius: 0.17, density: 20, damage: 1.0, hullDamage: 1.0, leakChance: 0.2, speedMul: 1, spread: 1.5, speedSpread: 0.04, reload: 4.0, color: '#c8501e', ignite: true },
+    hot:   { name: 'Калёное',  radius: 0.17, density: 20, damage: 1.0, hullDamage: 1.0, leakChance: 0.2, speedMul: 1, dragMul: 1, spread: 1.5, speedSpread: 0.04, reload: 4.0, color: '#c8501e', ignite: true },
     // Бомбическое: полое ядро с порохом, крупнее и легче чугунного. Рвётся при первом ударе обо что угодно,
     // кроме воды (упавшее в воду гаснет и тонет): осколки и ударная волна — CFG.blast
-    bomb:  { name: 'Бомбическое', radius: 0.2, density: 9, damage: 1.0, hullDamage: 1.0, leakChance: 0.2, speedMul: 0.95, spread: 1.8, speedSpread: 0.05, reload: 5.0, color: '#33302b', explosive: true }, // перезарядка была 4 с
+    bomb:  { name: 'Бомбическое', radius: 0.2, density: 9, damage: 1.0, hullDamage: 1.0, leakChance: 0.2, speedMul: 0.95, dragMul: 1.3, spread: 1.8, speedSpread: 0.05, reload: 5.0, color: '#33302b', explosive: true }, // перезарядка была 4 с
     // Осколок бомбы (игроку не выдаётся): квадрат со стороной 2 × radius, масса задаётся при взрыве
-    shard: { name: 'Осколок', radius: 0.05, density: 20, damage: 1.0, hullDamage: 1.0, speedMul: 1, spread: 0, speedSpread: 0, reload: 0, color: '#2a2622', shard: true },
+    shard: { name: 'Осколок', radius: 0.05, density: 20, damage: 1.0, hullDamage: 1.0, speedMul: 1, dragMul: 0, spread: 0, speedSpread: 0, reload: 0, color: '#2a2622', shard: true },
     // Ядро малого калибра для пушек на крепости (игроку не выдаётся)
-    light: { name: 'Лёгкое',   radius: 0.12, density: 20, damage: 1.0, hullDamage: 1.0, leakChance: 0.1, speedMul: 1, spread: 2.0, speedSpread: 0.05, reload: 2.0, color: '#3a3a3a' },
+    light: { name: 'Лёгкое',   radius: 0.12, density: 20, damage: 1.0, hullDamage: 1.0, leakChance: 0.1, speedMul: 1, dragMul: 1.4, spread: 2.0, speedSpread: 0.05, reload: 2.0, color: '#3a3a3a' },
   },
 
   brick: {

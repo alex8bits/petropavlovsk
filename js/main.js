@@ -182,17 +182,8 @@ const Game = {
     if (ball.fuse && ball.fuseTimer == null && (!ball.wasWet || (other && (this.shipOf(other) || other.ship))))
       ball.fuseTimer = CFG.blast.delay;
     if (rel < CFG.brick.minImpactSpeed || !other) return;
-    const energy = 0.5 * ball.body.getMass() * rel * rel * hitFactor * this.rangeFactor(ball, pt);
+    const energy = 0.5 * ball.body.getMass() * rel * rel * hitFactor;
     this.impacts.push({ ball, target: other, energy, x: pt.x, y: pt.y });
-  },
-
-  // Ослабление удара с дистанцией от ствола (CFG.rangeFalloff); только у ядер пушки игрока (есть ball.origin)
-  rangeFactor(ball, pt) {
-    const F = CFG.rangeFalloff;
-    if (!ball.origin || !F) return 1;
-    const d = Math.hypot(pt.x - ball.origin.x, pt.y - ball.origin.y);
-    if (d <= F.full) return 1;
-    return Math.max(F.min, 1 - (1 - F.min) * (d - F.full) / (F.far - F.full));
   },
 
   processImpacts() {
@@ -381,7 +372,7 @@ const Game = {
       const pv = Entities.fortGunPivot(gun);
       const ang = gun.angle + (Math.random() - 0.5) * 2 * F.aimError * Math.PI / 180;
       const L = F.barrelLength;
-      const ball = this.fireBall('player', F.ball, pv.x + Math.cos(ang) * L, pv.y + Math.sin(ang) * L, ang, gun.aimPending.powder);
+      const ball = this.fireBall('player', F.ball, pv.x + Math.cos(ang) * L, pv.y + Math.sin(ang) * L, ang, gun.aimPending.powder, undefined, 'support');
       ball.fromFort = true;
       Sound.event('fortShot', { x: pv.x, power: 0.8 });
       gun.recoil = 1;
@@ -409,15 +400,15 @@ const Game = {
     // Подходящие заряды; берём случайный. Упреждение на ход корабля — по настройке.
     // Бой у ковша: дуги через сопку (оба корня), без упреждения
     let options = [];
+    const k = this.dragK('support', F.ball);
     if (CFG.scene === 'harbour') options = this.aimOptions(pv, F.barrelLength, 1, { x: sp.x, y: sp.y + 0.2 },
-      p => CFG.powderSpeed[p] * CFG.balls[F.ball].speedMul, 0.05, CFG.ships.highArcMax);
+      p => CFG.powderSpeed[p] * CFG.balls[F.ball].speedMul, 0.05, CFG.ships.highArcMax, k);
     else for (let powder = 1; powder <= MAX_POWDER; powder++) {
       const v = CFG.powderSpeed[powder];
-      let aim = { x: sp.x, y: sp.y + 0.2 }, th = this.solveFromMuzzle(pv, F.barrelLength, 1, aim, v);
-      if (th !== null && F.leadTarget) {
-        const tFlight = (aim.x - pv.x) / (v * Math.cos(th));
-        th = this.solveFromMuzzle(pv, F.barrelLength, 1, { x: sp.x + sv.x * tFlight, y: aim.y }, v);
-      }
+      const aim = { x: sp.x, y: sp.y + 0.2 };
+      let r = this.solveShot(pv, F.barrelLength, 1, aim, v, false, k);
+      if (r && F.leadTarget) r = this.solveShot(pv, F.barrelLength, 1, { x: sp.x + sv.x * r.t, y: aim.y }, v, false, k);
+      const th = r ? r.th : null;
       if (th !== null && th > -0.25 && th < 1.1) options.push({ powder, th });
     }
     if (options.length) {
@@ -595,7 +586,8 @@ const Game = {
 
   // ---------- Стрельба ----------
   // acc — множители разброса { angle, speed } (у пушки игрока — от прокачки точности)
-  fireBall(owner, typeKey, x, y, angle, powder, acc = { angle: 1, speed: 1 }) {
+  // side — чьё сопротивление воздуха (CFG.airDrag): 'player' | 'support' | 'enemy'
+  fireBall(owner, typeKey, x, y, angle, powder, acc = { angle: 1, speed: 1 }, side = owner === 'player' ? 'player' : 'enemy') {
     const B = CFG.balls[typeKey];
     // Разброс: ядро неровное, порох горит неодинаково. Сумма двух случайных — чаще ближе к центру.
     const r = () => Math.random() + Math.random() - 1; // от -1 до 1
@@ -603,6 +595,7 @@ const Game = {
     const v = CFG.powderSpeed[powder] * B.speedMul * (1 + r() * B.speedSpread * acc.speed);
     const dx = Math.cos(angle), dy = Math.sin(angle);
     const ball = Entities.createBall(typeKey, owner, x, y, dx * v, dy * v);
+    ball.drag = this.dragK(side, typeKey);
     this.balls.push(ball);
     Particles.smoke(x, y, dx, dy, 6 + powder * 4);
     return ball;
@@ -654,8 +647,7 @@ const Game = {
     const a = c.angle * Math.PI / 180;
     const L = CFG.playerCannon.barrelLength;
     const type = c.ballType;
-    const shot = this.fireBall('player', type, c.pivot.x + Math.cos(a) * L, c.pivot.y + Math.sin(a) * L, a, c.powder, this.playerAccuracy());
-    shot.origin = { x: c.pivot.x, y: c.pivot.y }; // от этой точки считается ослабление удара (CFG.rangeFalloff)
+    this.fireBall('player', type, c.pivot.x + Math.cos(a) * L, c.pivot.y + Math.sin(a) * L, a, c.powder, this.playerAccuracy());
     Sound.event('shot', { x: c.pivot.x, power: c.powder / MAX_POWDER });
     if (type !== 'iron') {
       this.ammo[type]--;
@@ -665,13 +657,98 @@ const Game = {
     c.recoil = 1;
   },
 
+  // Коэффициент сопротивления воздуха (1/м) для стороны ('player' | 'support' | 'enemy') и типа ядра
+  dragK(side, typeKey) {
+    const type = CFG.balls[typeKey];
+    if (!type) return 0;
+    return (CFG.airDrag?.[side] || 0) * (type.dragMul ?? 1);
+  },
+
+  // Полёт ядра с сопротивлением воздуха a = −k·|v|·v (k, 1/м; k = 0 — парабола): шаг CFG.world.step,
+  // порядок как у planck — сила от скорости в начале шага, затем скорость → позиция.
+  // visit(x, y, vx, vy, t) после каждого шага; вернул true — стоп. Возвращает последнее состояние
+  flyArc(x, y, vx, vy, k, visit, maxT = 8) {
+    const dt = CFG.world.step, g = CFG.world.gravity;
+    let t = 0;
+    while (t < maxT) {
+      const s = Math.hypot(vx, vy);
+      vx -= k * s * vx * dt;
+      vy -= (g + k * s * vy) * dt;
+      x += vx * dt; y += vy * dt; t += dt;
+      if (visit(x, y, vx, vy, t)) break;
+    }
+    return { x, y, vx, vy, t };
+  },
+
+  // Угол возвышения и время полёта от дула до x цели: { th, t } или null (не достаёт).
+  // Баллистика с сопротивлением воздуха (k, 1/м); k = 0 — парабола (аналитика solveFromMuzzle).
+  // При k > 0 — численно: h(θ) — высота ядра на x цели минус высота цели. Перебор θ от −0,5 до 1,5 рад
+  // шагом 0,05 находит угол наибольшей дальности θm (наибольшее h); корень ищется бисекцией (12 итераций)
+  // между соседними узлами со сменой знака на своей ветви: низкий — левее θm, навесной — правее,
+  // так корни не перескакивают друг на друга у предела дальности. «Не долетело» считается как h < 0
+  solveShot(pivot, L, dir, target, v, high = false, k = 0) {
+    if (k === 0) {
+      const th = this.solveFromMuzzle(pivot, L, dir, target, v, high);
+      if (th === null) return null;
+      const mx = pivot.x + dir * Math.cos(th) * L;
+      return { th, t: dir * (target.x - mx) / (v * Math.cos(th)) };
+    }
+    const seabed = CFG.water.seabedY;
+    // Полёт из дула под углом th: { h, t } или null (упало ниже дна или кончилось время до x цели)
+    const err = th => {
+      const c = Math.cos(th), sn = Math.sin(th);
+      const x0 = pivot.x + dir * c * L, y0 = pivot.y + sn * L;
+      if (dir * (x0 - target.x) >= 0) return { h: y0 - target.y, t: 0 };
+      let px = x0, py = y0, pt = 0, res = null;
+      this.flyArc(x0, y0, dir * c * v, sn * v, k, (x, y, vx, vy, t) => {
+        if (dir * (x - target.x) >= 0) {
+          const f = (target.x - px) / (x - px);
+          res = { h: py + (y - py) * f - target.y, t: pt + (t - pt) * f };
+          return true;
+        }
+        if (y < seabed) return true;
+        px = x; py = y; pt = t;
+        return false;
+      });
+      return res;
+    };
+    const TH0 = -0.5, STEP = 0.05, N = 40;
+    const nodes = [];
+    let im = -1;
+    for (let i = 0; i <= N; i++) {
+      const r = err(TH0 + i * STEP);
+      nodes.push(r);
+      if (r && (im < 0 || r.h > nodes[im].h)) im = i;
+    }
+    if (im < 0 || nodes[im].h < 0) return null;
+    const neg = r => !r || r.h < 0;
+    // Ближайший к θm узел своей ветви с h < 0; пара (a — h < 0, b — h ≥ 0)
+    let a = -1, b = -1;
+    if (!high) {
+      for (let i = im - 1; i >= 0; i--) if (neg(nodes[i])) { a = i; b = i + 1; break; }
+    } else {
+      for (let i = im + 1; i <= N; i++) if (neg(nodes[i])) { a = i; b = i - 1; break; }
+    }
+    if (a < 0) return null;
+    let ta = TH0 + a * STEP, tb = TH0 + b * STEP, rb = nodes[b];
+    for (let it = 0; it < 12; it++) {
+      const tm = (ta + tb) / 2, r = err(tm);
+      if (neg(r)) ta = tm; else { tb = tm; rb = r; }
+    }
+    // Последняя точка с h ≥ 0 — ближе всего к корню сверху; уточняем серединой отрезка
+    const tm = (ta + tb) / 2, r = err(tm);
+    return r ? { th: tm, t: r.t } : { th: tb, t: rb.t };
+  },
+
   // Решение баллистической задачи: угол возвышения для попадания в цель
   // (по умолчанию — низкая траектория, high — навесная).
   // Угол возвышения с учётом того, что ядро стартует из дула (на расстоянии L от оси).
   // dir: +1 — стрельба вправо, -1 — влево. Несколько итераций сходятся быстро.
-  solveFromMuzzle(pivot, L, dir, target, v, high = false) {
+  // Баллистика с сопротивлением воздуха (k, 1/м); k = 0 — парабола (k > 0 — численно, solveShot)
+  solveFromMuzzle(pivot, L, dir, target, v, high = false, k = 0) {
+    if (k > 0) return this.solveShot(pivot, L, dir, target, v, high, k)?.th ?? null;
     let th = this.solveAngle(dir * (target.x - pivot.x), target.y - pivot.y, v, high);
-    for (let k = 0; k < 4 && th !== null; k++) {
+    for (let i = 0; i < 4 && th !== null; i++) {
       const mx = pivot.x + dir * Math.cos(th) * L, my = pivot.y + Math.sin(th) * L;
       th = this.solveAngle(dir * (target.x - mx), target.y - my, v, high);
     }
@@ -687,11 +764,20 @@ const Game = {
   },
 
   // Дуга из дула (угол th, скорость v, dir ±1) проходит над рельефом до цели: точки через 0,25 м по x
-  // выше земли на clear м (вода не мешает — ядро падает в неё только у цели)
-  arcClears(pivot, L, dir, th, v, target, clear = 0.3) {
+  // выше земли на clear м (вода не мешает — ядро падает в неё только у цели).
+  // Баллистика с сопротивлением воздуха (k, 1/м); k = 0 — парабола, k > 0 — точки шагов flyArc
+  arcClears(pivot, L, dir, th, v, target, clear = 0.3, k = 0) {
     const g = CFG.world.gravity, c = Math.cos(th), t = Math.tan(th);
     const x0 = pivot.x + dir * c * L, y0 = pivot.y + Math.sin(th) * L;
     const span = dir * (target.x - x0);
+    if (k > 0) {
+      let ok = false;
+      this.flyArc(x0, y0, dir * c * v, Math.sin(th) * v, k, (x, y) => {
+        if (dir * (x - x0) >= span - 0.5) { ok = true; return true; }
+        return y < Entities.groundY(x) + clear;
+      });
+      return ok;
+    }
     for (let d = 0.25; d < span - 0.5; d += 0.25) {
       const y = y0 + t * d - g * d * d / (2 * v * v * c * c);
       if (y < Entities.groundY(x0 + dir * d) + clear) return false;
@@ -700,16 +786,19 @@ const Game = {
   },
 
   // Все годные дуги на цель: заряды 1…MAX_POWDER, оба корня; угол в (minTh, maxTh), дуга над рельефом.
-  // speed(p) — скорость ядра на заряде p
-  aimOptions(pivot, L, dir, target, speed, minTh, maxTh) {
+  // speed(p) — скорость ядра на заряде p; t — время полёта от дула до x цели.
+  // Баллистика с сопротивлением воздуха (k, 1/м); k = 0 — парабола
+  aimOptions(pivot, L, dir, target, speed, minTh, maxTh, k = 0) {
     const out = [];
     for (let p = 1; p <= MAX_POWDER; p++) {
       const v = speed(p);
       for (const high of [false, true]) {
-        const th = this.solveFromMuzzle(pivot, L, dir, target, v, high);
-        if (th === null || th <= minTh || th >= maxTh) continue;
+        const sol = this.solveShot(pivot, L, dir, target, v, high, k);
+        if (!sol) continue;
+        const th = sol.th;
+        if (th <= minTh || th >= maxTh) continue;
         if (out.some(o => o.powder === p && Math.abs(o.th - th) < 0.01)) continue; // корни совпали
-        if (this.arcClears(pivot, L, dir, th, v, target)) out.push({ powder: p, th, high });
+        if (this.arcClears(pivot, L, dir, th, v, target, 0.3, k)) out.push({ powder: p, th, high, t: sol.t });
       }
     }
     return out;
@@ -749,6 +838,7 @@ const Game = {
     gun.fireTimer -= dt;
     if (gun.fireTimer > 0) return;
 
+    const k = this.dragK('enemy', 'iron');
     if (CFG.scene === 'harbour') {
       // Цель — свой корабль по весам aimWeight, точка — палуба со случайным сдвигом вдоль корпуса
       const alive = this.allies.filter(s => s.alive);
@@ -758,7 +848,7 @@ const Game = {
       const half = pickShip.halfWidthAt(pickShip.hh);
       const tp = pickShip.hull.getWorldPoint(V((Math.random() * 2 - 1) * 0.6 * half, pickShip.hh));
       const cw = Entities.cannonWorld(ship, gun), L = 1.0 * T.scale;
-      const options = this.aimOptions(cw, L, -1, { x: tp.x, y: tp.y }, p => CFG.powderSpeed[p], 0.05, CFG.ships.highArcMax);
+      const options = this.aimOptions(cw, L, -1, { x: tp.x, y: tp.y }, p => CFG.powderSpeed[p], 0.05, CFG.ships.highArcMax, k);
       if (!options.length) { gun.fireTimer = 1; return; }
       const pick = options[(Math.random() * options.length) | 0];
       gun.barrelTarget = (Math.PI - pick.th) - ship.hull.getAngle();
@@ -780,7 +870,7 @@ const Game = {
     // Подходящие заряды; враг предпочитает самые сильные (настильный, мощный выстрел)
     const options = [];
     for (let powder = 1; powder <= MAX_POWDER; powder++) {
-      const th = this.solveFromMuzzle(cw, L, -1, target, CFG.powderSpeed[powder]);
+      const th = this.solveFromMuzzle(cw, L, -1, target, CFG.powderSpeed[powder], false, k);
       if (th !== null && th > 0.05 && th < 1.1) options.push({ powder, th });
     }
     if (options.length) {
@@ -929,6 +1019,11 @@ const Game = {
         b.body.setMassData({ mass: b.baseMass.mass * k, center: b.baseMass.center, I: b.baseMass.I * k });
       }
       b.inWater = inWater;
+      // Сопротивление воздуха: a = −k·|v|·v (k — ball.drag); в воде и в трюме — нет
+      if (b.drag && !inWater && !inHold) {
+        const sp = Math.hypot(v.x, v.y), f = b.drag * sp * b.body.getMass();
+        b.body.applyForceToCenter(V(-f * v.x, -f * v.y), true);
+      }
       if (inWater) Physics.applyBuoyancySimple(b.body, Math.PI * b.B.radius * b.B.radius, b.B.radius);
       const resting = !inHold && ((b.age > 3 && Math.hypot(v.x, v.y) < 0.3) || b.age > 12);
       if (resting || p.y < CFG.water.seabedY + 0.4 || p.x > CFG.world.width + 15 || p.x < -5) {
