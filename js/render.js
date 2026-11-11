@@ -325,25 +325,6 @@ const Render = {
     ctx.restore();
   },
 
-  drawBarrel(x, y, angle, len, thick, recoil, color, backLen = 0.35) {
-    const ctx = this.ctx, s = this.s;
-    ctx.save();
-    ctx.translate(this.X(x), this.Y(y));
-    ctx.rotate(-angle);
-    const back = -backLen * s - recoil * 0.25 * s;
-    ctx.fillStyle = color;
-    ctx.beginPath();
-    ctx.moveTo(back, -thick * 0.6 * s);
-    ctx.lineTo(back + len * s, -thick * 0.4 * s);
-    ctx.lineTo(back + len * s, thick * 0.4 * s);
-    ctx.lineTo(back, thick * 0.6 * s);
-    ctx.closePath();
-    ctx.fill();
-    ctx.fillRect(back + len * s - 0.12 * s, -thick * 0.5 * s, 0.12 * s, thick * s);
-    ctx.beginPath(); ctx.arc(back, 0, thick * 0.6 * s, 0, Math.PI * 2); ctx.fill();
-    ctx.restore();
-  },
-
   // Предпросмотр траектории: та же баллистика, что у настоящего ядра (с сопротивлением воздуха, Game.flyArc).
   // Длина задаётся CFG.playerCannon.trajectoryPreview — доля полёта (1 = до падения).
   drawTrajectory(c, a) {
@@ -387,49 +368,24 @@ const Render = {
   drawPlayerCannon(c) {
     if (c.host && !c.host.alive && c.host.deadTime > 3) return; // корабль на дне
     const ctx = this.ctx, s = this.s;
-    const top = CFG.shore.topY;
     const a = c.angle * Math.PI / 180;
     if (c.hp > 0) this.drawTrajectory(c, a);
-    // Разбитая пушка: ствол сбит с лафета и уткнулся вниз, над ней — ход ремонта
+    // Крепостной лафет на поворотной раме (на корабле — та же рама на палубе, повёрнута по корпусу).
+    // Разбитая пушка: ствол сбит на лафет и уткнулся вниз, над ней — ход ремонта
     const broken = c.repair > 0;
-    this.drawBarrel(c.pivot.x, c.pivot.y - (broken ? 0.15 : 0), broken ? -0.25 : a, CFG.playerCannon.barrelLength + 0.35, 0.32, c.recoil, broken ? '#55504a' : '#2c2f33');
+    GunArt.draw(ctx, s, {
+      sx: this.X(c.pivot.x), sy: this.Y(c.pivot.y), frame: c.host ? c.host.hull.getAngle() : 0, face: 1,
+      H: c.host ? c.local.y - c.host.hh : c.pivot.y - CFG.shore.topY, carriage: 'fortress',
+      barrel: { prof: 'long', fwd: CFG.playerCannon.barrelLength, back: 0.6, D: 0.38 },
+      angle: a, recoil: c.recoil, iron: broken ? GunArt.PAL.ironBroken : GunArt.PAL.iron, wood: GunArt.PAL.woodFort,
+      broken: broken ? 'tilt' : null,
+    });
     if (broken) {
       const done = 1 - c.repair / c.repairTotal;
       const bw = 1.4 * s, bh = 0.16 * s, bx = this.X(c.pivot.x) - bw / 2, by = this.Y(c.pivot.y + 1.0);
       ctx.fillStyle = 'rgba(0,0,0,0.55)'; ctx.fillRect(bx, by, bw, bh);
       ctx.fillStyle = '#f0b040'; ctx.fillRect(bx, by, bw * done, bh);
       ctx.strokeStyle = 'rgba(255,255,255,0.6)'; ctx.lineWidth = Math.max(1, 0.02 * s); ctx.strokeRect(bx, by, bw, bh);
-    }
-    // Лафет
-    if (c.host) {
-      // на корабле: тот же рисунок в системе оси, повёрнутой по корпусу
-      ctx.save();
-      ctx.translate(this.X(c.pivot.x), this.Y(c.pivot.y));
-      ctx.rotate(-c.host.hull.getAngle());
-      ctx.fillStyle = '#6b4a2b';
-      ctx.beginPath();
-      ctx.moveTo(-0.75 * s, 0.7 * s);
-      ctx.lineTo(0.6 * s, 0.7 * s);
-      ctx.lineTo(0.25 * s, 0);
-      ctx.lineTo(-0.5 * s, 0);
-      ctx.closePath(); ctx.fill();
-      ctx.fillStyle = '#3d2a18';
-      for (const dx of [-0.45, 0.35]) {
-        ctx.beginPath(); ctx.arc(dx * s, 0.6 * s, 0.27 * s, 0, Math.PI * 2); ctx.fill();
-      }
-      ctx.restore();
-      return;
-    }
-    ctx.fillStyle = '#6b4a2b';
-    ctx.beginPath();
-    ctx.moveTo(this.X(c.pivot.x - 0.75), this.Y(top + 0.15));
-    ctx.lineTo(this.X(c.pivot.x + 0.6), this.Y(top + 0.15));
-    ctx.lineTo(this.X(c.pivot.x + 0.25), this.Y(c.pivot.y));
-    ctx.lineTo(this.X(c.pivot.x - 0.5), this.Y(c.pivot.y));
-    ctx.closePath(); ctx.fill();
-    ctx.fillStyle = '#3d2a18';
-    for (const dx of [-0.45, 0.35]) {
-      ctx.beginPath(); ctx.arc(this.X(c.pivot.x + dx), this.Y(top + 0.25), 0.27 * s, 0, Math.PI * 2); ctx.fill();
     }
   },
 
@@ -446,21 +402,14 @@ const Render = {
   },
 
   drawFortGun(g) {
-    const ctx = this.ctx, s = this.s;
-    const p = g.body.getPosition(), a = g.body.getAngle();
+    // Бронзовый единорог на полевом лафете; лафет стоит на теле пушки и падает вместе с ним
     const pv = Entities.fortGunPivot(g);
-    this.drawBarrel(pv.x, pv.y, g.angle, CFG.fortGuns.barrelLength + 0.25, 0.24, g.recoil, '#2c2f33', 0.25);
-    // Лафет
-    ctx.save();
-    ctx.translate(this.X(p.x), this.Y(p.y));
-    ctx.rotate(-a);
-    ctx.fillStyle = '#6b4a2b';
-    ctx.fillRect(-g.hw * s, -g.hh * s, 2 * g.hw * s, 2 * g.hh * s);
-    ctx.fillStyle = '#3d2a18';
-    for (const dx of [-0.2, 0.2]) {
-      ctx.beginPath(); ctx.arc(dx * s, g.hh * 0.6 * s, 0.13 * s, 0, Math.PI * 2); ctx.fill();
-    }
-    ctx.restore();
+    GunArt.draw(this.ctx, this.s, {
+      sx: this.X(pv.x), sy: this.Y(pv.y), frame: g.body.getAngle(), face: 1,
+      H: g.pivotLocal.y + g.hh, carriage: 'field',
+      barrel: { prof: 'licorne', fwd: CFG.fortGuns.barrelLength, back: 0.42, D: 0.3, dolphin: true },
+      angle: g.angle, recoil: g.recoil, iron: GunArt.PAL.bronze, wood: GunArt.PAL.woodFort,
+    });
   },
 
   // Труба парохода над колесом (только рисунок, ядра её не задевают)
@@ -710,19 +659,14 @@ const Render = {
       // Повреждённая пушка рыжеет от окалины
       const dmg = 1 - gun.hp / gun.maxHp;
       const barrelColor = `rgb(${36 + dmg * 90 | 0},${39 + dmg * 30 | 0},${43 - dmg * 20 | 0})`;
-      if (gun.alive) this.drawBarrel(cw.x, cw.y, cw.angle, 1.25 * k, 0.24 * k, gun.recoil, barrelColor, 0.35 * k);
-      ctx.save();
-      ctx.translate(this.X(cw.x), this.Y(cw.y));
-      ctx.rotate(-a);
-      ctx.fillStyle = gun.alive ? '#4a2f18' : '#2a1d12';
-      if (gun.alive) ctx.fillRect(-0.35 * k * s, 0, 0.7 * k * s, 0.32 * k * s);
-      else {
-        ctx.beginPath();
-        ctx.moveTo(-0.35 * k * s, 0.32 * k * s); ctx.lineTo(-0.2 * k * s, 0.05 * k * s);
-        ctx.lineTo(0.05 * k * s, 0.18 * k * s); ctx.lineTo(0.3 * k * s, 0.02 * k * s);
-        ctx.lineTo(0.35 * k * s, 0.32 * k * s); ctx.closePath(); ctx.fill();
-      }
-      ctx.restore();
+      // Бомбическая пушка на салазках; выбитая — обломки, ствол лежит на салазках
+      GunArt.draw(ctx, s, {
+        sx: this.X(cw.x), sy: this.Y(cw.y), frame: a, face: sh.facing,
+        H: gun.local.y - sh.hh, carriage: 'slide', stretch: 1.4,
+        barrel: { prof: 'shell', fwd: 0.9 * k, back: 0.33 * k, D: 0.29 * k },
+        angle: cw.angle, recoil: gun.recoil, iron: barrelColor, wood: GunArt.PAL.woodShip,
+        broken: gun.alive ? null : 'wreck',
+      });
       // Ход ремонта выбитой пушки
       if (!gun.alive && sh.alive && gun.repairTotal) {
         const done = 1 - Math.max(0, gun.repair) / gun.repairTotal;
