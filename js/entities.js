@@ -353,17 +353,47 @@ const Entities = {
 // ---------- Частицы (только визуальные) ----------
 const Particles = {
   list: [],
-  spawn(p) { this.list.push(Object.assign({ life: 1, max: 1, g: -9.8, size: 0.1, alpha: 1 }, p)); },
+  spawn(p) {
+    const q = Object.assign({ life: 1, max: 1, g: -9.8, size: 0.1, alpha: 1 }, p);
+    if (q.type === 'smoke') {
+      // Клуб дыма: растёт от size до grow (постоянная tau), тянется к ветру и к скорости подъёма lift
+      // (drag — 1/с), гаснет к концу жизни; peak — непрозрачность. Без явных значений — как прежний дым
+      q.age = 0;
+      q.grow ??= q.size + 0.5 * q.max;
+      q.tau ??= q.max * 0.5;
+      q.drag ??= 1.8;
+      q.lift ??= q.g / 1.8;
+      q.g = 0; // подъём задаёт lift, общая сила тяжести частиц к дыму не применяется
+      q.peak ??= 0.5;
+      q.ph = Math.random() * 6.28; q.f = 0.5 + Math.random();
+      q.tex = Math.random() * 6 | 0;
+    }
+    this.list.push(q);
+  },
+  // Пороховой дым выстрела: струя из ствола гаснет за полсекунды, потом облако висит 6–10 с и сносится ветром
+  gunSmoke(x, y, dx, dy, powder) {
+    const base = Math.atan2(dy, dx), k = 0.6 + powder * 0.1, n = 8 + powder * 2;
+    for (let i = 0; i < n; i++) {
+      const a = base + (Math.random() - 0.5) * 0.45, sp = (1.5 + Math.random() * 8) * k, life = 6 + Math.random() * 4;
+      this.spawn({ type: 'smoke', x: x + dx * 0.2, y: y + dy * 0.2, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp,
+        size: 0.2 + Math.random() * 0.2, grow: (1 + Math.random() * 1.1) * k, tau: 1.1 + Math.random(), life, max: life,
+        peak: 0.4 + Math.random() * 0.25, drag: 2 + Math.random(), lift: 0.1 + Math.random() * 0.1, color: [228, 226, 218] });
+    }
+    this.sparks(x, y, dx, dy);
+  },
+  sparks(x, y, dirX, dirY) {
+    for (let i = 0; i < 6; i++) {
+      this.spawn({ type: 'spark', x, y, vx: dirX * (6 + Math.random() * 6) + (Math.random() - 0.5) * 3, vy: dirY * (6 + Math.random() * 6) + (Math.random() - 0.5) * 3,
+        g: 0, size: 0.07, life: 0.15 + Math.random() * 0.1, max: 0.25, color: [255, 200, 90] });
+    }
+  },
   smoke(x, y, dirX, dirY, n = 12) {
     for (let i = 0; i < n; i++) {
       const sp = 1 + Math.random() * 3;
       this.spawn({ type: 'smoke', x, y, vx: dirX * sp + (Math.random() - 0.5), vy: dirY * sp + Math.random() * 0.8,
         g: 0.6, size: 0.25 + Math.random() * 0.35, life: 1.2 + Math.random(), max: 2.2, color: [220, 220, 215] });
     }
-    for (let i = 0; i < 6; i++) {
-      this.spawn({ type: 'spark', x, y, vx: dirX * (6 + Math.random() * 6) + (Math.random() - 0.5) * 3, vy: dirY * (6 + Math.random() * 6) + (Math.random() - 0.5) * 3,
-        g: 0, size: 0.07, life: 0.15 + Math.random() * 0.1, max: 0.25, color: [255, 200, 90] });
-    }
+    this.sparks(x, y, dirX, dirY);
   },
   splash(x, y, power) {
     const n = Math.min(40, 8 + power * 2);
@@ -427,8 +457,8 @@ const Particles = {
     }
     for (let i = 0; i < 16; i++) {
       this.spawn({ type: 'smoke', x: x + (Math.random() - 0.5) * 0.8, y: y + (Math.random() - 0.3) * 0.8,
-        vx: (Math.random() - 0.5) * 2, vy: 0.4 + Math.random() * 1.2, g: 0.4, size: 0.35 + Math.random() * 0.5,
-        life: 1.6 + Math.random() * 1.2, max: 2.8, color: [75, 70, 64] });
+        vx: (Math.random() - 0.5) * 3, vy: 0.4 + Math.random() * 1.5, g: 0.4, size: 0.35 + Math.random() * 0.4,
+        grow: 1.1 + Math.random(), tau: 1, life: 4 + Math.random() * 3, max: 7, peak: 0.7, drag: 2, lift: 0.3, color: [75, 70, 64] });
     }
   },
   // Щепа на воде: плавучая держится на поверхности и сносится, тяжёлая тонет. true — частица уже обновлена
@@ -453,7 +483,15 @@ const Particles = {
     for (const p of this.list) {
       if (p.type === 'splinter' && this.updateSplinter(p, dt)) continue;
       p.vy += p.g * dt;
-      if (p.type === 'smoke') { p.vx *= 0.97; p.vy *= 0.97; p.size += dt * 0.5; }
+      if (p.type === 'smoke') {
+        const k = Math.min(1, p.drag * dt), t = Physics.time;
+        p.age += dt;
+        p.vx += ((CFG.weather.wind || 0) - p.vx) * k + Math.sin(t * p.f + p.ph) * 0.3 * dt;
+        p.vy += (p.lift - p.vy) * k + Math.cos(t * p.f * 1.3 + p.ph) * 0.2 * dt;
+        p.x += p.vx * dt; p.y += p.vy * dt;
+        p.life -= dt;
+        continue;
+      }
       p.x += p.vx * dt; p.y += p.vy * dt;
       p.life -= dt;
       if (p.type === 'drop' && p.vy < 0 && p.y < Physics.waterY(p.x)) p.life = 0;

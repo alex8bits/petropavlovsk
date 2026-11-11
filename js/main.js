@@ -448,7 +448,8 @@ const Game = {
     if (!w.alive || Math.random() > dt * 5) return;
     const k = T.scale, top = s.hull.getWorldPoint(V(T.funnel.x * k, s.hh + T.funnel.h * k));
     Particles.spawn({ type: 'smoke', x: top.x, y: top.y, vx: 0.6 + Math.random() * 0.4, vy: 0.8 + Math.random() * 0.5,
-      g: 0.2, size: 0.15 + Math.random() * 0.15, life: 1.6 + Math.random(), max: 2.6, color: [105, 102, 98] });
+      g: 0.2, size: 0.15 + Math.random() * 0.15, grow: 0.8 + Math.random() * 0.5, tau: 2, life: 4 + Math.random() * 1.5, max: 5.5,
+      drag: 0.8, lift: 0.25, color: [105, 102, 98] });
   },
 
   // ---------- Пожар ----------
@@ -496,7 +497,8 @@ const Game = {
       vx: (Math.random() - 0.5) * 0.6, vy: 1 + Math.random() * 1.5, g: 0, size: 0.12 + Math.random() * 0.16 * (0.5 + power),
       life: 0.4 + Math.random() * 0.3, max: 0.7, color: [255, 150 + Math.random() * 80 | 0, 40] });
     if (Math.random() < dt * 8 * power) Particles.spawn({ type: 'smoke', x: w.x, y: w.y + 0.5, vx: 0.3 + Math.random() * 0.4,
-      vy: 0.8 + Math.random() * 0.6, g: 0.2, size: 0.2 + Math.random() * 0.25, life: 1.8 + Math.random(), max: 2.8, color: [60, 55, 50] });
+      vy: 0.8 + Math.random() * 0.6, g: 0.2, size: 0.2 + Math.random() * 0.25, grow: 0.9 + Math.random() * 0.5, tau: 1.5,
+      life: 3 + Math.random() * 1.5, max: 4.5, drag: 1, lift: 0.35, color: [60, 55, 50] });
   },
 
   // Доля скорости корабля с учётом повреждений движителей
@@ -597,7 +599,7 @@ const Game = {
     const ball = Entities.createBall(typeKey, owner, x, y, dx * v, dy * v);
     ball.drag = this.dragK(side, typeKey);
     this.balls.push(ball);
-    Particles.smoke(x, y, dx, dy, 6 + powder * 4);
+    Particles.gunSmoke(x, y, dx, dy, powder);
     return ball;
   },
 

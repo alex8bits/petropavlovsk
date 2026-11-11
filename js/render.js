@@ -1,7 +1,7 @@
 // Отрисовка на Canvas: небо, берег, кирпичи, корабли, вода, интерфейс.
 
 const Render = {
-  canvas: null, ctx: null, s: 30, ox: 0, buttons: [], clouds: [],
+  canvas: null, ctx: null, s: 30, ox: 0, buttons: [],
   // Шрифты канваса — те же, что в css/ui.css (грузятся с Google Fonts)
   FONT: "'PT Serif', Georgia, serif", TITLE: "'Old Standard TT', Georgia, serif",
 
@@ -25,7 +25,7 @@ const Render = {
     };
     window.addEventListener('resize', resize);
     resize();
-    for (let i = 0; i < 6; i++) this.clouds.push({ x: Math.random() * 60, y: 14 + Math.random() * 6, w: 3 + Math.random() * 4, sp: 0.2 + Math.random() * 0.3 });
+    for (const c of this.SMOKE_COLORS) this.puffSet(c); // заготовки дыма — сразу, чтобы не тормозить в бою
     canvas.addEventListener('click', e => this.onClick(e));
     // Касания: протяжка по полю — угол, зажатые ▲ ▼ — как клавиши ↑ ↓
     this.touch = !!(window.matchMedia && matchMedia('(any-pointer: coarse)').matches);
@@ -101,19 +101,7 @@ const Render = {
     sky.addColorStop(1, '#cfe3f0');
     ctx.fillStyle = sky;
     ctx.fillRect(0, 0, Wpx, Hpx);
-    // Солнце
-    ctx.fillStyle = 'rgba(255, 244, 200, 0.9)';
-    ctx.beginPath(); ctx.arc(this.X(38), this.Y(17), 1.4 * s, 0, Math.PI * 2); ctx.fill();
-    // Облака
-    ctx.fillStyle = 'rgba(255,255,255,0.75)';
-    for (const c of this.clouds) {
-      const x = ((c.x + Physics.time * c.sp) % 64) - 8;
-      for (let i = 0; i < 4; i++) {
-        ctx.beginPath();
-        ctx.ellipse(this.X(x + i * c.w * 0.25), this.Y(c.y + Math.sin(i * 2) * 0.3), c.w * 0.3 * s, c.w * 0.18 * s, 0, 0, Math.PI * 2);
-        ctx.fill();
-      }
-    }
+    this.drawClouds(game);
     // Дальний берег
     ctx.fillStyle = '#9fb8c4';
     ctx.beginPath();
@@ -921,6 +909,121 @@ const Render = {
     }
   },
 
+  // ---------- Облака и дым из шума ----------
+  // Value noise; по x — периодический (P клеток), чтобы лента неба склеивалась без шва
+  hash2(i, j, seed) {
+    let h = Math.imul(i, 374761393) + Math.imul(j, 668265263) + Math.imul(seed, 982451653) | 0;
+    h = Math.imul(h ^ (h >>> 13), 1274126177); h ^= h >>> 16;
+    return (h >>> 0) / 4294967296;
+  },
+  vnoise(x, y, P, seed) {
+    const ix = Math.floor(x), iy = Math.floor(y), fx = x - ix, fy = y - iy;
+    const u = fx * fx * (3 - 2 * fx), v = fy * fy * (3 - 2 * fy);
+    const i0 = ((ix % P) + P) % P, i1 = (i0 + 1) % P, H = this.hash2;
+    const a = H(i0, iy, seed), b = H(i1, iy, seed), c = H(i0, iy + 1, seed), d = H(i1, iy + 1, seed);
+    return a + (b - a) * u + (c + (d - c) * u - a - (b - a) * u) * v;
+  },
+  fbm(x, y, P, seed, oct = 5) {
+    let s = 0, a = 0.5, f = 1, n = 0;
+    for (let o = 0; o < oct; o++) { s += a * this.vnoise(x * f, y * f, P * f, seed + o * 17); n += a; a *= 0.5; f *= 2; }
+    return s / n;
+  },
+
+  // Небо считается один раз на бой (зерно — id уровня) и плывёт по ветру лентой длиной SKY_LEN м.
+  // Кучевые — плоский низ, тень от толщи облака в сторону солнца; выше — перистые. В тумане облаков больше и они серее.
+  SKY_PPM: 8, SKY_LEN: 96, sky: null,
+  buildSky(seed, fog) {
+    const PPM = this.SKY_PPM, TW = this.SKY_LEN * PPM, clamp = (v, a, b) => v < a ? a : v > b ? b : v;
+    const sm = (a, b, x) => { const t = clamp((x - a) / (b - a), 0, 1); return t * t * (3 - 2 * t); };
+    const mix = (p, q, k) => [p[0] + (q[0] - p[0]) * k, p[1] + (q[1] - p[1]) * k, p[2] + (q[2] - p[2]) * k];
+    const lit = mix([255, 253, 247], [226, 230, 234], fog), shade = mix([138, 150, 170], [150, 156, 164], fog);
+    // Кучевые: низ ~13,4 м (± 0,9), толща до ~4 м
+    const Y0 = 12.4, Y1 = 19.6, TH = Math.round((Y1 - Y0) * PPM);
+    const dens = (x, y) => {
+      const base = 13.4 + 0.9 * this.vnoise(x / 16, 0.5, 6, seed + 7), h = (y - base) / 3.8;
+      if (h < -0.03 || h > 1.15) return 0;
+      const th = 0.53 + 0.32 * h * h - 0.04 * (1 - h) + 0.24 * (this.vnoise(x / 24, 1.5, 4, seed + 11) - 0.5) - 0.1 * fog;
+      return clamp((this.fbm(x / 8, y / 3.2, 12, seed + 3) - th) / 0.11, 0, 1) * sm(-0.03, 0.05, h);
+    };
+    const layer = (y0, y1, pixel) => {
+      const H = Math.round((y1 - y0) * PPM), cv = document.createElement('canvas');
+      cv.width = TW; cv.height = H;
+      const g = cv.getContext('2d'), im = g.createImageData(TW, H), D = im.data;
+      for (let py = 0; py < H; py++) for (let px = 0; px < TW; px++) {
+        const c = pixel((px + 0.5) / PPM, y1 - (py + 0.5) / PPM);
+        if (!c) continue;
+        const k = (py * TW + px) * 4; D[k] = c[0]; D[k + 1] = c[1]; D[k + 2] = c[2]; D[k + 3] = c[3];
+      }
+      g.putImageData(im, 0, 0);
+      return { img: cv, y0, y1 };
+    };
+    const cum = layer(Y0, Y1, (x, y) => {
+      const d = dens(x, y);
+      if (d <= 0) return null;
+      const acc = dens(x + 0.45, y + 0.55) + dens(x + 0.9, y + 1.1) + dens(x + 1.6, y + 1.9);
+      const c = mix(shade, lit, clamp(Math.exp(-acc * 0.8) * 0.8 + clamp((y - 13.4) / 3.5, 0, 1) * 0.25, 0, 1));
+      c[3] = Math.pow(d, 0.75) * 0.97 * 255;
+      return c;
+    });
+    const cir = layer(18.8, 21.6, (x, y) => {
+      const d = clamp((this.fbm(x / 12, y / 0.35, 8, seed + 21) - 0.55) / 0.18, 0, 1) * sm(18.8, 19.6, y) * (1 - sm(20.8, 21.6, y));
+      return d > 0 ? [248, 250, 255, d * (0.5 - 0.25 * fog) * 255] : null;
+    });
+    return { cum, cir };
+  },
+
+  drawClouds(game) {
+    const ctx = this.ctx, s = this.s, fog = CFG.weather.fog || 0;
+    const id = (game && game.level && game.level.id) || 'menu', key = id + '|' + fog;
+    if (!this.sky || this.sky.key !== key) {
+      let seed = 0;
+      for (const ch of id) seed = Math.imul(seed, 31) + ch.charCodeAt(0) | 0;
+      this.sky = Object.assign(this.buildSky(seed & 0xffff, fog), { key });
+    }
+    // Солнце с ореолом — за облаками
+    const sx = this.X(38), sy = this.Y(17), gr = ctx.createRadialGradient(sx, sy, 0, sx, sy, 7 * s);
+    gr.addColorStop(0, `rgba(255, 246, 215, ${0.5 * (1 - fog)})`); gr.addColorStop(1, 'rgba(255, 246, 215, 0)');
+    ctx.fillStyle = gr; ctx.fillRect(sx - 7 * s, sy - 7 * s, 14 * s, 14 * s);
+    ctx.fillStyle = 'rgba(255, 244, 200, 0.9)';
+    ctx.beginPath(); ctx.arc(sx, sy, 1.4 * s, 0, Math.PI * 2); ctx.fill();
+    // Ленты плывут по ветру: перистые медленнее
+    const L = this.SKY_LEN, dir = Math.sign(CFG.weather.wind || 0) || -1;
+    ctx.imageSmoothingQuality = 'high';
+    for (const [layer, sp] of [[this.sky.cir, 0.08], [this.sky.cum, 0.22]]) {
+      const off = (((-dir * Physics.time * sp) % L) + L) % L;
+      for (const k of [0, 1]) ctx.drawImage(layer.img, this.X(-off + k * L), this.Y(layer.y1), L * s, (layer.y1 - layer.y0) * s);
+    }
+  },
+
+  // Клуб дыма: круг с рваным шумовым краем, освещён сверху справа. По 6 заготовок на цвет
+  SMOKE_COLORS: [[228, 226, 218], [220, 220, 215], [180, 170, 155], [235, 242, 248], [75, 70, 64], [105, 102, 98], [60, 55, 50]],
+  puffs: new Map(),
+  puffSet(color) {
+    const key = color.map(c => c >> 3).join();
+    let set = this.puffs.get(key);
+    if (set) return set;
+    const size = 96, BIG = 1 << 20, light = color.map(c => Math.min(255, c * 1.08 + 10)), dark = color.map(c => c * 0.6);
+    set = [];
+    for (let v = 0; v < 6; v++) {
+      const cv = document.createElement('canvas'); cv.width = cv.height = size;
+      const g = cv.getContext('2d'), im = g.createImageData(size, size), D = im.data, seed = v + 1;
+      for (let py = 0; py < size; py++) for (let px = 0; px < size; px++) {
+        const u = (px + 0.5) / size * 2 - 1, w = (py + 0.5) / size * 2 - 1;
+        const n = this.fbm(u * 2.3 + seed * 7.1 + 50, w * 2.3 + seed * 3.7 + 50, BIG, seed, 4);
+        const m = Math.min(1, Math.max(0, ((1 - Math.hypot(u, w)) + (n - 0.5) * 1.1 - 0.02) / 0.48));
+        if (m <= 0) continue;
+        const l = Math.min(1, Math.max(0, 0.5 + 0.3 * (u * 0.6 - w * 0.9) + (n - 0.5)));
+        const k = (py * size + px) * 4;
+        for (let c = 0; c < 3; c++) D[k + c] = dark[c] + (light[c] - dark[c]) * l;
+        D[k + 3] = m * m * (3 - 2 * m) * 255;
+      }
+      g.putImageData(im, 0, 0);
+      set.push(cv);
+    }
+    this.puffs.set(key, set);
+    return set;
+  },
+
   // Туман: у берега ясно, к горизонту всё плотнее (CFG.weather.fog — плотность вдали)
   drawFog() {
     const f = CFG.weather.fog;
@@ -946,8 +1049,11 @@ const Render = {
         ctx.fillStyle = this.rgb([p.color[0], p.color[1] + (1 - a) * 60, p.color[2]], 1, Math.min(1, a * 1.4));
         ctx.beginPath(); ctx.arc(this.X(p.x), this.Y(p.y), p.size * s * (0.5 + a * 0.5), 0, Math.PI * 2); ctx.fill();
       } else if (p.type === 'smoke') {
-        ctx.fillStyle = this.rgb(p.color, 1, a * 0.5);
-        ctx.beginPath(); ctx.arc(this.X(p.x), this.Y(p.y), p.size * s, 0, Math.PI * 2); ctx.fill();
+        // Растёт от size до grow (сначала быстро), появляется за 0,1 с, гаснет к концу жизни
+        const r = p.grow - (p.grow - p.size) * Math.exp(-p.age / p.tau);
+        ctx.globalAlpha = p.peak * Math.min(1, p.age / 0.1) * Math.pow(a, 1.6);
+        ctx.drawImage(this.puffSet(p.color)[p.tex], this.X(p.x - r), this.Y(p.y + r), 2 * r * s, 2 * r * s);
+        ctx.globalAlpha = 1;
       } else if (p.type === 'splinter') {
         // Щепка — повёрнутая планка
         ctx.save(); ctx.translate(this.X(p.x), this.Y(p.y)); ctx.rotate(-p.rot);
