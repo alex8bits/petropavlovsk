@@ -1042,6 +1042,7 @@ const Game = {
     // Пробоины: каждая льёт, пока под водой, по напору — от моря до пробоины или до воды в трюме, если та выше.
     // Команда заделывает по одной (сначала ту, что льёт сильнее; × доля команды) и, пока льёт хоть одна, не откачивает
     let flowing = false;
+    const hands = s.menMax ? s.crew : 0; // без людей (учебный щит) пробоины не заделывают и воду не откачивают
     if (s.alive && s.leaks.length) {
       const L = F.leak;
       let inner = -Infinity; // уровень воды в трюме (с прошлого шага)
@@ -1055,10 +1056,10 @@ const Game = {
       }
       let cur = s.leaks[0];
       for (const h of s.leaks) if (h.flow > cur.flow) cur = h;
-      cur.left -= dt * s.crew;
+      cur.left -= dt * hands;
       s.leaks = s.leaks.filter(h => h.left > 0);
     }
-    if (s.alive && !flowing) s.water -= s.holdArea * F.pumpFraction * s.crew * dt; // откачивает оставшаяся команда
+    if (s.alive && !flowing) s.water -= s.holdArea * F.pumpFraction * hands * dt; // откачивает оставшаяся команда
     s.water = Math.max(0, Math.min(s.holdArea, s.water));
 
     const poly = s.hold.map(v => hull.getWorldPoint(V(v.x, v.y)));
