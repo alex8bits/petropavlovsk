@@ -860,7 +860,7 @@ const Game = {
       }
       // Время корабля вышло (leaveAt) — разворачивается и уходит
       if (s.alive && s.leaveAt !== null && this.time >= s.leaveAt && this.state === 'play') s.retreat = true;
-      if (s.retreat && s.alive && s.hull.getPosition().x > CFG.world.width + 8) {
+      if (s.retreat && s.alive && this.shipLeftEdge(s) > CFG.world.width) { // скрылся за правым краем целиком
         if (s.routed) { this.routed++; this.routedTypes[s.type] = (this.routedTypes[s.type] || 0) + 1; }
         else if (this.state === 'play') this.escaped++;
         this.removeShip(s);
@@ -1091,6 +1091,19 @@ const Game = {
     br.alive = false;
     for (const j of [...br.joints]) Physics.breakJoint(j);
     Physics.world.destroyBody(br.body);
+  },
+
+  // Левый край корабля на экране: корпус и доски рядом с ним (бушприт, мачты; отплывшие обломки не в счёт)
+  shipLeftEdge(s) {
+    const c = s.hull.getPosition().x, reach = s.halfWidthAt(s.hh) * 1.8;
+    let min = Infinity;
+    for (let f = s.hull.getFixtureList(); f; f = f.getNext()) min = Math.min(min, f.getAABB(0).lowerBound.x);
+    for (const br of s.bricks) {
+      if (!br.alive) continue;
+      const x = br.body.getFixtureList().getAABB(0).lowerBound.x;
+      if (c - x < reach) min = Math.min(min, x);
+    }
+    return min;
   },
 
   removeShip(s) {
