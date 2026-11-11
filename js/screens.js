@@ -39,8 +39,114 @@ function starConditions(level) {
   return list;
 }
 
-// Схема Авачинской губы у Петропавловска (условная, без масштаба): берег, полуостров
-// Сигнальной и Никольской сопок, коса Кошка, портовый ковш, Култушное озеро и батареи.
+// Карта кампании в виде морской лоции (без масштаба, viewBox 600×400, север вверху). Полуостров
+// с Никольской (север) и Сигнальной (юг) сопками отделяет губу (запад) от внутреннего рейда; на севере
+// рейда — Ковш за косой Кошка (коса от восточного берега, вход в Ковш — у Сигнальной, перегорожен боном).
+// Берег нарисован вокруг точек батарей (Batteries[*].map). Промеры глубин — для вида, не настоящие.
+const MapGeo = {
+  land: [[120,-20],[146,16],[166,44],[186,70],[204,94],[214,108],[224,122],[234,140],[244,160],[256,176],
+    [268,188],[280,198],[292,212],[302,228],[311,243],[320,254],[330,257],[340,252],[348,242],[352,228],[353,210],
+    [352,192],[354,176],[360,164],[372,157],[388,156],[402,162],[412,176],[418,196],[421,218],[424,238],[428,250],
+    [414,256],[398,259],[380,260],[364,259],[356,257],[358,263],[374,267],[394,270],[414,273],[432,278],[443,293],
+    [448,310],[451,328],[458,350],[465,376],[472,420],[640,420],[640,-20]],
+  lake: [[314,110],[326,99],[346,93],[370,90],[390,95],[392,106],[372,115],[344,119],[322,117]],
+  hills: [[292,140,20,40,-28], [322,222,16,19,-10], [474,310,20,14,-20], [520,200,34,22,-15], [480,62,40,24,10], [570,120,26,30,0]],
+  town: [[366,140],[378,134],[390,140],[402,131],[380,147],[414,144],[428,158],[432,176],[436,194],[358,146],[396,124],[416,128],[440,140]],
+  ships: [[118,330,1],[150,348,1],[96,360,1],[176,318,.8],[56,322,.8]],
+  // Вся губа на врезке: порт на восточном берегу, выход в океан (Авачинские ворота) на юге
+  bay: [[22,32],[38,18],[60,12],[82,16],[98,28],[106,44],[104,58],[98,70],[96,82],[100,96],[103,112],
+    [93,112],[90,98],[86,88],[74,82],[62,86],[52,94],[42,88],[28,78],[18,60]],
+  // Сглаженный замкнутый контур (Catmull-Rom → кубические Безье)
+  smooth(p) {
+    const n = p.length, g = i => p[(i + n) % n], f = v => +v.toFixed(1);
+    let d = `M${p[0][0]},${p[0][1]}`;
+    for (let i = 0; i < n; i++) {
+      const p0 = g(i - 1), p1 = g(i), p2 = g(i + 1), p3 = g(i + 2);
+      d += ` C${f(p1[0] + (p2[0] - p0[0]) / 6)},${f(p1[1] + (p2[1] - p0[1]) / 6)} ${f(p2[0] - (p3[0] - p1[0]) / 6)},${f(p2[1] - (p3[1] - p1[1]) / 6)} ${p2[0]},${p2[1]}`;
+    }
+    return d + 'Z';
+  },
+  inPoly(x, y, p) {
+    let c = false;
+    for (let i = 0, j = p.length - 1; i < p.length; j = i++) {
+      const [xi, yi] = p[i], [xj, yj] = p[j];
+      if ((yi > y) !== (yj > y) && x < (xj - xi) * (y - yi) / (yj - yi) + xi) c = !c;
+    }
+    return c;
+  },
+  compass(cx, cy, r) {
+    let s = '';
+    for (let i = 0; i < 32; i++) {
+      const a = i * Math.PI / 16;
+      s += `<line class="rhumb${i % 4 ? '' : ' main'}" x1="${cx}" y1="${cy}" x2="${(cx + Math.cos(a) * 900).toFixed(0)}" y2="${(cy + Math.sin(a) * 900).toFixed(0)}"/>`;
+    }
+    s += `<circle class="rose-ring" cx="${cx}" cy="${cy}" r="${r}"/><circle class="rose-ring thin" cx="${cx}" cy="${cy}" r="${r - 3}"/>`;
+    const pt = (a, len) => `${(cx + Math.cos(a) * len).toFixed(1)},${(cy + Math.sin(a) * len).toFixed(1)}`;
+    for (let i = 0; i < 8; i++) {
+      const a = i * Math.PI / 4 - Math.PI / 2, L = i % 2 ? r * 0.55 : r, w = i % 2 ? r * 0.12 : r * 0.18;
+      s += `<path class="rose-dark" d="M${cx},${cy} L${pt(a - Math.PI / 2, w)} L${pt(a, L)} Z"/><path class="rose-light" d="M${cx},${cy} L${pt(a + Math.PI / 2, w)} L${pt(a, L)} Z"/>`;
+    }
+    return s + `<text class="rose-n" x="${cx}" y="${cy - r - 4}" text-anchor="middle">С</text>`;
+  },
+  ship: (x, y, s) => `<g class="enemy" transform="translate(${x} ${y}) scale(${s})"><path d="M-11,0 L11,0 L8,4 L-8,4 Z"/><path d="M-5,-1 L-5,-13 L1,-2 Z M1,-1 L1,-16 L8,-2 Z"/></g>`,
+  // Неизменная часть карты (всё, кроме батарей) — собирается один раз
+  base() {
+    if (this._base) return this._base;
+    const landD = this.smooth(this.land), lakeD = this.smooth(this.lake);
+    const iso = [[34, 'iso3'], [22, 'iso2'], [10, 'iso1']].map(([w, c]) =>
+      `<path class="iso-edge" d="${landD}" stroke-width="${w * 2 + 1.2}"/><path class="${c}" d="${landD}" stroke-width="${w * 2}"/>`).join('');
+    let seed = 11, snd = '';
+    const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+    for (let i = 0; i < 170; i++) {
+      const x = 15 + rnd() * 570, y = 15 + rnd() * 370, extra = rnd();
+      if (this.inPoly(x, y, this.land) || (x < 160 && y < 140) || Math.hypot(x - 110, y - 200) < 40) continue;
+      let dm = 1e9;
+      for (const p of this.land) dm = Math.min(dm, Math.hypot(p[0] - x, p[1] - y));
+      if (dm < 10) continue;
+      snd += `<text x="${x.toFixed(0)}" y="${y.toFixed(0)}">${Math.round(Math.min(14, 1 + dm / 9 + extra * 2))}</text>`;
+    }
+    const contours = this.hills.map(h => {
+      let s = '';
+      for (let k = 1; k > 0.15; k -= 0.28)
+        s += `<ellipse cx="${h[0]}" cy="${h[1]}" rx="${(h[2] * k).toFixed(1)}" ry="${(h[3] * k).toFixed(1)}" transform="rotate(${h[4]} ${h[0]} ${h[1]})"/>`;
+      return s;
+    }).join('');
+    const inset = `<g class="inset" transform="translate(14 14)">
+        <rect class="inset-land" width="130" height="112"/>
+        <path class="inset-sea" d="M86,112 L94,100 L112,96 L130,88 L130,112 Z"/>
+        <path class="inset-sea edge" d="${this.smooth(this.bay)}"/>
+        <path class="river" d="M60,12 q-4,-6 -2,-12"/>
+        <rect class="here" x="99" y="40" width="12" height="11"/>
+        <text x="58" y="52" text-anchor="middle">Авачинская губа</text><text x="126" y="108" text-anchor="end">Тихий ок.</text>
+        <text x="64" y="9">р. Авача</text><text class="small" x="113" y="38">порт</text>
+        <rect class="inset-frame" width="130" height="112"/></g>`;
+    return this._base = `
+      <defs><linearGradient id="mapSea" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#9cc3d3"/><stop offset="1" stop-color="#cfe3ea"/></linearGradient></defs>
+      <rect class="sea" width="600" height="400"/>
+      ${iso}
+      <g class="soundings">${snd}</g>
+      ${this.compass(110, 200, 32)}
+      <path class="land" d="${landD}"/>
+      <g class="contours">${contours}</g>
+      <path class="lake" d="${lakeD}"/>
+      <g class="town">${this.town.map(([x, y]) => `<rect x="${x}" y="${y}" width="8" height="6"/>`).join('')}</g>
+      <path class="boom" d="M357,258 L343,249"/>
+      <g class="geo">
+        <text x="352" y="84" text-anchor="middle">Култушное оз.</text>
+        <text class="town-name" x="428" y="116">ПЕТРОПАВЛОВСК</text>
+        <text transform="translate(290 142) rotate(-62)" text-anchor="middle">Никольская</text>
+        <text x="496" y="300">Красный Яр</text><text x="388" y="186" text-anchor="middle">Ковш</text>
+        <text class="plain small" x="338" y="276" text-anchor="end">бон</text>
+        <text class="plain" x="388" y="330" text-anchor="middle">Внутренний рейд</text>
+        <text class="plain bay" x="22" y="286">АВАЧИНСКАЯ ГУБА</text>
+        <text class="plain note" x="40" y="392">якорная стоянка союзной эскадры</text>
+        <text class="plain note" x="580" y="386" text-anchor="end">глубины в саженях</text>
+      </g>
+      ${this.ships.map(([x, y, s]) => this.ship(x, y, s)).join('')}
+      ${inset}`;
+  },
+};
+
 function mapSvg(nextLevel) {
   const marks = Object.entries(Batteries).map(([key, b]) => {
     const levels = Levels.list.filter(l => l.battery === key);
@@ -55,33 +161,17 @@ function mapSvg(nextLevel) {
     return `
       <g class="bat ${cls}">
         ${next ? `<circle class="pulse" cx="${b.map.x}" cy="${b.map.y}" r="13"/>` : ''}
-        <circle cx="${b.map.x}" cy="${b.map.y}" r="7"/>
+        <circle class="ring" cx="${b.map.x}" cy="${b.map.y}" r="7.5"/>
+        <circle class="dot" cx="${b.map.x}" cy="${b.map.y}" r="5"/>
         <text x="${b.map.x + lx}" y="${b.map.y - 2}" text-anchor="${anchor}">${esc(label)}</text>
         <text class="nums" x="${b.map.x + lx}" y="${b.map.y + 13}" text-anchor="${anchor}">бои ${nums}</text>
       </g>`;
   }).join('');
   return `
-    <svg class="map" viewBox="0 0 600 400" role="img" aria-label="Схема Авачинской губы и батарей Петропавловского порта">
-      <rect class="sea" x="0" y="0" width="600" height="400"/>
-      <path class="land" d="M120,0 L600,0 L600,400 L472,400 L458,340 L440,300 L420,280 L352,266 L340,257 L348,252 L416,262
-        L434,226 L428,184 L402,152 L360,138 L326,152 L330,188 L338,226 L330,246 L318,254 L304,246 L286,224 L270,198
-        L258,166 L236,132 L210,102 L186,76 L152,44 Z"/>
-      <ellipse class="hill" cx="314" cy="222" rx="16" ry="20"/>
-      <ellipse class="hill" cx="262" cy="152" rx="20" ry="28" transform="rotate(-35 262 152)"/>
-      <ellipse class="lake" cx="318" cy="104" rx="38" ry="14" transform="rotate(-12 318 104)"/>
-      <text class="geo" x="318" y="84" text-anchor="middle">Култушное оз.</text>
-      <text class="geo" x="318" y="204" text-anchor="middle">Сигнальная</text>
-      <text class="geo" x="244" y="146" text-anchor="end">Никольская</text>
-      <text class="geo" x="382" y="196" text-anchor="middle">ковш</text>
-      <text class="geo town" x="420" y="128" text-anchor="middle">Петропавловск</text>
-      <text class="geo bay" x="40" y="290">Авачинская губа</text>
-      <g class="squadron">
-        <path d="M120,316 l22,0 l-4,6 l-14,0 z"/><path d="M152,334 l22,0 l-4,6 l-14,0 z"/>
-        <path d="M104,344 l22,0 l-4,6 l-14,0 z"/><path d="M168,304 l18,0 l-3,5 l-12,0 z"/>
-      </g>
-      <text class="geo" x="140" y="372" text-anchor="middle">эскадра</text>
+    <svg class="map" viewBox="0 0 600 400" role="img" aria-label="Карта Авачинской губы и батарей Петропавловского порта">
+      ${MapGeo.base()}
       ${marks}
-      <text class="geo note" x="592" y="392" text-anchor="end">схема условная</text>
+      <rect class="frame" x="3" y="3" width="594" height="394"/>
     </svg>`;
 }
 

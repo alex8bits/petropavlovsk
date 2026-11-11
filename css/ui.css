@@ -104,24 +104,53 @@ ul.fleet small { color: var(--muted); }
 button.level.next { border-color: var(--powder); }
 
 svg.map { width: 100%; height: auto; display: block; border-radius: 8px; border: 1px solid var(--line); }
-svg.map .sea { fill: #24506e; }
-svg.map .land { fill: #6f7f58; stroke: #c9b07a; stroke-width: 2; }
-svg.map .hill { fill: #5d6b49; }
-svg.map .lake { fill: #2e6384; }
-svg.map .geo { fill: rgba(242, 240, 234, 0.7); font: italic 13px var(--font-title); }
-svg.map .geo.town { font-size: 14px; fill: var(--text); }
-svg.map .geo.bay { font-size: 18px; fill: rgba(242, 240, 234, 0.45); }
-svg.map .geo.note { font-size: 10px; fill: rgba(242, 240, 234, 0.4); }
-svg.map .ship-own rect { fill: #d9d4c4; }
-svg.map .squadron path { fill: #1a2630; stroke: rgba(255, 255, 255, 0.5); stroke-width: 1; }
-svg.map .bat circle { stroke: #0f1923; stroke-width: 2; }
-svg.map .bat text { fill: var(--text); font: 12px var(--font-text); paint-order: stroke; stroke: #0f1923; stroke-width: 3px; }
-svg.map .bat text.nums { fill: var(--muted); font-size: 11px; }
-svg.map .bat.locked circle { fill: #59606a; }
-svg.map .bat.open circle { fill: var(--powder); }
-svg.map .bat.done circle { fill: var(--win); }
-svg.map .bat.next circle { fill: var(--fire); }
-svg.map .bat .pulse { fill: none; stroke: var(--fire); stroke-width: 2; animation: pulse 1.6s ease-out infinite; transform-box: fill-box; transform-origin: center; }
+/* Карта кампании — морская лоция (js/screens.js, MapGeo): светлая бумага, тёмно-синяя тушь */
+svg.map { --navy: #1d3550; --paper: #efe6cf; --shoal: #cfe3ea; }
+svg.map .sea { fill: url(#mapSea); }
+svg.map .iso1, svg.map .iso2, svg.map .iso3, svg.map .iso-edge { fill: none; stroke-linejoin: round; }
+svg.map .iso-edge { stroke: #7f9fb3; }
+svg.map .iso3 { stroke: #b4d2de; }
+svg.map .iso2 { stroke: #c2dbe4; }
+svg.map .iso1 { stroke: #d6e8ee; }
+svg.map .soundings text { font: italic 8px var(--font-text); fill: var(--navy); opacity: 0.55; }
+svg.map .rhumb { stroke: rgba(29, 53, 80, 0.12); stroke-width: 0.4; }
+svg.map .rhumb.main { stroke-width: 0.7; }
+svg.map .rose-ring { fill: none; stroke: var(--navy); stroke-width: 0.8; }
+svg.map .rose-ring.thin { stroke-width: 0.5; }
+svg.map .rose-dark, svg.map .rose-light { stroke: var(--navy); stroke-width: 0.5; }
+svg.map .rose-dark { fill: var(--navy); }
+svg.map .rose-light { fill: #fff; }
+svg.map .rose-n { font: 700 11px var(--font-title); fill: var(--navy); }
+svg.map .land { fill: var(--paper); stroke: var(--navy); stroke-width: 1.3; }
+svg.map .contours ellipse { fill: none; stroke: #a8875a; stroke-width: 0.7; }
+svg.map .lake { fill: var(--shoal); stroke: var(--navy); stroke-width: 0.9; }
+svg.map .town rect { fill: #c9b994; stroke: var(--navy); stroke-width: 0.4; }
+svg.map .boom { stroke: #6b4a2a; stroke-width: 1.6; stroke-dasharray: 2 1.5; }
+svg.map .geo text { font: italic 11px var(--font-title); fill: var(--navy); paint-order: stroke; stroke: var(--paper); stroke-width: 2.5px; }
+svg.map .geo text.plain { stroke: none; }
+svg.map .geo text.small { font-size: 9px; }
+svg.map .geo text.town-name { font: 700 13px var(--font-title); letter-spacing: 2px; }
+svg.map .geo text.bay { font-size: 19px; letter-spacing: 4px; opacity: 0.7; }
+svg.map .geo text.note { font-size: 10px; }
+svg.map .enemy path { fill: var(--navy); stroke: var(--navy); stroke-width: 0.8; }
+svg.map .enemy path + path { stroke-width: 0.6; }
+svg.map .inset-land { fill: var(--paper); }
+svg.map .inset-sea { fill: var(--shoal); }
+svg.map .inset-sea.edge { stroke: var(--navy); stroke-width: 0.8; }
+svg.map .inset .river { fill: none; stroke: var(--navy); stroke-width: 0.7; }
+svg.map .inset .here { fill: none; stroke: #b0281a; stroke-width: 1.3; }
+svg.map .inset-frame { fill: none; stroke: var(--navy); }
+svg.map .inset text { font: italic 8px var(--font-title); fill: var(--navy); }
+svg.map .inset text.small { font-size: 7px; }
+svg.map .frame { fill: none; stroke: var(--navy); stroke-width: 3; stroke-dasharray: 20 20; }
+svg.map .bat .ring { fill: #fff; stroke: var(--navy); stroke-width: 1; }
+svg.map .bat text { fill: var(--navy); font: 12px var(--font-text); paint-order: stroke; stroke: var(--paper); stroke-width: 3px; }
+svg.map .bat text.nums { fill: #4a6078; font-size: 10px; }
+svg.map .bat.locked .dot { fill: #8b96a3; }
+svg.map .bat.open .dot { fill: var(--powder); }
+svg.map .bat.done .dot { fill: #4f8a3a; }
+svg.map .bat.next .dot { fill: #b0281a; }
+svg.map .bat .pulse { fill: none; stroke: #b0281a; stroke-width: 2; animation: pulse 1.6s ease-out infinite; transform-box: fill-box; transform-origin: center; }
 @keyframes pulse { from { opacity: 0.9; transform: scale(0.6); } to { opacity: 0; transform: scale(1.5); } }
 
 /* Казна и мастерская */
