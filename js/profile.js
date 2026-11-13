@@ -94,13 +94,13 @@ const UPGRADES = {
   },
 };
 
-// Покупные ядра: пачками по pack штук, не больше maxPacks пачек; открываются с главы chapter.
+// Покупные ядра: по одному за price (≈ половина прежней цены ядра в пачке по 3), в запасе не больше max; открываются с главы chapter.
 // Купленные ядра тратятся: выпущенное списывается из запаса; перезапуск боя возвращает запас, каким он был в начале боя.
 const AMMO = {
-  bomb: { pack: 3, price: 90, maxPacks: 4, chapter: 2, hint: 'Рвётся через полсекунды после удара о корабль или берег: взрыв и осколки бьют корпус, пушки, колесо и команду вокруг. ' +
+  bomb: { price: 15, max: 12, chapter: 2, hint: 'Рвётся через полсекунды после удара о корабль или берег: взрыв и осколки бьют корпус, пушки, колесо и команду вокруг. ' +
     'Упавшее в воду мимо корабля не рвётся. Легче чугунного, летит чуть медленнее и заряжается дольше' },
-  heavy: { pack: 3, price: 80, maxPacks: 4, chapter: 3, hint: 'Бьёт сильнее и точнее, но летит медленнее и заряжается дольше' },
-  hot: { pack: 3, price: 100, maxPacks: 4, chapter: 4, hint: 'Поджигает корабль: огонь ест корпус и мачты и губит команду. Полная команда пожар потушит, поредевшая — нет. ' +
+  heavy: { price: 13, max: 12, chapter: 3, hint: 'Бьёт сильнее и точнее, но летит медленнее и заряжается дольше' },
+  hot: { price: 17, max: 12, chapter: 4, hint: 'Поджигает корабль: огонь ест корпус и мачты и губит команду. Полная команда пожар потушит, поредевшая — нет. ' +
     'Попавшее в трюм горит изнутри. Греется в печи — заряжается дольше чугунного' },
 };
 
@@ -254,10 +254,10 @@ const Profile = {
   },
 
   ammoStatus(type) {
-    const A = AMMO[type], have = this.data.ammo[type] || 0, packs = Math.floor(have / A.pack);
-    const st = { have, packs, max: A.maxPacks, price: A.price, ok: false };
+    const A = AMMO[type], have = this.data.ammo[type] || 0;
+    const st = { have, max: A.max, price: A.price, ok: false };
     if (!this.ammoOpen(type)) return { ...st, reason: `откроется в главе ${A.chapter}` };
-    if (packs >= A.maxPacks) return { ...st, reason: 'максимум' };
+    if (have >= A.max) return { ...st, reason: 'максимум' };
     if (this.data.treasury < A.price) return { ...st, reason: 'не хватает казны' };
     return { ...st, ok: true, reason: '' };
   },
@@ -266,7 +266,7 @@ const Profile = {
     const st = this.ammoStatus(type);
     if (!st.ok) return false;
     this.data.treasury -= st.price;
-    this.data.ammo[type] = st.have + AMMO[type].pack;
+    this.data.ammo[type] = st.have + 1;
     this.save();
     return true;
   },
@@ -286,7 +286,7 @@ const Profile = {
   maxed() {
     const p = this.fresh();
     for (const [k, up] of Object.entries(UPGRADES)) p.upgrades[k] = up.maxLevel;
-    for (const [k, A] of Object.entries(AMMO)) p.ammo[k] = A.pack * A.maxPacks;
+    for (const [k, A] of Object.entries(AMMO)) p.ammo[k] = A.max;
     return p;
   },
 

@@ -198,14 +198,14 @@ function upgradeRow(key) {
 
 function ammoRow(type) {
   const A = AMMO[type], B = BASE_CFG.balls[type], st = Profile.ammoStatus(type);
-  const btn = st.packs < A.maxPacks
-    ? `<button class="buy${st.ok ? ' primary' : ''}" ${st.ok ? `data-act="buyAmmo" data-type="${type}"` : 'disabled'}>+${A.pack} за ${rub(A.price)}</button>`
+  const btn = st.have < A.max
+    ? `<button class="buy${st.ok ? ' primary' : ''}" ${st.ok ? `data-act="buyAmmo" data-type="${type}"` : 'disabled'}>+1 за ${rub(A.price)}</button>`
     : '<span class="maxed">максимум</span>';
   return `
     <div class="upg">
       <div class="upg-head"><b>${esc(B.name)} ядро</b><span class="ammo-have">${st.have} шт. в запасе</span></div>
       <small>${esc(A.hint)}</small>
-      <div class="upg-buy">${btn}${st.packs < A.maxPacks && !st.ok ? `<small class="why">${esc(st.reason)}</small>` : ''}</div>
+      <div class="upg-buy">${btn}${st.have < A.max && !st.ok ? `<small class="why">${esc(st.reason)}</small>` : ''}</div>
     </div>`;
 }
 
@@ -221,8 +221,8 @@ function workshopSections() {
   });
   const types = Object.keys(AMMO), st = types.map(t => Profile.ammoStatus(t));
   upg.push({
-    key: 'ammo', name: 'Ядра', note: 'Чугунное — без счёта. Покупные — пачками и тратятся; перезапуск боя возвращает выпущенные в нём', rows: () => types.map(ammoRow).join(''),
-    done: st.reduce((s, x) => s + x.packs, 0), max: st.reduce((s, x) => s + x.max, 0), can: st.filter(x => x.ok).length,
+    key: 'ammo', name: 'Ядра', note: 'Чугунное — без счёта. Покупные — поштучно и тратятся; перезапуск боя возвращает выпущенные в нём', rows: () => types.map(ammoRow).join(''),
+    done: st.reduce((s, x) => s + x.have, 0), max: st.reduce((s, x) => s + x.max, 0), can: st.filter(x => x.ok).length,
   });
   return upg;
 }
@@ -234,7 +234,7 @@ function sectionCard(s) {
       <span class="sec-head"><b>${esc(s.name)}</b><span class="sec-arrow">→</span></span>
       <small>${esc(s.note)}</small>
       <span class="sec-bar"><span style="width:${pct}%"></span></span>
-      <span class="sec-foot"><span>${s.key === 'ammo' ? 'пачек' : 'уровней'}: ${s.done} из ${s.max}</span>
+      <span class="sec-foot"><span>${s.key === 'ammo' ? 'ядер' : 'уровней'}: ${s.done} из ${s.max}</span>
         ${s.done >= s.max ? '<span class="maxed">всё куплено</span>' : s.can ? `<span class="can-buy">можно купить: ${s.can}</span>` : ''}</span>
     </button>`;
 }
