@@ -544,6 +544,12 @@ const Particles = {
     for (const p of this.list) {
       if (p.delay > 0) { p.delay -= dt; continue; } // ещё не появилась: не движется, не стареет, не рисуется
       if (p.type === 'splinter' && this.updateSplinter(p, dt)) continue;
+      if (p.type === 'bubble') {
+        // Пузырь всплывает, покачиваясь, и лопается у поверхности
+        p.x += Math.sin(t * 6 + p.ph) * 0.15 * dt; p.y += p.vy * dt; p.life -= dt;
+        if (p.y >= Physics.waterY(p.x)) p.life = 0;
+        continue;
+      }
       if (p.type === 'foam' || p.type === 'dome') {
         // Пена держится на поверхности и сносится ветром; купол стоит на месте
         p.age = (p.age || 0) + dt;

@@ -455,6 +455,57 @@ const Game = {
       drag: 0.8, lift: 0.25, color: [105, 102, 98] });
   },
 
+  // Корабль в воде (только частицы): пенный след за кормой и брызги у носа на ходу, взбитая вода у колеса,
+  // пузыри и пена над тонущим. «Нос» — по направлению движения (разбитый уходит кормой вперёд)
+  waterEffects(s, dt) {
+    const pos = s.hull.getPosition(), v = s.hull.getLinearVelocity(), sp = Math.abs(v.x), dir = Math.sign(v.x) || 1;
+    const half = s.halfWidthAt(0);
+    if (s.alive && sp > 0.12) {
+      // След: пена позади, у ватерлинии; остаётся на месте и тает
+      if (Math.random() < dt * 18 * sp) {
+        const x = pos.x - dir * (half + 0.1 + Math.random() * 0.3);
+        Particles.spawn({ type: 'foam', x, y: Physics.waterY(x), g: 0, size: 0.1, grow: 0.35 + 0.3 * sp + Math.random() * 0.25,
+          life: 2.5 + Math.random() * 2, max: 4.5, wake: true });
+      }
+      // Брызги у носа
+      if (Math.random() < dt * 28 * sp) {
+        const x = pos.x + dir * (half + 0.05);
+        Particles.spawn({ type: 'drop', x, y: Physics.waterY(x) + 0.03, vx: dir * (0.4 + Math.random() * 0.8) + v.x,
+          vy: 1 + Math.random() * 2 * sp, size: 0.05 + Math.random() * 0.05, life: 0.7, max: 0.7, color: [235, 247, 255] });
+      }
+    }
+    // Колесо парохода: бьёт по воде, пока цело и машина работает
+    const w = s.wheel;
+    if (s.alive && w && w.alive && sp > 0.05) {
+      const c = s.hull.getWorldPoint(V(w.local.x, w.local.y)), bottom = c.y - w.r, surf = Physics.waterY(c.x);
+      if (bottom < surf + 0.35 && Math.random() < dt * 45 * Math.min(1, sp + 0.3)) { // лопасти достают до воды
+        const x = c.x + (Math.random() - 0.5) * w.r * 1.2;
+        Particles.spawn({ type: 'drop', x, y: surf + 0.02, vx: -dir * (0.5 + Math.random() * 1.5) + v.x,
+          vy: 1.5 + Math.random() * 2.5, size: 0.05 + Math.random() * 0.06, life: 0.8, max: 0.8, color: [238, 248, 255] });
+      }
+      if (Math.random() < dt * 7) {
+        const x = c.x - dir * Math.random() * w.r * 1.5;
+        Particles.spawn({ type: 'foam', x, y: Physics.waterY(x), g: 0, size: 0.15, grow: 0.4 + Math.random() * 0.3,
+          life: 2 + Math.random() * 1.5, max: 3.5, wake: true });
+      }
+    }
+    // Тонущий: пузыри поднимаются из корпуса, сверху — пена; первые ~12 с
+    if (!s.alive && s.deadTime < 12) {
+      const k = Math.max(0, 1 - s.deadTime / 12);
+      if (Math.random() < dt * 25 * k) {
+        const x = pos.x + (Math.random() - 0.5) * 2 * half, surf = Physics.waterY(x);
+        const y = Math.min(surf - 0.05, pos.y + (Math.random() - 0.3) * s.hh);
+        Particles.spawn({ type: 'bubble', x, y, g: 0, vx: 0, vy: 0.5 + Math.random() * 0.6, size: 0.03 + Math.random() * 0.05,
+          life: 4, max: 4, ph: Math.random() * 6.28 });
+      }
+      if (Math.random() < dt * 7 * k) {
+        const x = pos.x + (Math.random() - 0.5) * 2.4 * half;
+        Particles.spawn({ type: 'foam', x, y: Physics.waterY(x), g: 0, size: 0.2, grow: 0.5 + Math.random() * 0.5,
+          life: 3 + Math.random() * 2, max: 5, wake: true });
+      }
+    }
+  },
+
   // ---------- Пожар ----------
   // Очаг в точке (x, y) мира: рядом с существующим — усиливает его, иначе новый (не больше maxFires)
   ignite(ship, x, y, power) {
@@ -525,7 +576,7 @@ const Game = {
     gun.repair -= dt * ship.crew; // меньше команды — дольше чинят
     if (gun.repair > 0) {
       // Искры от работы ремонтников
-      if (Math.random() < dt * 4) {
+      if (Math.random() < dt * 7) {
         const cw = Entities.cannonWorld(ship, gun);
         Particles.spawn({ type: 'spark', x: cw.x + (Math.random() - 0.5) * 0.4, y: cw.y, vx: (Math.random() - 0.5) * 2,
           vy: 1 + Math.random() * 2, g: -9.8, size: 0.05, life: 0.3, max: 0.3, color: [255, 210, 120] });
@@ -945,6 +996,7 @@ const Game = {
       }
       if (s.alive) this.updateShipDamage(s);
       if (s.alive && s.wheel) this.steamerEffects(s, dt);
+      this.waterEffects(s, dt);
       this.updateFire(s, dt);
       const sub = Physics.applyBuoyancyPoints(s.hull, s.points, s.cellH, mul);
       this.updateFlooding(s, dt);
@@ -1003,6 +1055,10 @@ const Game = {
         Sound.event('splash', { x: p.x, power: Math.abs(v.y) / 14 });
         if (b.heat > 0) { b.heat = 0; Particles.smoke(p.x, surf, 0, 1, 5); } // калёное шипит и гаснет
       }
+      // Пузырьковый след ядра под водой (только частицы)
+      if (inWater && Math.random() < dt * 14 * Math.min(1, Math.hypot(v.x, v.y) / 2)) Particles.spawn({ type: 'bubble',
+        x: p.x + (Math.random() - 0.5) * b.B.radius, y: p.y + b.B.radius, g: 0, vx: 0, vy: 0.4 + Math.random() * 0.4,
+        size: 0.025 + Math.random() * 0.03, life: 3, max: 3, ph: Math.random() * 6.28 });
       if (b.heat > 0) {
         b.heat = Math.max(0, b.heat - dt / CFG.fire.heatTime);
         // Калёное ядро в трюме поджигает корабль изнутри, пока не остынет

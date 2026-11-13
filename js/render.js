@@ -775,7 +775,28 @@ const Render = {
   // склоны к солнцу (справа) светлее, обратные темнее, пена пятнами на гребнях плывёт с главной волной,
   // под солнцем мерцают блики, по кромке — рябь до 4 см. Отрезок поверхности a..b; bottom(path) замыкает полигон снизу от b к a
   waterRipple(x, t) {
-    return 0.022 * Math.sin(x * 9.1 - t * 5.3) + 0.014 * Math.sin(x * 15.7 + t * 7.1) + (Particles.rings.length ? Particles.ringHeight(x, t) : 0);
+    return 0.022 * Math.sin(x * 9.1 - t * 5.3) + 0.014 * Math.sin(x * 15.7 + t * 7.1) + this.waterExtra(x, t);
+  },
+  // Возмущения кромки от боя: круги от падений и бурун — горб воды перед носом идущего корабля (Render.bows)
+  bows: [],
+  waterExtra(x, t) {
+    let h = Particles.rings.length ? Particles.ringHeight(x, t) : 0;
+    for (const b of this.bows) {
+      const u = (x - b.x) * b.dir;
+      if (u > -0.8 && u < 1.3) { const q = (u - 0.12) / 0.4; h += b.a * Math.exp(-q * q); }
+    }
+    return h;
+  },
+  // Носы идущих кораблей — раз за кадр, перед рисованием воды. Высота горба — от скорости
+  updateBows() {
+    this.bows = [];
+    for (const s of Game.ships || []) {
+      if (!s.alive || s.removed) continue;
+      const v = s.hull.getLinearVelocity().x;
+      if (Math.abs(v) < 0.12) continue;
+      const dir = Math.sign(v);
+      this.bows.push({ x: s.hull.getPosition().x + dir * (s.halfWidthAt(0) + 0.1), dir, a: Math.min(0.22, 0.2 * Math.abs(v)) });
+    }
   },
   drawWaterSpan(a, b, bottom) {
     if (b - a < 0.05) return;
@@ -844,11 +865,11 @@ const Render = {
     // Пена: пятна шума, плывут с главной волной, гуще на гребнях; 4 ступени толщины — 4 обводки
     const foam = [null, new Path2D(), new Path2D(), new Path2D(), new Path2D()], bubbles = new Path2D();
     const tb = Math.floor(t * 2), rb = Math.max(0.8, 0.025 * s);
-    const rings = Particles.rings.length > 0;
+    const extra = Particles.rings.length > 0 || this.bows.length > 0;
     for (let i = 0; i < n - 1; i++) {
       const x = xs[i], c = (Physics.waterY(x) - L) / 0.3;
-      // Гребни кругов от падений тоже в пене
-      const rh = rings ? Particles.ringHeight(x, t) : 0;
+      // Гребни кругов от падений и бурун у носа тоже в пене
+      const rh = extra ? this.waterExtra(x, t) : 0;
       if (c <= 0 && rh <= 0.02) continue;
       const nz = this.vnoise((x - 1.6 * t) * 1.8, t * 0.25, 1 << 20, 5);
       const d = Math.max(clamp(c * 2, 0, 1) * clamp((nz - 0.3) * 2.5, 0, 1), clamp((rh - 0.02) / 0.05, 0, 0.9));
@@ -881,6 +902,7 @@ const Render = {
 
   // Вода при заданном профиле берега: полигон между волной и рельефом на каждом «мокром» отрезке
   drawWaterProfile() {
+    this.updateBows();
     const x1 = CFG.world.width + 1;
     const spans = [];
     let xa = null, xb = null;
@@ -904,6 +926,7 @@ const Render = {
 
   drawWater() {
     if (CFG.shore.profile) return this.drawWaterProfile();
+    this.updateBows();
     const ctx = this.ctx, s = this.s, W = CFG.water, S = CFG.shore;
     const x1 = CFG.world.width + 1;
     // Где поверхность воды встречается со склоном берега (волна набегает — точка гуляет)
@@ -1118,10 +1141,19 @@ const Render = {
     for (const p of Particles.list) {
       // 'pour' (вода, затекающая в трюм) рисуется под слоем моря: ниже поверхности её не видно
       if (p.delay > 0) continue;
-      const isFront = p.type === 'smoke' || p.type === 'drop' || p.type === 'flame' || p.type === 'ember' || p.type === 'foam' || p.type === 'dome' || (p.type === 'splinter' && p.float);
+      const isFront = p.type === 'smoke' || p.type === 'drop' || p.type === 'flame' || p.type === 'ember' || p.type === 'foam' || p.type === 'dome' || p.type === 'bubble' || (p.type === 'splinter' && p.float);
       if (isFront !== front) continue;
       const a = Math.max(0, p.life / p.max);
-      if (p.type === 'drop') {
+      if (p.type === 'bubble') {
+        // Пузырь под водой: светлое колечко, глубже — бледнее
+        const d = Physics.waterY(p.x) - p.y, al = Math.min(1, a * 3) * 0.75 * Math.exp(-Math.max(0, d) / 1.6);
+        if (al < 0.03) continue;
+        const r = Math.max(1, p.size * s);
+        ctx.strokeStyle = `rgba(225, 245, 255, ${al.toFixed(3)})`;
+        ctx.fillStyle = `rgba(200, 235, 250, ${(al * 0.3).toFixed(3)})`;
+        ctx.lineWidth = Math.max(0.8, r * 0.35);
+        ctx.beginPath(); ctx.arc(this.X(p.x), this.Y(p.y), r, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+      } else if (p.type === 'drop') {
         // Капля — штрих вдоль скорости (≈ 25 мс пути), к концу жизни прозрачнее
         const x = this.X(p.x), y = this.Y(p.y), w = Math.max(1, p.size * s * 0.8);
         let dx = p.vx * 0.025 * s, dy = -p.vy * 0.025 * s;
@@ -1135,8 +1167,8 @@ const Render = {
         // Пенное пятно лежит на кромке воды (с кругами и рябью): полоса по поверхности растёт и тает,
         // по краям тоньше; у штриха от капли — короче и быстрее
         const age = p.age || 0, r = p.grow - (p.grow - p.size) * Math.exp(-age / (p.fleck ? 0.15 : 0.6)), t = Physics.time;
-        const th = (p.fleck ? 0.04 : Math.min(0.16, 0.07 + r * 0.1)) * s;
-        ctx.fillStyle = `rgba(242, 250, 255, ${(Math.min(1, a * 1.8) * (p.fleck ? 0.7 : 0.92)).toFixed(3)})`;
+        const th = (p.fleck ? 0.04 : p.wake ? 0.06 + r * 0.06 : Math.min(0.16, 0.07 + r * 0.1)) * s;
+        ctx.fillStyle = `rgba(242, 250, 255, ${(Math.min(1, a * 1.8) * (p.fleck ? 0.7 : p.wake ? 0.85 : 0.92)).toFixed(3)})`;
         ctx.beginPath();
         const N = Math.max(4, Math.ceil(r / 0.05)), top = [], bot = [];
         for (let i = 0; i <= N; i++) {
