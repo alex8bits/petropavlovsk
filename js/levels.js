@@ -35,7 +35,7 @@ const Batteries = {
     place: 'скала на Сигнальном мысу, у входа во внутренний рейд',
     commander: 'лейтенант Пётр Фёдорович Гаврилов',
     guns: '3 пушки 36-фунтовые и 2 двухпудовые бомбические',
-    map: { x: 322, y: 244, side: 'left' },
+    map: { x: 290, y: 258, side: 'left' },
     config: {
       shore: { topY: 6.5, edgeX: 10.5, slopeEndX: 12.6, kind: 'rock' },
       fortress: { wallCols: 6, wallRows: 8, towerRows: 5 },
@@ -47,7 +47,7 @@ const Batteries = {
     place: 'низкая песчаная коса Кошка, перед портовым ковшом',
     commander: 'лейтенант князь Дмитрий Петрович Максутов',
     guns: '10 пушек 36-фунтовых и одна 24-фунтовая',
-    map: { x: 382, y: 266 },
+    map: { x: 344, y: 207 },
     config: {
       shore: { topY: 3.5, edgeX: 11, slopeEndX: 16.5, kind: 'sand' },
       fortress: { wallCols: 8, wallRows: 9, towerRows: 6 },
@@ -59,7 +59,7 @@ const Batteries = {
     place: 'перешеек между Сигнальной и Никольской сопками',
     commander: 'лейтенант князь Александр Петрович Максутов',
     guns: '5 пушек 24-фунтовых',
-    map: { x: 272, y: 190 },
+    map: { x: 257, y: 196, side: 'left' },
     config: {
       // Бруствер был низким — кладка ниже и без башни
       shore: { topY: 4.6, edgeX: 10.5, slopeEndX: 14, kind: 'grass' },
@@ -72,7 +72,7 @@ const Batteries = {
     place: 'обрыв Красного Яра, южнее Кошки',
     commander: 'мичман Василий Иванович Попов',
     guns: '3 пушки 24-фунтовые',
-    map: { x: 446, y: 318 },
+    map: { x: 509, y: 306, side: 'left' },
     config: {
       shore: { topY: 8, edgeX: 10.5, slopeEndX: 12, kind: 'cliff' },
       fortress: { wallCols: 6, wallRows: 8, towerRows: 4 },
@@ -84,7 +84,7 @@ const Batteries = {
     place: 'берег Авачинской губы у северной оконечности Никольской сопки',
     commander: 'капитан-лейтенант Василий Коралов',
     guns: '5 пушек 24-фунтовых',
-    map: { x: 212, y: 104 },
+    map: { x: 229, y: 108, side: 'left' },
     config: {
       shore: { topY: 5, edgeX: 10.5, slopeEndX: 13.5, kind: 'grass' },
       fortress: { wallCols: 7, wallRows: 7, towerRows: 3 },
@@ -98,7 +98,7 @@ const Batteries = {
     place: 'портовый ковш за косой Кошка, за Никольской сопкой',
     commander: '—', // командир в августе 1854 г. по источникам не сверен (Изыльметьев или Тироль)
     guns: 'орудие на палубе «Авроры»',
-    map: { x: 373, y: 213, side: 'right' },
+    map: { x: 330, y: 172, side: 'right' },
     config: {
       scene: 'harbour',
       shore: { kind: 'grass', profile: [[-3, 3.5], [-1, -5], [13, -5], [16, 3], [18.5, 7], [20.5, 8.5], [22.5, 7.5], [25, 3], [28, -5], [90, -5]] },
