@@ -85,11 +85,8 @@ ul.fleet { list-style: none; padding: 0; margin: 0; }
 ul.fleet li { margin: 2px 0; }
 ul.fleet small { color: var(--muted); }
 .flag { display: inline-block; width: 18px; height: 11px; margin-right: 8px; vertical-align: -1px; border-radius: 1px; }
-.flag.uk { background: linear-gradient(90deg, transparent 40%, #fff 40% 60%, transparent 60%),
-  linear-gradient(transparent 35%, #fff 35% 65%, transparent 65%), #012169; position: relative; }
-.flag.uk::after { content: ''; position: absolute; inset: 0;
-  background: linear-gradient(90deg, transparent 44%, #c8102e 44% 56%, transparent 56%),
-  linear-gradient(transparent 40%, #c8102e 40% 60%, transparent 60%); }
+/* Юнион Джек 1801 г. (1:2): синее поле, андреевский и патриков кресты (красный смещён), георгиевский крест */
+.flag.uk { width: 22px; background: #012169 center / 100% 100% no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 30' preserveAspectRatio='none'%3E%3CclipPath id='t'%3E%3Cpath d='M30,15h30v15zv15h-30zh-30v-15zv-15h30z'/%3E%3C/clipPath%3E%3Cpath d='M0,0v30h60v-30z' fill='%23012169'/%3E%3Cpath d='M0,0L60,30M60,0L0,30' stroke='%23fff' stroke-width='6'/%3E%3Cpath d='M0,0L60,30M60,0L0,30' clip-path='url(%23t)' stroke='%23C8102E' stroke-width='4'/%3E%3Cpath d='M30,0v30M0,15h60' stroke='%23fff' stroke-width='10'/%3E%3Cpath d='M30,0v30M0,15h60' stroke='%23C8102E' stroke-width='6'/%3E%3C/svg%3E"); }
 .flag.fr { background: linear-gradient(90deg, #002395 33.3%, #fff 33.3% 66.6%, #ed2939 66.6%); }
 
 /* Карта кампании */
