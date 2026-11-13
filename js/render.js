@@ -25,7 +25,8 @@ const Render = {
     };
     window.addEventListener('resize', resize);
     resize();
-    for (const c of this.SMOKE_COLORS) this.puffSet(c); // заготовки дыма — сразу, чтобы не тормозить в бою
+    for (const c of this.SMOKE_COLORS) this.puffSet(c);
+    this.flameSet(); // заготовки дыма — сразу, чтобы не тормозить в бою
     canvas.addEventListener('click', e => this.onClick(e));
     // Касания: протяжка по полю — угол, зажатые ▲ ▼ — как клавиши ↑ ↓
     this.touch = !!(window.matchMedia && matchMedia('(any-pointer: coarse)').matches);
@@ -126,6 +127,7 @@ const Render = {
     for (const g of game.fortGuns) if (g.alive) this.drawFortGun(g);
     for (const sh of game.ships) this.drawShip(sh);
     for (const b of game.balls) this.drawBall(b);
+    this.drawFireGlow(game);
     this.drawParticles(false);
     this.drawWater();
     this.drawParticles(true);
@@ -968,6 +970,58 @@ const Render = {
     return set;
   },
 
+  // Язык пламени: капля с круглым низом и рваной макушкой (шум сильнее к верху); цвет — по жару:
+  // белёсо-жёлтая сердцевина, оранжевое тело, красный край. 6 заготовок, готовятся в init
+  flames: null,
+  flameSet() {
+    if (this.flames) return this.flames;
+    const W = 48, H = 80, BIG = 1 << 20, set = [];
+    const stops = [[0, [150, 30, 10]], [0.25, [225, 85, 25]], [0.55, [255, 170, 60]], [0.8, [255, 230, 150]], [1, [255, 250, 225]]];
+    const heatColor = h => {
+      for (let i = 1; i < stops.length; i++) if (h <= stops[i][0]) {
+        const [a, ca] = stops[i - 1], [b, cb] = stops[i], k = (h - a) / (b - a);
+        return ca.map((c, j) => c + (cb[j] - c) * k);
+      }
+      return stops[stops.length - 1][1];
+    };
+    for (let v = 0; v < 6; v++) {
+      const cv = document.createElement('canvas'); cv.width = W; cv.height = H;
+      const g = cv.getContext('2d'), im = g.createImageData(W, H), D = im.data, seed = 40 + v;
+      for (let py = 0; py < H; py++) for (let px = 0; px < W; px++) {
+        const u = (px + 0.5) / W * 2 - 1, t = 1 - (py + 0.5) / H; // t: 0 — низ, 1 — макушка
+        const n = this.fbm(u * 1.6 + seed * 5.3 + 50, t * 2.4 + seed * 2.1 + 50, BIG, seed, 4);
+        const hw = t < 0.28 ? 0.8 * Math.sqrt(Math.max(0, 1 - ((0.28 - t) / 0.28) ** 2)) : 0.8 * Math.pow(Math.max(0, 1 - (t - 0.28) / 0.72), 0.8);
+        if (hw <= 0) continue;
+        const m = 1 - Math.abs(u + (n - 0.5) * 0.9 * t) / hw + (n - 0.5) * 0.5;
+        if (m <= 0) continue;
+        const al = Math.min(1, m / 0.3), c = heatColor(Math.min(1, m * (1.25 - t * 0.7))), k = (py * W + px) * 4;
+        D[k] = c[0]; D[k + 1] = c[1]; D[k + 2] = c[2]; D[k + 3] = al * al * (3 - 2 * al) * 255;
+      }
+      g.putImageData(im, 0, 0);
+      set.push(cv);
+    }
+    return (this.flames = set);
+  },
+
+  // Отсвет пожара: тёплое пятно вокруг каждого очага (сложение цветов), дрожит; под водой нет
+  drawFireGlow(game) {
+    const ctx = this.ctx, s = this.s, t = Physics.time;
+    ctx.globalCompositeOperation = 'lighter';
+    for (const sh of game.ships) for (const f of sh.fires || []) {
+      if (f.power <= 0) continue;
+      const w = sh.hull.getWorldPoint(V(f.x, f.y));
+      if (w.y < Physics.waterY(w.x)) continue;
+      const fl = 0.8 + 0.12 * Math.sin(t * 17 + f.x * 7) + 0.08 * Math.sin(t * 31 + f.y * 5);
+      const x = this.X(w.x), y = this.Y(w.y + 0.4), r = (1.3 + 1.6 * f.power) * s;
+      const g = ctx.createRadialGradient(x, y, 0, x, y, r);
+      g.addColorStop(0, `rgba(255, 150, 60, ${0.35 * f.power * fl})`);
+      g.addColorStop(0.4, `rgba(255, 110, 40, ${0.12 * f.power * fl})`);
+      g.addColorStop(1, 'rgba(255, 90, 30, 0)');
+      ctx.fillStyle = g; ctx.fillRect(x - r, y - r, 2 * r, 2 * r);
+    }
+    ctx.globalCompositeOperation = 'source-over';
+  },
+
   // Туман: у берега ясно, к горизонту всё плотнее (CFG.weather.fog — плотность вдали)
   drawFog() {
     const f = CFG.weather.fog;
@@ -985,13 +1039,25 @@ const Render = {
     const ctx = this.ctx, s = this.s;
     for (const p of Particles.list) {
       // 'pour' (вода, затекающая в трюм) рисуется под слоем моря: ниже поверхности её не видно
-      const isFront = p.type === 'smoke' || p.type === 'drop' || p.type === 'flame' || (p.type === 'splinter' && p.float);
+      const isFront = p.type === 'smoke' || p.type === 'drop' || p.type === 'flame' || p.type === 'ember' || (p.type === 'splinter' && p.float);
       if (isFront !== front) continue;
       const a = Math.max(0, p.life / p.max);
       if (p.type === 'flame') {
-        // Язык пламени: желтеет и тает к концу жизни
-        ctx.fillStyle = this.rgb([p.color[0], p.color[1] + (1 - a) * 60, p.color[2]], 1, Math.min(1, a * 1.4));
-        ctx.beginPath(); ctx.arc(this.X(p.x), this.Y(p.y), p.size * s * (0.5 + a * 0.5), 0, Math.PI * 2); ctx.fill();
+        // Язык пламени: заготовка из flameSet, мерцает, клонится по скорости (ветру), к концу жизни мельчает и тает
+        const k = p.size * (0.55 + 0.45 * a) * (0.85 + 0.15 * Math.sin(Physics.time * 23 + p.ph)), w = 2.2 * k * s, h = 3.6 * k * s;
+        ctx.save();
+        ctx.translate(this.X(p.x), this.Y(p.y));
+        ctx.rotate(Math.atan2(p.vx, Math.max(0.5, p.vy)) * 0.6);
+        ctx.globalAlpha = Math.min(1, a * 1.6);
+        ctx.drawImage(this.flameSet()[p.tex], -w / 2, -h * 0.75, w, h);
+        ctx.restore();
+      } else if (p.type === 'ember') {
+        // Искра пожара: светится (сложение цветов), мигает, остывает от жёлтого к красному
+        const fl = 0.6 + 0.4 * Math.sin(Physics.time * 19 + p.ph), r = p.size * s;
+        ctx.globalCompositeOperation = 'lighter';
+        ctx.fillStyle = `rgba(255, ${(120 + 110 * a) | 0}, ${(40 * a) | 0}, ${Math.min(1, a * 1.5) * fl})`;
+        ctx.beginPath(); ctx.arc(this.X(p.x), this.Y(p.y), r, 0, Math.PI * 2); ctx.fill();
+        ctx.globalCompositeOperation = 'source-over';
       } else if (p.type === 'smoke') {
         // Растёт от size до grow (сначала быстро), появляется за 0,1 с, гаснет к концу жизни
         const r = p.grow - (p.grow - p.size) * Math.exp(-p.age / p.tau);

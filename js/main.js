@@ -495,12 +495,17 @@ const Game = {
     if (s.alive && s.hp <= 0) this.killShip(s);
   },
 
+  // Пожар: языки пламени (чем сильнее очаг, тем чаще, крупнее и шире), искры и дым; клонится по ветру
   flameParticles(w, power, dt) {
-    if (Math.random() < dt * 30 * power) Particles.spawn({ type: 'flame', x: w.x + (Math.random() - 0.5) * 0.5, y: w.y,
-      vx: (Math.random() - 0.5) * 0.6, vy: 1 + Math.random() * 1.5, g: 0, size: 0.12 + Math.random() * 0.16 * (0.5 + power),
-      life: 0.4 + Math.random() * 0.3, max: 0.7, color: [255, 150 + Math.random() * 80 | 0, 40] });
+    const wind = CFG.weather.wind || 0;
+    if (Math.random() < dt * 40 * power) Particles.spawn({ type: 'flame', x: w.x + (Math.random() - 0.5) * 0.6 * (0.6 + power), y: w.y - 0.05,
+      vx: wind * 0.5 + (Math.random() - 0.5) * 0.4, vy: 1 + Math.random() * 1.2 * (0.5 + power), g: 0,
+      size: (0.14 + Math.random() * 0.12) * (0.6 + power * 0.8), life: 0.35 + Math.random() * 0.35, max: 0.7 });
+    if (Math.random() < dt * 6 * power) Particles.spawn({ type: 'ember', x: w.x + (Math.random() - 0.5) * 0.6, y: w.y + 0.3,
+      vx: wind * 0.6 + (Math.random() - 0.5), vy: 1.5 + Math.random() * 2, g: 0, size: 0.035 + Math.random() * 0.03,
+      life: 1 + Math.random() * 1.2, max: 2.2 });
     if (Math.random() < dt * 8 * power) Particles.spawn({ type: 'smoke', x: w.x, y: w.y + 0.5, vx: 0.3 + Math.random() * 0.4,
-      vy: 0.8 + Math.random() * 0.6, g: 0.2, size: 0.2 + Math.random() * 0.25, grow: 0.9 + Math.random() * 0.5, tau: 1.5,
+      vy: 0.8 + Math.random() * 0.6, g: 0.2, size: 0.2 + Math.random() * 0.25, grow: (0.9 + Math.random() * 0.5) * (0.7 + power * 0.5), tau: 1.5,
       life: 3 + Math.random() * 1.5, max: 4.5, drag: 1, lift: 0.35, color: [60, 55, 50] });
   },
 

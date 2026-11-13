@@ -367,6 +367,9 @@ const Particles = {
       q.peak ??= 0.5;
       q.ph = Math.random() * 6.28; q.f = 0.5 + Math.random();
       q.tex = Math.random() * 6 | 0;
+    } else if (q.type === 'flame' || q.type === 'ember') {
+      q.ph = Math.random() * 6.28; q.f = 0.5 + Math.random();
+      q.tex = Math.random() * 6 | 0;
     }
     this.list.push(q);
   },
@@ -488,6 +491,15 @@ const Particles = {
         p.age += dt;
         p.vx += ((CFG.weather.wind || 0) - p.vx) * k + Math.sin(t * p.f + p.ph) * 0.3 * dt;
         p.vy += (p.lift - p.vy) * k + Math.cos(t * p.f * 1.3 + p.ph) * 0.2 * dt;
+        p.x += p.vx * dt; p.y += p.vy * dt;
+        p.life -= dt;
+        continue;
+      }
+      if (p.type === 'ember') {
+        // Искра пожара: тянется к ветру и к подъёму 0,8 м/с, петляет в восходящем потоке
+        const t = Physics.time;
+        p.vx += ((CFG.weather.wind || 0) - p.vx) * Math.min(1, 1.2 * dt) + Math.sin(t * 3 * p.f + p.ph) * 1.5 * dt;
+        p.vy += (0.8 - p.vy) * Math.min(1, 0.8 * dt);
         p.x += p.vx * dt; p.y += p.vy * dt;
         p.life -= dt;
         continue;
