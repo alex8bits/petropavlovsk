@@ -157,13 +157,38 @@ svg.map .bat .pulse { fill: none; stroke: #b0281a; stroke-width: 2; animation: p
 .treasury { color: var(--powder); white-space: nowrap; }
 dd.reward { color: var(--powder); }
 dd.reward small { color: var(--muted); }
-.panel.workshop { width: min(1040px, 100%); }
 .workshop .head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
 .workshop .total { color: var(--muted); }
 .workshop .sub { font-size: 14px; }
-.branches { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 14px 18px; }
-.branch h3 { margin-top: 4px; }
-.branch .note { margin: 0 0 8px; }
+.panel.workshop { width: min(820px, 100%); }
+/* Первый уровень — карточки разделов */
+.sections { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 12px; }
+button.section { display: flex; flex-direction: column; gap: 6px; text-align: left; padding: 12px 14px; }
+button.section.can { border-color: var(--powder); }
+.sec-head { display: flex; justify-content: space-between; align-items: baseline; font: 19px var(--font-title); }
+.sec-head b { font-weight: normal; color: var(--powder); }
+.sec-arrow { color: var(--muted); }
+button.section small { color: var(--muted); font-size: 13px; flex: 1; }
+.sec-bar { height: 5px; border-radius: 3px; background: rgba(255, 255, 255, 0.12); overflow: hidden; }
+.sec-bar span { display: block; height: 100%; background: var(--powder); }
+.sec-foot { display: flex; justify-content: space-between; gap: 8px; font-size: 13px; color: var(--muted); }
+.can-buy { color: var(--win); }
+/* Второй уровень — улучшения раздела */
+.ws-nav { display: flex; align-items: center; gap: 14px; margin-top: 6px; }
+.ws-nav button { padding: 6px 14px; font-size: 14px; }
+.ws-nav h3 { margin: 0; font-size: 22px; }
+.workshop .ws-nav + .note { margin: 8px 0 12px; }
+.branches { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 0 14px; }
+/* Низкий экран (телефон боком): без вводного текста и пояснений на карточках */
+@media (max-height: 520px) {
+  .panel.workshop { padding: 14px 18px; }
+  .workshop .sub, button.section small { display: none; }
+  .sections { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 8px; }
+  button.section { padding: 8px 12px; gap: 4px; }
+  .branches { grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); }
+  .workshop .ws-nav + .note { margin: 4px 0 8px; }
+  .workshop .row { margin-top: 12px; }
+}
 .upg { border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px; margin-bottom: 8px; background: rgba(255, 255, 255, 0.03); }
 .upg-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
 .upg-val { margin: 2px 0; }
@@ -172,7 +197,8 @@ dd.reward small { color: var(--muted); }
 .upg small { color: var(--muted); display: block; font-size: 13px; }
 .upg-buy { display: flex; align-items: center; gap: 10px; margin-top: 8px; }
 .upg-buy small.why { display: inline; color: var(--lose); }
-button.buy { padding: 5px 12px; font-size: 14px; }
+button.buy { padding: 5px 12px; font-size: 14px; white-space: nowrap; }
+.upg-head { flex-wrap: wrap; }
 .maxed { color: var(--win); font-size: 14px; }
 .ammo-have { color: var(--powder); font-size: 14px; }
 .pips { display: inline-flex; gap: 3px; }

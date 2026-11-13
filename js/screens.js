@@ -209,6 +209,36 @@ function ammoRow(type) {
     </div>`;
 }
 
+// Разделы мастерской: ветки улучшений и ядра. done/max — куплено уровней (пачек) из возможных, can — сколько можно купить сейчас
+function workshopSections() {
+  const upg = BRANCHES.map(b => {
+    const keys = Object.keys(UPGRADES).filter(k => UPGRADES[k].branch === b.key);
+    const st = keys.map(k => Profile.upgradeStatus(k));
+    return {
+      key: b.key, name: b.name, note: b.note, rows: () => keys.map(upgradeRow).join(''),
+      done: st.reduce((s, x) => s + x.lvl, 0), max: st.reduce((s, x) => s + x.max, 0), can: st.filter(x => x.ok).length,
+    };
+  });
+  const types = Object.keys(AMMO), st = types.map(t => Profile.ammoStatus(t));
+  upg.push({
+    key: 'ammo', name: 'Ядра', note: 'Чугунное — без счёта, покупные — пачками', rows: () => types.map(ammoRow).join(''),
+    done: st.reduce((s, x) => s + x.packs, 0), max: st.reduce((s, x) => s + x.max, 0), can: st.filter(x => x.ok).length,
+  });
+  return upg;
+}
+
+function sectionCard(s) {
+  const pct = s.max ? Math.round(100 * s.done / s.max) : 0;
+  return `
+    <button class="section${s.can ? ' can' : ''}" data-act="wsSection" data-section="${s.key}">
+      <span class="sec-head"><b>${esc(s.name)}</b><span class="sec-arrow">→</span></span>
+      <small>${esc(s.note)}</small>
+      <span class="sec-bar"><span style="width:${pct}%"></span></span>
+      <span class="sec-foot"><span>${s.key === 'ammo' ? 'пачек' : 'уровней'}: ${s.done} из ${s.max}</span>
+        ${s.done >= s.max ? '<span class="maxed">всё куплено</span>' : s.can ? `<span class="can-buy">можно купить: ${s.can}</span>` : ''}</span>
+    </button>`;
+}
+
 // Следующий бой, который стоит сыграть: первый открытый и ещё не выигранный
 function nextToPlay() {
   return Levels.list.find(l => Profile.isUnlocked(l) && !Profile.levelRecord(l.id).won) || null;
@@ -327,31 +357,29 @@ const Screens = {
       </div>`;
   },
 
-  // Мастерская: казна, четыре ветки улучшений и покупка ядер. back — id боя, к брифингу которого вернуться
-  workshop({ back } = {}) {
-    const branches = BRANCHES.map(b => `
-      <section class="branch">
-        <h3>${esc(b.name)}</h3>
-        <p class="note">${esc(b.note)}</p>
-        ${Object.keys(UPGRADES).filter(k => UPGRADES[k].branch === b.key).map(upgradeRow).join('')}
-      </section>`).join('');
+  // Мастерская: казна, разделы (четыре ветки улучшений и ядра), в разделе — его улучшения.
+  // back — id боя, к брифингу которого вернуться; section — открытый раздел (нет — список разделов)
+  workshop({ back, section } = {}) {
     const backLevel = back && Levels.get(back);
+    const sec = section && workshopSections().find(s => s.key === section);
+    const body = sec ? `
+        <div class="ws-nav">
+          <button data-act="wsSection">← Разделы</button>
+          <h3>${esc(sec.name)}</h3>
+        </div>
+        <p class="note">${esc(sec.note)}</p>
+        <div class="branches">${sec.rows()}</div>` : `
+        <p class="sub">Казну дают потопленные корабли и новые звёзды. Звёзды не тратятся: старшие уровни открываются
+          по их числу (${UPGRADE_STARS.slice(3).map((n, i) => `${i + 3}-й — ${n} ★`).join(', ')}). Ничего не чинится между боями:
+          каждый бой начинается с целой крепостью и полным запасом купленных ядер.</p>
+        <div class="sections">${workshopSections().map(sectionCard).join('')}</div>`;
     return `
       <div class="panel workshop">
         <div class="head">
           <h2>Мастерская</h2>
           <span class="total">${treasuryHtml()} · ${starsHtml([true], 'one')} ${Profile.totalStars()}</span>
         </div>
-        <p class="sub">Казну дают потопленные корабли и новые звёзды. Звёзды не тратятся: старшие уровни открываются
-          по их числу (${UPGRADE_STARS.slice(3).map((n, i) => `${i + 3}-й — ${n} ★`).join(', ')}). Ничего не чинится между боями:
-          каждый бой начинается с целой крепостью и полным запасом купленных ядер.</p>
-        <div class="branches">${branches}
-          <section class="branch">
-            <h3>Ядра</h3>
-            <p class="note">Чугунное — без счёта, покупные — пачками</p>
-            ${Object.keys(AMMO).map(ammoRow).join('')}
-          </section>
-        </div>
+        ${body}
         <div class="row">
           ${backLevel ? `<button class="primary" data-act="briefing" data-id="${esc(backLevel.id)}">К бою ${backLevel.n}: ${esc(backLevel.title)}</button>` : ''}
           <button class="${backLevel ? '' : 'primary'}" data-act="map">На карту</button>

@@ -42,7 +42,7 @@ node server.js
 | `js/profile.js` | `Profile`: профиль игрока (звёзды, казна, улучшения, ядра, место пушки поддержки) и сохранение в `localStorage` (`SAVE_KEY`, `SAVE_VERSION`, `MIGRATIONS`). Мастерская: `BRANCHES`, `UPGRADES` (цены, тексты, `apply(cfg, lvl)`), `UPGRADE_STARS`, `AMMO`; покупки, награда за бой (`rewardFor` — за потопленные и ушедшие разбитыми), `Profile.maxed()` для бота |
 | `js/levels.js` | `Batteries` — батареи и место `aurora` — ковш, сцена `harbour` (рельеф, кладка, пушки крепости, командир, точка на карте); `Levels`: реестр уровней, главы и пороги звёзд (`chapters`), формат уровня (комментарий в начале файла), `buildConfig(level, profile)` — база + батарея + уровень + профиль |
 | `levels/*.js` | По файлу на бой: `Levels.add({...})`. Новый файл подключить в `index.html` |
-| `js/screens.js` | `Screens`: HTML экранов (меню, карта кампании — морская лоция губы `MapGeo`, мастерская, брифинг, пауза, итоги) |
+| `js/screens.js` | `Screens`: HTML экранов (меню, карта кампании — морская лоция губы `MapGeo`, мастерская — два уровня: разделы `workshopSections` → улучшения раздела (`App.params.section`), брифинг, пауза, итоги) |
 | `js/app.js` | `App`: переключатель экранов, ввод, игровой цикл. Экраны — HTML в `#ui` поверх канваса, стили в `css/ui.css` |
 | `tools/bot.js` | `Bot`: бот для баланса, в игру не подключён (загрузка — комментарий в файле). `Bot.run(id, {passive, ball, profile})`, `Bot.campaign({profile, runs})` |
 

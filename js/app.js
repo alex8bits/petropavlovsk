@@ -49,6 +49,7 @@ const App = {
       }
       case 'start': return this.startBattle(Levels.get(data.id));
       case 'workshop': Game.stop(); return this.show('workshop', { back: data.id });
+      case 'wsSection': return this.show('workshop', { back: this.params.back, section: data.section || null });
       case 'buyUpgrade': Profile.buyUpgrade(data.key); return this.refresh();
       case 'buyAmmo': Profile.buyAmmo(data.type); return this.refresh();
       case 'fortSpot': Profile.setFortSpot(data.spot); return this.act('briefing', { id: data.id });
@@ -106,6 +107,7 @@ window.addEventListener('keydown', e => {
   if (e.code === 'Escape') {
     if (App.screen === 'battle') App.pause();
     else if (App.screen === 'pause') App.resume();
+    else if (App.screen === 'workshop' && App.params.section) App.act('wsSection', {}); // из раздела — к списку разделов
     else if (App.screen === 'briefing' || App.screen === 'workshop') App.show('map');
     else if (App.screen === 'settings') App.act('back');
     return;
