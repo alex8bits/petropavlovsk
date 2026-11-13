@@ -35,6 +35,8 @@
 
 h1, h2, h3 { font-family: var(--font-title); font-weight: normal; margin: 0 0 8px; }
 h1 { font-size: 40px; letter-spacing: 0.02em; }
+.menu h1 { margin: -8px -6px 4px; } /* памятная доска (TITLE_PLATE в js/screens.js) */
+svg.title-plate { display: block; width: 100%; height: auto; }
 h2 { font-size: 28px; }
 h2.win { color: var(--win); }
 h2.lose { color: var(--lose); }

@@ -244,13 +244,65 @@ function nextToPlay() {
   return Levels.list.find(l => Profile.isUnlocked(l) && !Profile.levelRecord(l.id).won) || null;
 }
 
+// Заголовок меню — памятная чугунная доска (SVG; выбрана пользователем из превью): арка со скрещёнными
+// стволами, литые буквы (тень + блик + сталь), год в лавровых ветвях. Буквы — Playfair Display SC 900.
+const TITLE_PLATE = (() => {
+  const plate = 'M28,182 V72 Q28,32 72,32 H152 Q200,8 248,32 H328 Q372,32 372,72 V182z';
+  const barrel = 'M-6,-7 Q-12,0 -6,7 L0,9 L60,6 L64,7 L64,-7 L60,-6 L0,-9z';
+  const barrels = fill => [-150, -30].map(a =>
+    `<g transform="rotate(${a}) translate(-30,0)" fill="${fill}"><path d="${barrel}"/><circle cx="-10" r="3.5"/></g>`).join('');
+  const embossed = (x, y, txt, fill, hi = 0.5) =>
+    `<text x="${x}" y="${y}" fill="#0b0d0f" transform="translate(1.5,2.5)">${txt}</text>` +
+    (hi ? `<text x="${x}" y="${y}" fill="#fff" fill-opacity="${hi}" transform="translate(-.8,-.8)">${txt}</text>` : '') +
+    `<text x="${x}" y="${y}" fill="${fill}">${txt}</text>`;
+  // Лавр: по 6 пар листьев вдоль дуги по обе стороны от года
+  let laurel = '';
+  for (const side of [-1, 1]) {
+    const x0 = 200 + side * 30, x1 = 200 + side * 70, x2 = 200 + side * 100;
+    laurel += `<path d="M${x0},164 Q${x1},162 ${x2},146" fill="none" stroke="#7d858c" stroke-width="1.5"/>`;
+    for (let i = 0; i < 6; i++) {
+      const t = (i + 0.5) / 6, u = 1 - t;
+      const x = (u * u * x0 + 2 * t * u * x1 + t * t * x2).toFixed(1);
+      const y = (u * u * 164 + 2 * t * u * 162 + t * t * 146).toFixed(1);
+      const ang = side * (-20 - t * 30);
+      for (const up of [-1, 1]) laurel += `<ellipse cx="${x}" cy="${y}" rx="7" ry="2.6" transform="rotate(${(ang + up * 45 * side).toFixed(1)} ${x} ${y}) translate(${side * 6} 0)" fill="url(#tpSteel)" stroke="#0b0d0f" stroke-width=".6"/>`;
+    }
+  }
+  return `
+    <svg class="title-plate" viewBox="0 0 400 200" role="img" aria-label="Петропавловск, 1854">
+      <defs>
+        <linearGradient id="tpIron" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#555c63"/><stop offset="1" stop-color="#2b3035"/></linearGradient>
+        <linearGradient id="tpFrame" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#868e95"/><stop offset=".5" stop-color="#4a5157"/><stop offset="1" stop-color="#1e2226"/></linearGradient>
+        <linearGradient id="tpSteel" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d4d8db"/><stop offset=".5" stop-color="#8b9399"/><stop offset="1" stop-color="#5d656b"/></linearGradient>
+        <radialGradient id="tpRivet" cx=".35" cy=".35" r=".7"><stop offset="0" stop-color="#d8dcdf"/><stop offset="1" stop-color="#3a3f44"/></radialGradient>
+        <filter id="tpGrain" x="0" y="0" width="100%" height="100%">
+          <feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="3" result="n"/>
+          <feColorMatrix in="n" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 .55 -.15" result="g"/>
+          <feComposite in="g" in2="SourceGraphic" operator="in"/>
+        </filter>
+      </defs>
+      <path d="M18,192 V70 Q18,22 70,22 H150 Q200,-4 250,22 H330 Q382,22 382,70 V192z" fill="url(#tpFrame)"/>
+      <path d="${plate}" fill="url(#tpIron)" stroke="#16191c" stroke-width="2"/>
+      <path d="${plate}" fill="#000" filter="url(#tpGrain)"/>
+      <path d="M36,174 V74 Q36,40 74,40 H154 Q200,17 246,40 H326 Q364,40 364,74 V174z" fill="none" stroke="#868e95" stroke-opacity=".45"/>
+      <g transform="translate(200,60)">
+        <g transform="translate(1,1.5)">${barrels('#0b0d0f')}</g>${barrels('url(#tpSteel)')}
+        <circle r="5" fill="url(#tpRivet)"/>
+      </g>
+      <g font-family="'Playfair Display SC', Georgia, serif" font-weight="900" font-size="32" text-anchor="middle" letter-spacing=".5">${embossed(200, 118, 'ПЕТРОПАВЛОВСК', 'url(#tpSteel)')}</g>
+      ${laurel}
+      <g font-family="'Old Standard TT', Georgia, serif" font-weight="700" font-size="17" text-anchor="middle" letter-spacing="3">${embossed(200, 160, '1854', '#c3c9cd', 0)}</g>
+      <g fill="url(#tpRivet)"><circle cx="46" cy="166" r="4.5"/><circle cx="354" cy="166" r="4.5"/></g>
+    </svg>`;
+})();
+
 const Screens = {
   menu() {
     const cont = Profile.hasProgress();
     return `
       <div class="panel menu">
-        <h1>Петропавловск</h1>
-        <p class="sub">Оборона порта · 1854</p>
+        <h1>${TITLE_PLATE}</h1>
+        <p class="sub">Оборона порта</p>
         <div class="col">
           ${cont ? `<button class="primary" data-act="map">Продолжить</button>` : ''}
           <button class="${cont ? '' : 'primary'}" data-act="newCampaign">Новая кампания</button>
