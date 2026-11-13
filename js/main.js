@@ -1051,7 +1051,7 @@ const Game = {
       if (inWater && !b.inWater) {
         if (!b.wasWet) b.hits += 2; // в воде ядро теряет силу
         b.wasWet = true;
-        Particles.splash(p.x, surf, Math.abs(v.y));
+        Particles.splash(p.x, surf, Math.abs(v.y), v.x, v.y);
         Sound.event('splash', { x: p.x, power: Math.abs(v.y) / 14 });
         if (b.heat > 0) { b.heat = 0; Particles.smoke(p.x, surf, 0, 1, 5); } // калёное шипит и гаснет
       }

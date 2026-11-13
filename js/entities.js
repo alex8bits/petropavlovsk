@@ -422,36 +422,50 @@ const Particles = {
     return h;
   },
   // Падение в воду: корона из капель, через миг — опадающий столб, водяная пыль, круги и пенное пятно.
+  // (vx, vy) — скорость входа: от её величины — сила всплеска, от угла — его форма. Отвесное падение — высокий
+  // ровный столб и корона в обе стороны; пологое — низкий столб, наклонённый по ходу ядра, корона и брызги летят
+  // в основном вперёд, пена тянется полосой вперёд. Без скорости — как отвесное падение с силой power.
   // Если (x, y) не у поверхности (брызги из пробоины в борту) — только капли
-  splash(x, y, power) {
-    const surf = Physics.waterY(x), atSurface = Math.abs(y - surf) < 0.3, k = Math.min(1, power / 9); // ядро входит в воду обычно на 4–10 м/с
-    // Корона: капли веером в обе стороны
-    const n = Math.min(44, 10 + power * 2.2);
+  splash(x, y, power, vx = 0, vy = -power) {
+    const surf = Physics.waterY(x), atSurface = Math.abs(y - surf) < 0.3;
+    const speed = Math.hypot(vx, vy) || power, k = Math.min(1, speed / 14); // ядро входит в воду обычно на 6–16 м/с
+    const steep = Math.min(1, Math.abs(vy) / (speed || 1));                  // 1 — отвесно, ~0,3 — под 17° к воде
+    const flat = 1 - steep, dir = Math.sign(vx) || 1;
+    // Корона: при отвесном падении поровну в обе стороны, при пологом — большей частью вперёд, ниже и дальше
+    const n = Math.min(48, 10 + speed * 2);
     for (let i = 0; i < n; i++) {
-      const side = Math.random() < 0.5 ? -1 : 1;
-      this.spawn({ type: 'drop', x: x + side * Math.random() * 0.15, y, vx: side * (0.8 + Math.random() * (1.5 + 2 * k)),
-        vy: 1.5 + Math.random() * (2.5 + 5 * k), size: 0.05 + Math.random() * 0.07,
+      const fwd = Math.random() < 0.5 + 0.45 * flat, side = fwd ? dir : -dir, kk = fwd ? 1 : 1 - 0.6 * flat;
+      this.spawn({ type: 'drop', x: x + side * Math.random() * 0.15, y,
+        vx: side * (0.8 + Math.random() * (1.5 + 2 * k)) * kk * (fwd ? 1 + 1.5 * flat : 1),
+        vy: (1.5 + Math.random() * (2.5 + 5 * k)) * kk * (1 - 0.35 * flat), size: 0.05 + Math.random() * 0.07,
         life: 0.5 + Math.random() * 0.6, max: 1.1, color: [225, 242, 255] });
     }
     if (!atSurface) return;
-    // Столб высотой H: поднимается чуть позже короны, капли крупнее и почти вертикально
-    const H = 1 + 2.6 * k, m = Math.round(14 + 30 * k);
+    // Пологий вход: веер брызг низко над водой по ходу ядра (вода «срезана» ядром)
+    for (let i = 0; i < Math.round(20 * flat * k); i++) {
+      this.spawn({ type: 'drop', x: x + dir * Math.random() * 0.3, y: surf + 0.02, vx: dir * (2 + Math.random() * 0.45 * Math.abs(vx)),
+        vy: 0.8 + Math.random() * 2.2, size: 0.04 + Math.random() * 0.05, life: 0.6 + Math.random() * 0.4, max: 1, color: [232, 246, 255] });
+    }
+    // Столб высотой H, наклонён по ходу ядра на tilt (доля горизонтали к вертикали): чем положе вход, тем ниже и наклоннее
+    const H = (1 + 2.6 * k) * (0.35 + 0.65 * steep), tilt = dir * 0.75 * flat, m = Math.round((14 + 30 * k) * (0.5 + 0.5 * steep));
     for (let i = 0; i < m; i++) {
-      const h = H * (0.35 + 0.65 * Math.random());
+      const h = H * (0.35 + 0.65 * Math.random()), up = Math.sqrt(2 * 9.8 * h);
       this.spawn({ type: 'drop', delay: 0.08 + Math.random() * 0.12, x: x + (Math.random() - 0.5) * 0.3, y: surf,
-        vx: (Math.random() - 0.5) * 0.8, vy: Math.sqrt(2 * 9.8 * h), size: 0.08 + Math.random() * 0.09,
+        vx: (Math.random() - 0.5) * 0.8 + tilt * up, vy: up, size: 0.08 + Math.random() * 0.09,
         life: 2 * Math.sqrt(2 * h / 9.8) + 0.3, max: 2 * Math.sqrt(2 * H / 9.8) + 0.3, color: [238, 248, 255] });
     }
-    // Водяная пыль по всей высоте столба: появляется по мере подъёма, висит и тает
+    // Водяная пыль вдоль столба: появляется по мере подъёма, висит и тает
     const nm = Math.round(3 + 6 * k);
     for (let i = 0; i < nm; i++) {
       const f = (i + Math.random()) / nm;
-      this.spawn({ type: 'smoke', delay: 0.1 + f * 0.35, x: x + (Math.random() - 0.5) * 0.4, y: surf + H * f * 0.85,
-        vx: (Math.random() - 0.5) * 0.3, vy: 0, size: 0.2, grow: 0.4 + 0.5 * k, tau: 0.35, life: 1.3 + Math.random() * 0.9, max: 2.2,
+      this.spawn({ type: 'smoke', delay: 0.1 + f * 0.35, x: x + (Math.random() - 0.5) * 0.4 + tilt * H * f * 0.85, y: surf + H * f * 0.85,
+        vx: (Math.random() - 0.5) * 0.3 + dir * flat * 0.6, vy: 0, size: 0.2, grow: 0.4 + 0.5 * k, tau: 0.35, life: 1.3 + Math.random() * 0.9, max: 2.2,
         peak: 0.65, drag: 2, lift: -0.1, color: [242, 246, 250] });
     }
-    this.ring(x, 0.1 + 0.15 * k);
-    this.spawn({ type: 'foam', x, y: surf, g: 0, size: 0.25 + 0.25 * k, grow: 0.8 + 1.0 * k, life: 4 + 2 * k, max: 4 + 2 * k });
+    // Круги — от вертикальной части удара; пена смещена и вытянута по ходу ядра
+    this.ring(x, (0.1 + 0.15 * k) * (0.55 + 0.45 * steep));
+    this.spawn({ type: 'foam', x: x + dir * flat * (0.4 + 0.6 * k), y: surf, g: 0, size: 0.25 + 0.25 * k,
+      grow: (0.8 + 1.0 * k) * (1 + 0.8 * flat), life: 4 + 2 * k, max: 4 + 2 * k });
   },
   // Капля упала обратно в воду: короткий белый штрих на поверхности
   fleck(x) {
