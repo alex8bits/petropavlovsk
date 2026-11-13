@@ -771,9 +771,111 @@ const Render = {
     return Entities.groundY(x);
   },
 
+  // Вода — только рисунок поверх Physics.waterY (физика, плавучесть и баланс не зависят): толща темнеет вглубь,
+  // склоны к солнцу (справа) светлее, обратные темнее, пена пятнами на гребнях плывёт с главной волной,
+  // под солнцем мерцают блики, по кромке — рябь до 4 см. Отрезок поверхности a..b; bottom(path) замыкает полигон снизу от b к a
+  waterRipple(x, t) { return 0.022 * Math.sin(x * 9.1 - t * 5.3) + 0.014 * Math.sin(x * 15.7 + t * 7.1); },
+  drawWaterSpan(a, b, bottom) {
+    if (b - a < 0.05) return;
+    const ctx = this.ctx, s = this.s, W = CFG.water, L = W.level, t = Physics.time, fog = CFG.weather.fog || 0;
+    const clamp = (v, lo, hi) => v < lo ? lo : v > hi ? hi : v;
+    const xs = [a];
+    for (let x = Math.ceil(a * 10 + 1e-6) / 10; x < b - 1e-6; x += 0.1) xs.push(x);
+    xs.push(b);
+    const n = xs.length, PX = new Float32Array(n), ys = new Float32Array(n), sl = new Float32Array(n);
+    for (let i = 0; i < n; i++) {
+      const x = xs[i];
+      PX[i] = this.X(x);
+      ys[i] = Physics.waterY(x) + this.waterRipple(x, t);
+      sl[i] = (Physics.waterY(x + 0.08) - Physics.waterY(x - 0.08)) / 0.16; // < 0 — склон к солнцу
+    }
+    const body = new Path2D();
+    body.moveTo(PX[0], this.Y(ys[0]));
+    for (let i = 1; i < n; i++) body.lineTo(PX[i], this.Y(ys[i]));
+    bottom(body);
+    body.closePath();
+    const g = ctx.createLinearGradient(0, this.Y(L + 0.4), 0, this.Y(W.seabedY));
+    g.addColorStop(0, 'rgba(58, 134, 168, 0.76)');
+    g.addColorStop(0.35, 'rgba(28, 88, 124, 0.85)');
+    g.addColorStop(1, 'rgba(8, 32, 58, 0.94)');
+    ctx.fillStyle = g;
+    ctx.fill(body);
+
+    ctx.save();
+    ctx.clip(body);
+    // Полоса под поверхностью от o0 до o1 м вглубь; цвет — горизонтальный градиент по склону
+    const band = (o0, o1) => {
+      const p = new Path2D();
+      p.moveTo(PX[0], this.Y(ys[0] - o0));
+      for (let i = 1; i < n; i++) p.lineTo(PX[i], this.Y(ys[i] - o0));
+      for (let i = n - 1; i >= 0; i--) p.lineTo(PX[i], this.Y(ys[i] - o1));
+      p.closePath();
+      return p;
+    };
+    const bySlope = (rgb, fa) => {
+      const gr = ctx.createLinearGradient(PX[0], 0, PX[n - 1], 0), span = PX[n - 1] - PX[0] || 1;
+      for (let i = 0; i < n; i += 2) gr.addColorStop(clamp((PX[i] - PX[0]) / span, 0, 1), `rgba(${rgb}, ${clamp(fa(sl[i]), 0, 1).toFixed(3)})`);
+      return gr;
+    };
+    // Светлая кромка у склонов к солнцу, тень у обратных: вложенные полосы — мягкий спад вглубь
+    ctx.fillStyle = bySlope('150, 214, 234', k => (0.08 - k * 0.75) / 5);
+    for (let d = 0.12; d <= 0.75; d += 0.15) ctx.fill(band(-0.05, d));
+    ctx.fillStyle = bySlope('8, 36, 64', k => k * 0.12);
+    for (let d = 0.1; d <= 0.55; d += 0.15) ctx.fill(band(-0.05, d));
+    // Солнечные блики под солнцем (x ≈ 38), в тумане гаснут
+    if (fog < 1) {
+      for (let i = 0; i < 70; i++) {
+        const x = 28 + i * 0.3;
+        if (x < a || x > b) continue;
+        const w = Math.exp(-((x - 38) ** 2) / 30) * (1 - fog);
+        if ((Physics.waterY(x + 0.08) - Physics.waterY(x - 0.08)) / 0.16 > 0.02) continue;
+        const y0 = Physics.waterY(x) + this.waterRipple(x, t);
+        for (let j = 0; j < 3; j++) {
+          const h = this.hash2(i, j * 131 + Math.floor(t * 5 + i * 0.37), 7);
+          if (h < 0.62) continue;
+          const len = (0.12 + (h - 0.62) * 0.8) * (1 - j * 0.25);
+          ctx.fillStyle = `rgba(255, 250, 225, ${(w * (h - 0.62) * 2.4).toFixed(3)})`;
+          ctx.fillRect(this.X(x - len / 2), this.Y(y0 - 0.04 - j * 0.11) - 0.012 * s, len * s, Math.max(1, 0.025 * s));
+        }
+      }
+    }
+    // Пена: пятна шума, плывут с главной волной, гуще на гребнях; 4 ступени толщины — 4 обводки
+    const foam = [null, new Path2D(), new Path2D(), new Path2D(), new Path2D()], bubbles = new Path2D();
+    const tb = Math.floor(t * 2), rb = Math.max(0.8, 0.025 * s);
+    for (let i = 0; i < n - 1; i++) {
+      const x = xs[i], c = (Physics.waterY(x) - L) / 0.3;
+      if (c <= 0) continue;
+      const nz = this.vnoise((x - 1.6 * t) * 1.8, t * 0.25, 1 << 20, 5);
+      const d = clamp(c * 2, 0, 1) * clamp((nz - 0.3) * 2.5, 0, 1);
+      if (d <= 0.02) continue;
+      const q = Math.ceil(d * 4);
+      foam[q].moveTo(PX[i], this.Y(ys[i] - 0.01));
+      foam[q].lineTo(PX[i + 1], this.Y(ys[i + 1] - 0.01));
+      if (this.hash2(i + Math.round(a * 10), tb, 9) < d * 0.5) {
+        const by = this.Y(ys[i] - 0.06 - this.hash2(i, 3, 9) * 0.18);
+        bubbles.moveTo(PX[i] + rb, by);
+        bubbles.arc(PX[i], by, rb, 0, Math.PI * 2);
+      }
+    }
+    for (let q = 1; q <= 4; q++) {
+      ctx.strokeStyle = `rgba(240, 250, 255, ${(0.35 + 0.55 * q / 4).toFixed(3)})`;
+      ctx.lineWidth = Math.max(1, (0.03 + 0.08 * q / 4) * s);
+      ctx.stroke(foam[q]);
+    }
+    ctx.fillStyle = 'rgba(235, 248, 255, 0.3)';
+    ctx.fill(bubbles);
+    ctx.restore();
+    // Тонкая светлая кромка поверхности
+    ctx.strokeStyle = 'rgba(225, 242, 250, 0.55)';
+    ctx.lineWidth = Math.max(1, 0.025 * s);
+    ctx.beginPath();
+    ctx.moveTo(PX[0], this.Y(ys[0]));
+    for (let i = 1; i < n; i++) ctx.lineTo(PX[i], this.Y(ys[i]));
+    ctx.stroke();
+  },
+
   // Вода при заданном профиле берега: полигон между волной и рельефом на каждом «мокром» отрезке
   drawWaterProfile() {
-    const ctx = this.ctx, s = this.s, W = CFG.water;
     const x1 = CFG.world.width + 1;
     const spans = [];
     let xa = null, xb = null;
@@ -787,27 +889,11 @@ const Render = {
       }
     }
     if (xa !== null) spans.push([xa, xb]);
-    const g = ctx.createLinearGradient(0, this.Y(W.level + 0.5), 0, this.Y(W.seabedY));
-    g.addColorStop(0, 'rgba(40, 110, 150, 0.72)');
-    g.addColorStop(1, 'rgba(10, 40, 70, 0.92)');
     for (const [a, b] of spans) {
-      ctx.beginPath();
-      ctx.moveTo(this.X(a), this.Y(Physics.waterY(a)));
-      for (let x = a + 0.25; x < b; x += 0.25) ctx.lineTo(this.X(x), this.Y(Physics.waterY(x)));
-      ctx.lineTo(this.X(b), this.Y(Physics.waterY(b)));
-      for (let x = b; x > a; x -= 0.25) ctx.lineTo(this.X(x), this.Y(this.groundY(x)));
-      ctx.lineTo(this.X(a), this.Y(this.groundY(a)));
-      ctx.closePath();
-      ctx.fillStyle = g;
-      ctx.fill();
-      // Пена на гребнях
-      ctx.strokeStyle = 'rgba(230, 245, 255, 0.7)';
-      ctx.lineWidth = Math.max(1, 0.06 * s);
-      ctx.beginPath();
-      ctx.moveTo(this.X(a), this.Y(Physics.waterY(a)));
-      for (let x = a + 0.25; x < b; x += 0.25) ctx.lineTo(this.X(x), this.Y(Physics.waterY(x)));
-      ctx.lineTo(this.X(b), this.Y(Physics.waterY(b)));
-      ctx.stroke();
+      this.drawWaterSpan(a, b, p => {
+        for (let x = b; x > a; x -= 0.25) p.lineTo(this.X(x), this.Y(this.groundY(x)));
+        p.lineTo(this.X(a), this.Y(this.groundY(a)));
+      });
     }
   },
 
@@ -821,17 +907,10 @@ const Render = {
     const yi = this.groundY(xi);
 
     // Вода: от уреза по волне вправо, вниз до дна, по дну и склону обратно
-    ctx.beginPath();
-    ctx.moveTo(this.X(xi), this.Y(yi));
-    for (let x = Math.ceil(xi * 4) / 4; x <= x1; x += 0.25) ctx.lineTo(this.X(x), this.Y(Physics.waterY(x)));
-    ctx.lineTo(this.X(x1), this.Y(W.seabedY));
-    ctx.lineTo(this.X(S.slopeEndX), this.Y(W.seabedY));
-    ctx.closePath();
-    const g = ctx.createLinearGradient(0, this.Y(W.level + 0.5), 0, this.Y(W.seabedY));
-    g.addColorStop(0, 'rgba(40, 110, 150, 0.72)');
-    g.addColorStop(1, 'rgba(10, 40, 70, 0.92)');
-    ctx.fillStyle = g;
-    ctx.fill();
+    this.drawWaterSpan(xi, x1, p => {
+      p.lineTo(this.X(x1), this.Y(W.seabedY));
+      p.lineTo(this.X(S.slopeEndX), this.Y(W.seabedY));
+    });
 
     // Мокрый песок у уреза
     ctx.strokeStyle = 'rgba(120, 100, 60, 0.35)';
@@ -841,13 +920,7 @@ const Render = {
     ctx.lineTo(this.X(xi - 0.25), this.Y(this.groundY(xi - 0.25)));
     ctx.stroke();
 
-    // Пена на гребнях и у берега
-    ctx.strokeStyle = 'rgba(230, 245, 255, 0.7)';
-    ctx.lineWidth = Math.max(1, 0.06 * s);
-    ctx.beginPath();
-    ctx.moveTo(this.X(xi), this.Y(yi));
-    for (let x = Math.ceil(xi * 4) / 4; x <= x1; x += 0.25) ctx.lineTo(this.X(x), this.Y(Physics.waterY(x)));
-    ctx.stroke();
+    // Пена наката у берега
     ctx.fillStyle = 'rgba(240, 250, 255, 0.6)';
     for (let i = 0; i < 4; i++) {
       const fx = xi + 0.1 + i * 0.18 + Math.sin(Physics.time * 3 + i) * 0.05;
