@@ -1135,16 +1135,17 @@ const Game = {
   // Вода переливается к нижнему борту (центр тяжести — у реального многоугольника воды).
   updateFlooding(s, dt) {
     const F = CFG.flood, hull = s.hull;
-    // Сколько кромки борта под водой и насколько глубоко
+    // Сколько кромки борта (палубы) под водой и насколько глубоко; слой мельче deck.shed стекает с палубы за борт
+    const D = F.deck || { open: 1, shed: 0 };
     const half = s.halfWidthAt(s.hh), N = 14, seg = (2 * half) / N;
     let inflow = 0;
     for (let k = 0; k < N; k++) {
       const p = hull.getWorldPoint(V(-half + seg * (k + 0.5), s.hh));
-      const depth = Physics.waterY(p.x) - p.y;
+      const depth = Physics.waterY(p.x) - p.y - D.shed;
       if (depth > 0) inflow += depth * seg;
     }
-    // Корабль с палубой: вода идёт через люки и порты, а не через весь борт — приток не больше maxInflow трюма в секунду
-    s.inflow = Math.min(inflow * F.inflowRate, s.holdArea * F.maxInflow);
+    // Корабль с палубой: вода идёт через люки и порты (доля deck.open), а не через весь борт — приток не больше maxInflow трюма в секунду
+    s.inflow = Math.min(inflow * F.inflowRate * D.open, s.holdArea * F.maxInflow);
     s.water += s.inflow * dt;
     // Пробоины: каждая льёт, пока под водой, по напору — от моря до пробоины или до воды в трюме, если та выше.
     // Команда заделывает по одной (сначала ту, что льёт сильнее; × доля команды) и, пока льёт хоть одна, не откачивает
