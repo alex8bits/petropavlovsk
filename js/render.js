@@ -103,22 +103,13 @@ const Render = {
     ctx.fillStyle = sky;
     ctx.fillRect(0, 0, Wpx, Hpx);
     this.drawClouds(game);
-    // Дальний берег
-    ctx.fillStyle = '#9fb8c4';
-    ctx.beginPath();
-    ctx.moveTo(this.X(14), this.Y(CFG.water.level));
-    for (let x = 14; x <= 50; x += 1) {
-      const rise = Math.min(1, (x - 14) / 6); // плавно поднимается из воды, без уступа
-      ctx.lineTo(this.X(x), this.Y(CFG.water.level + rise * (0.6 + Math.sin(x * 0.7) * 0.3 + Math.sin(x * 0.23) * 0.5)));
-    }
-    ctx.lineTo(this.X(50), this.Y(CFG.water.level));
-    ctx.fill();
+    GroundArt.drawFarShore(); // дальний берег
 
-    this.drawGround();
+    GroundArt.draw(); // земля (js/ground.js)
     this.drawFlagpole();
     if (!game) {
       this.buttons = [];
-      this.drawWater();
+      this.drawWaterMasked();
       return;
     }
     for (const b of game.fortress) if (b.alive) this.drawBrick(b);
@@ -129,84 +120,18 @@ const Render = {
     for (const b of game.balls) this.drawBall(b);
     this.drawFireGlow(game);
     this.drawParticles(false);
-    this.drawWater();
+    this.drawWaterMasked();
     this.drawParticles(true);
     this.drawFog();
     this.drawHUD(game);
   },
 
-  // Цвета берега по виду: песчаная коса, скала, глинистый обрыв, задернованный склон
-  groundColors: {
-    sand:  { soil: '#c9b07a', grass: '#6f9a4a', layer: 'rgba(120, 95, 60, 0.35)' },
-    rock:  { soil: '#8c8577', grass: '#5f7f45', layer: 'rgba(50, 45, 40, 0.4)' },
-    cliff: { soil: '#a8714a', grass: '#62873f', layer: 'rgba(80, 45, 25, 0.4)' },
-    grass: { soil: '#9c8a62', grass: '#5d8c3e', layer: 'rgba(80, 65, 40, 0.35)' },
-  },
-
   // Окраска корпусов — до сверки с источниками прежняя
   shipColors: { hull: '#6e4526', hullDead: '#4b3220', trim: '#c8a24a', port: '#1d120a', window: '#e8d9a0' },
 
-  // Суша при заданном профиле берега: почва по ломаной и трава на участках выше воды
-  drawGroundProfile() {
-    const ctx = this.ctx, S = CFG.shore;
-    const C = this.groundColors[S.kind] || this.groundColors.sand;
-    const pts = Entities.groundPoints();
-    ctx.fillStyle = C.soil;
-    ctx.beginPath();
-    ctx.moveTo(this.X(-1), this.Y(this.groundY(-1)));
-    for (const p of pts) if (p.x > -1 && p.x < 60) ctx.lineTo(this.X(p.x), this.Y(p.y));
-    ctx.lineTo(this.X(60), this.Y(this.groundY(60)));
-    ctx.lineTo(this.X(60), this.Y(-20));
-    ctx.lineTo(this.X(-1), this.Y(-20));
-    ctx.closePath();
-    ctx.fill();
-    ctx.strokeStyle = C.grass;
-    ctx.lineWidth = 0.25 * this.s;
-    ctx.lineJoin = 'round';
-    const lim = CFG.water.level + 0.3;
-    for (let i = 1; i < pts.length; i++) {
-      const a = pts[i - 1], b = pts[i];
-      if (a.y > lim && b.y > lim) {
-        ctx.beginPath();
-        ctx.moveTo(this.X(a.x), this.Y(a.y));
-        ctx.lineTo(this.X(b.x), this.Y(b.y));
-        ctx.stroke();
-      }
-    }
-  },
-
-  drawGround() {
-    if (CFG.shore.profile) return this.drawGroundProfile();
-    const ctx = this.ctx, S = CFG.shore, W = CFG.water;
-    const C = this.groundColors[S.kind] || this.groundColors.sand;
-    ctx.fillStyle = C.soil;
-    ctx.beginPath();
-    ctx.moveTo(this.X(-1), this.Y(S.topY));
-    ctx.lineTo(this.X(S.edgeX), this.Y(S.topY));
-    ctx.lineTo(this.X(S.slopeEndX), this.Y(W.seabedY));
-    ctx.lineTo(this.X(60), this.Y(W.seabedY));
-    ctx.lineTo(this.X(60), this.Y(-20));
-    ctx.lineTo(this.X(-1), this.Y(-20));
-    ctx.closePath();
-    ctx.fill();
-    // Трава
-    ctx.fillStyle = C.grass;
-    ctx.fillRect(this.X(-1), this.Y(S.topY), this.X(S.edgeX - 0.3) - this.X(-1), 0.25 * this.s);
-    // Слои грунта
-    ctx.strokeStyle = C.layer;
-    ctx.lineWidth = 2;
-    for (let y = S.topY - 1.2; y > W.seabedY; y -= 1.4) {
-      ctx.beginPath();
-      ctx.moveTo(this.X(-1), this.Y(y));
-      const xEnd = S.edgeX + (S.topY - y) / (S.topY - W.seabedY) * (S.slopeEndX - S.edgeX);
-      ctx.lineTo(this.X(xEnd - 0.2), this.Y(y + 0.15));
-      ctx.stroke();
-    }
-  },
-
   // Земляной вал: насыпь с дёрном на гребне; на высшем уровне — фашины (связки хвороста) по откосу
   drawRampart(r) {
-    const ctx = this.ctx, C = this.groundColors[CFG.shore.kind] || this.groundColors.sand;
+    const ctx = this.ctx, grass = GroundArt.hex((GroundArt.pal[CFG.shore.kind] || GroundArt.pal.sand).grass);
     const v = r.verts;
     ctx.fillStyle = '#7a6848';
     ctx.beginPath();
@@ -222,7 +147,7 @@ const Render = {
       ctx.beginPath(); ctx.moveTo(this.X(v[0].x), this.Y(y)); ctx.lineTo(this.X(xr - 0.05), this.Y(y)); ctx.stroke();
     }
     // Дёрн на гребне и по откосу
-    ctx.strokeStyle = C.grass;
+    ctx.strokeStyle = grass;
     ctx.lineWidth = 0.12 * this.s;
     ctx.beginPath();
     ctx.moveTo(this.X(v[3].x), this.Y(v[3].y)); ctx.lineTo(this.X(v[2].x), this.Y(v[2].y)); ctx.lineTo(this.X(v[1].x), this.Y(v[1].y));
@@ -1011,37 +936,36 @@ const Render = {
       }
     }
     if (xa !== null) spans.push([xa, xb]);
-    for (const [a, b] of spans) {
-      this.drawWaterSpan(a, b, p => {
-        for (let x = b; x > a; x -= 0.25) p.lineTo(this.X(x), this.Y(this.groundY(x)));
-        p.lineTo(this.X(a), this.Y(this.groundY(a)));
-      });
+    for (let [a, b] of spans) {
+      // на 1 м в сушу и до низа кадра: край у берега даёт маска земли
+      a -= 1; b += 1;
+      const yb = CFG.world.bottom - 1;
+      this.drawWaterSpan(a, b, p => { p.lineTo(this.X(b), this.Y(yb)); p.lineTo(this.X(a), this.Y(yb)); });
     }
+  },
+
+  // Вода под маской земли (GroundArt): у берега полигон воды продлён вглубь суши, маска отрезает лишнее —
+  // так нет щелей на стыке ни от неровной кромки, ни от сглаживания двух краёв
+  drawWaterMasked() {
+    const ctx = this.ctx;
+    ctx.save();
+    GroundArt.clipOutsideGround(ctx);
+    this.drawWater();
+    ctx.restore();
   },
 
   drawWater() {
     if (CFG.shore.profile) return this.drawWaterProfile();
     this.updateBows();
-    const ctx = this.ctx, s = this.s, W = CFG.water, S = CFG.shore;
+    const ctx = this.ctx, s = this.s, S = CFG.shore;
     const x1 = CFG.world.width + 1;
     // Где поверхность воды встречается со склоном берега (волна набегает — точка гуляет)
     let xi = S.edgeX;
     while (xi < S.slopeEndX && this.groundY(xi) > Physics.waterY(xi)) xi += 0.02;
-    const yi = this.groundY(xi);
 
-    // Вода: от уреза по волне вправо, вниз до дна, по дну и склону обратно
-    this.drawWaterSpan(xi, x1, p => {
-      p.lineTo(this.X(x1), this.Y(W.seabedY));
-      p.lineTo(this.X(S.slopeEndX), this.Y(W.seabedY));
-    });
-
-    // Мокрый песок у уреза
-    ctx.strokeStyle = 'rgba(120, 100, 60, 0.35)';
-    ctx.lineWidth = Math.max(1, 0.12 * s);
-    ctx.beginPath();
-    ctx.moveTo(this.X(xi), this.Y(yi));
-    ctx.lineTo(this.X(xi - 0.25), this.Y(this.groundY(xi - 0.25)));
-    ctx.stroke();
+    // Вода: от уреза (на 1 м в сушу) по волне вправо и до низа кадра; край у берега даёт маска земли
+    const xa = xi - 1, yb = CFG.world.bottom - 1;
+    this.drawWaterSpan(xa, x1, p => { p.lineTo(this.X(x1), this.Y(yb)); p.lineTo(this.X(xa), this.Y(yb)); });
 
     // Пена наката у берега
     ctx.fillStyle = 'rgba(240, 250, 255, 0.6)';
