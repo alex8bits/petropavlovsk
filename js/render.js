@@ -391,7 +391,7 @@ const Render = {
     }
   },
 
-  // Флагшток за крепостью с флагом Российской империи (декорация, в физике не участвует)
+  // Флагшток за батареей с крепостным флагом — гюйсом (декорация, в физике не участвует)
   drawFlagpole() {
     if (CFG.scene === 'harbour') return;
     const ctx = this.ctx, s = this.s, F = CFG.flagpole;
@@ -400,7 +400,7 @@ const Render = {
     ctx.beginPath(); ctx.moveTo(this.X(F.x), this.Y(CFG.shore.topY)); ctx.lineTo(this.X(F.x), this.Y(F.top)); ctx.stroke();
     ctx.fillStyle = '#c8a24a';
     ctx.beginPath(); ctx.arc(this.X(F.x), this.Y(F.top + 0.1), 0.13 * s, 0, Math.PI * 2); ctx.fill();
-    Flags.draw(this, 'andrew', F.x + 0.06, F.top - 0.1, 0, F.flagW, F.flagW * 2 / 3, 0);
+    Flags.draw(this, 'jack', F.x + 0.06, F.top - 0.1, 0, F.flagW, F.flagW * 2 / 3, 0);
   },
 
   drawFortGun(g) {
