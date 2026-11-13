@@ -370,8 +370,7 @@ const Screens = {
         <p class="note">${esc(sec.note)}</p>
         <div class="branches">${sec.rows()}</div>` : `
         <p class="sub">Казну дают потопленные корабли и новые звёзды. Звёзды не тратятся: старшие уровни открываются
-          по их числу (${UPGRADE_STARS.slice(3).map((n, i) => `${i + 3}-й — ${n} ★`).join(', ')}). Ничего не чинится между боями:
-          каждый бой начинается с целой крепостью и полным запасом купленных ядер.</p>
+          по их числу (${UPGRADE_STARS.slice(3).map((n, i) => `${i + 3}-й — ${n} ★`).join(', ')}).</p>
         <div class="sections">${workshopSections().map(sectionCard).join('')}</div>`;
     return `
       <div class="panel workshop">
