@@ -849,9 +849,9 @@ const Render = {
     // Солнечные блики под солнцем (x ≈ 38), в тумане гаснут
     if (fog < 1) {
       for (let i = 0; i < 70; i++) {
-        const x = 28 + i * 0.3;
+        const x = this.SUN.x - 10 + i * 0.3;
         if (x < a || x > b) continue;
-        const w = Math.exp(-((x - 38) ** 2) / 30) * (1 - fog);
+        const w = Math.exp(-((x - this.SUN.x) ** 2) / 30) * (1 - fog);
         if ((Physics.waterY(x + 0.08) - Physics.waterY(x - 0.08)) / 0.16 > 0.02) continue;
         const y0 = Physics.waterY(x) + this.waterRipple(x, t);
         for (let j = 0; j < 3; j++) {
@@ -965,18 +965,21 @@ const Render = {
       }
     }
     if (fog >= 1) return;
-    // Косые лучи от солнца (справа сверху): бледные клинья, медленно гуляют и мерцают
-    const k = 1 - fog;
-    for (let i = 0; i < 6; i++) {
-      const x0 = 14 + i * 6.3 + Math.sin(t * 0.15 + i * 1.7) * 1.2, w0 = 0.5 + 0.4 * Math.sin(i * 2.3 + 1), len = 4.5;
-      if (x0 + w0 < a || x0 - len * 0.45 > b) continue;
-      const al = (0.07 + 0.03 * Math.sin(t * 0.6 + i * 2.1)) * k, top = L + 0.5, bot = L - len;
+    // Лучи расходятся веером от солнца (SUN): края клина лежат на прямых из солнца, поэтому левее солнца
+    // клин уходит вниз-влево, под солнцем — отвесно, правее — вниз-вправо, и вглубь шире. Медленно гуляют и мерцают
+    const k = 1 - fog, SX = this.SUN.x, SY = this.SUN.y, top = L + 0.5, len = 4.5, bot = L - len;
+    const down = x => x + (x - SX) / (SY - top) * (top - bot); // где прямая из солнца через (x, top) выходит на глубину bot
+    for (let i = 0; i < 8; i++) {
+      const x0 = 13 + i * 5 + Math.sin(t * 0.15 + i * 1.7) * 0.5, w0 = 0.35 + 0.3 * (0.5 + 0.5 * Math.sin(i * 2.3 + 1));
+      const xl = x0 - w0, xr = x0 + w0, bl = down(xl), br = down(xr);
+      if (Math.max(xr, br) < a || Math.min(xl, bl) > b) continue;
+      const al = (0.07 + 0.03 * Math.sin(t * 0.6 + i * 2.1)) * k;
       const g = ctx.createLinearGradient(0, this.Y(top), 0, this.Y(bot));
       g.addColorStop(0, `rgba(215, 240, 250, ${al.toFixed(3)})`); g.addColorStop(1, 'rgba(215, 240, 250, 0)');
       ctx.fillStyle = g;
       ctx.beginPath();
-      ctx.moveTo(this.X(x0 - w0), this.Y(top)); ctx.lineTo(this.X(x0 + w0), this.Y(top));
-      ctx.lineTo(this.X(x0 + w0 * 2.2 - len * 0.45), this.Y(bot)); ctx.lineTo(this.X(x0 - w0 * 2.2 - len * 0.45), this.Y(bot));
+      ctx.moveTo(this.X(xl), this.Y(top)); ctx.lineTo(this.X(xr), this.Y(top));
+      ctx.lineTo(this.X(br), this.Y(bot)); ctx.lineTo(this.X(bl), this.Y(bot));
       ctx.closePath(); ctx.fill();
     }
     // Каустики: две ленты плывут навстречу друг другу, складываются светом
@@ -1071,6 +1074,7 @@ const Render = {
   // Небо считается один раз на бой (зерно — id уровня) и плывёт по ветру лентой длиной SKY_LEN м.
   // Кучевые — плоский низ, тень от толщи облака в сторону солнца; выше — перистые. В тумане облаков больше и они серее.
   SKY_PPM: 8, SKY_LEN: 96, sky: null,
+  SUN: { x: 38, y: 17 }, // солнце на небе, м; от него — блики на воде и лучи в толще
   buildSky(seed, fog) {
     const PPM = this.SKY_PPM, TW = this.SKY_LEN * PPM, clamp = (v, a, b) => v < a ? a : v > b ? b : v;
     const sm = (a, b, x) => { const t = clamp((x - a) / (b - a), 0, 1); return t * t * (3 - 2 * t); };
@@ -1120,7 +1124,7 @@ const Render = {
       this.sky = Object.assign(this.buildSky(seed & 0xffff, fog), { key });
     }
     // Солнце с ореолом — за облаками
-    const sx = this.X(38), sy = this.Y(17), gr = ctx.createRadialGradient(sx, sy, 0, sx, sy, 7 * s);
+    const sx = this.X(this.SUN.x), sy = this.Y(this.SUN.y), gr = ctx.createRadialGradient(sx, sy, 0, sx, sy, 7 * s);
     gr.addColorStop(0, `rgba(255, 246, 215, ${0.5 * (1 - fog)})`); gr.addColorStop(1, 'rgba(255, 246, 215, 0)');
     ctx.fillStyle = gr; ctx.fillRect(sx - 7 * s, sy - 7 * s, 14 * s, 14 * s);
     ctx.fillStyle = 'rgba(255, 244, 200, 0.9)';
