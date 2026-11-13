@@ -57,7 +57,7 @@ const App = {
       case 'toggle': Settings.set(data.key, !Settings.data[data.key]); return this.refresh();
       case 'back': return this.show(this.params.back || 'menu');
       case 'resume': return this.resume();
-      case 'restart': return this.startBattle(Game.level);
+      case 'restart': return this.startBattle(Game.level, true);
       case 'quit': Game.stop(); return this.show('map');
     }
   },
@@ -71,10 +71,17 @@ const App = {
     this.root.scrollTop = pageTop;
   },
 
-  startBattle(level) {
+  // restart — перезапуск того же боя (из паузы или итогов): купленные ядра возвращаются к запасу на начало боя.
+  // Иначе выпущенное в прошлом бою остаётся потраченным, а запомненный запас — этого боя.
+  startBattle(level, restart = false) {
     if (!level) return this.show('map');
+    if (restart && this.ammoAtStart && this.ammoAtStart.id === level.id) {
+      Profile.data.ammo = { ...this.ammoAtStart.ammo };
+      Profile.save();
+    } else this.ammoAtStart = { id: level.id, ammo: { ...Profile.data.ammo } };
     Game.stop();
     Game.start(level);
+    Game.onAmmoSpent = type => Profile.spendAmmo(type);
     Game.onEnd = res => {
       const next = Levels.next(level);
       const wasOpen = next && Profile.isUnlocked(next);

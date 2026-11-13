@@ -203,7 +203,7 @@ function ammoRow(type) {
     : '<span class="maxed">максимум</span>';
   return `
     <div class="upg">
-      <div class="upg-head"><b>${esc(B.name)} ядро</b><span class="ammo-have">${st.have} шт. на каждый бой</span></div>
+      <div class="upg-head"><b>${esc(B.name)} ядро</b><span class="ammo-have">${st.have} шт. в запасе</span></div>
       <small>${esc(A.hint)}</small>
       <div class="upg-buy">${btn}${st.packs < A.maxPacks && !st.ok ? `<small class="why">${esc(st.reason)}</small>` : ''}</div>
     </div>`;
@@ -221,7 +221,7 @@ function workshopSections() {
   });
   const types = Object.keys(AMMO), st = types.map(t => Profile.ammoStatus(t));
   upg.push({
-    key: 'ammo', name: 'Ядра', note: 'Чугунное — без счёта, покупные — пачками', rows: () => types.map(ammoRow).join(''),
+    key: 'ammo', name: 'Ядра', note: 'Чугунное — без счёта. Покупные — пачками и тратятся; перезапуск боя возвращает выпущенные в нём', rows: () => types.map(ammoRow).join(''),
     done: st.reduce((s, x) => s + x.packs, 0), max: st.reduce((s, x) => s + x.max, 0), can: st.filter(x => x.ok).length,
   });
   return upg;
@@ -467,7 +467,7 @@ const Screens = {
         ${record.won ? `<p class="note">Звёзды за все попытки:${starsHtml(record.stars, 'one')}</p>` : ''}
         <div class="row">
           ${canNext ? `<button class="primary" data-act="briefing" data-id="${esc(next.id)}">Следующий бой</button>` : ''}
-          <button class="${canNext ? '' : 'primary'}" data-act="start" data-id="${esc(level.id)}">Ещё раз</button>
+          <button class="${canNext ? '' : 'primary'}" data-act="restart">Ещё раз</button>
           <button data-act="workshop" data-id="${esc((canNext ? next : level).id)}">Мастерская</button>
           <button data-act="map">На карту</button>
         </div>

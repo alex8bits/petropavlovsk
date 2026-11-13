@@ -95,7 +95,7 @@ const UPGRADES = {
 };
 
 // Покупные ядра: пачками по pack штук, не больше maxPacks пачек; открываются с главы chapter.
-// Купленное остаётся навсегда: каждый бой начинается с полным запасом.
+// Купленные ядра тратятся: выпущенное списывается из запаса; перезапуск боя возвращает запас, каким он был в начале боя.
 const AMMO = {
   bomb: { pack: 3, price: 90, maxPacks: 4, chapter: 2, hint: 'Рвётся через полсекунды после удара о корабль или берег: взрыв и осколки бьют корпус, пушки, колесо и команду вокруг. ' +
     'Упавшее в воду мимо корабля не рвётся. Легче чугунного, летит чуть медленнее и заряжается дольше' },
@@ -113,7 +113,7 @@ const Profile = {
       treasury: 0,   // казна, руб.
       levels: {},    // id уровня → { stars: [bool, bool, bool], won, plays, bestPowder }
       upgrades: {},  // ключ UPGRADES → купленный уровень
-      ammo: {},      // тип ядра → купленный запас (восстанавливается к каждому бою)
+      ammo: {},      // тип ядра → купленный запас (выпущенные списываются)
       fortSpot: 'wall', // где стоит единственная пушка поддержки на батарее с двумя местами
     };
   },
@@ -271,6 +271,12 @@ const Profile = {
     return true;
   },
 
+  // Выпущено купленное ядро: оно потрачено (вернёт только перезапуск боя — App.startBattle)
+  spendAmmo(type) {
+    this.data.ammo[type] = Math.max(0, (this.data.ammo[type] || 0) - 1);
+    this.save();
+  },
+
   setFortSpot(spot) {
     this.data.fortSpot = spot === 'tower' ? 'tower' : 'wall';
     this.save();
@@ -288,6 +294,7 @@ const Profile = {
   // купленные ядра — к тем, что выдал уровень, и выбранное место пушки поддержки
   applyModifiers(cfg, profile = this.data) {
     for (const key of Object.keys(UPGRADES)) UPGRADES[key].apply(cfg, this.upgradeLevel(key, profile));
+    cfg.ammoGift = { ...cfg.ammo }; // выданное уровнем — бесплатно, тратится первым
     for (const [type, n] of Object.entries(profile.ammo || {})) {
       if (AMMO[type] && n > 0) cfg.ammo[type] = (cfg.ammo[type] || 0) + n;
     }

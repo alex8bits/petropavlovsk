@@ -9,6 +9,7 @@ const Game = {
   paused: false,
   level: null,   // данные текущего уровня (см. js/levels.js)
   onEnd: null,   // вызывается с итогами боя, когда бой кончился и прошла пауза endDelay
+  onAmmoSpent: null, // (type) — выпущено купленное ядро (не выданное уровнем); App списывает его из профиля
   endDelay: 2.5, // с: дать досмотреть, как тонет последний корабль
   time: 0,
   ground: null, rampart: null, fortress: [], cannon: null, fortGuns: [], allies: [], ships: [], balls: [], looseBricks: [],
@@ -32,6 +33,7 @@ const Game = {
     this.paused = false;
     this.level = null;
     this.onEnd = null;
+    this.onAmmoSpent = null;
     Physics.world = null;
     Particles.list = [];
     this.ground = null; this.cannon = null; this.rampart = null; this.ammo = {};
@@ -53,7 +55,8 @@ const Game = {
     this.keyLost = null;
     this.sunkTypes = {};   // потоплено по типам кораблей — для награды в казну
     this.ammo = { ...CFG.ammo };
-    this.routed = 0;       // кораблей, ушедших разбитыми (CFG.ships.rout) — побеждены, как потопленные
+    this.ammoGift = { ...(CFG.ammoGift || {}) }; // из них выдано уровнем — тратится первым
+    this.routed = 0;      // кораблей, ушедших разбитыми (CFG.ships.rout) — побеждены, как потопленные
     this.routedTypes = {}; // по типам — для награды в казну
     this.escaped = 0;     // кораблей, ушедших живыми (запись эскадры с leaveAt)
     this.endTimer = 0;
@@ -653,6 +656,8 @@ const Game = {
     Sound.event('shot', { x: c.pivot.x, power: c.powder / MAX_POWDER });
     if (type !== 'iron') {
       this.ammo[type]--;
+      if (this.ammoGift[type] > 0) this.ammoGift[type]--;
+      else if (this.onAmmoSpent) this.onAmmoSpent(type);
       if (this.ammo[type] <= 0) c.ballType = 'iron'; // кончились — дальше чугунными
     }
     c.reload = CFG.balls[type].reload;
