@@ -35,7 +35,7 @@ const Game = {
     this.onEnd = null;
     this.onAmmoSpent = null;
     Physics.world = null;
-    Particles.list = [];
+    Particles.list = []; Particles.rings = [];
     this.ground = null; this.cannon = null; this.rampart = null; this.ammo = {};
     this.fortress = []; this.fortGuns = []; this.allies = []; this.ships = []; this.balls = []; this.impacts = [];
     this.keys = {};
@@ -44,7 +44,7 @@ const Game = {
 
   reset() {
     Physics.create();
-    Particles.list = [];
+    Particles.list = []; Particles.rings = [];
     this.state = 'play';
     this.time = 0;
     this.ships = [];

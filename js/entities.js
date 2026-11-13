@@ -398,13 +398,64 @@ const Particles = {
     }
     this.sparks(x, y, dirX, dirY);
   },
-  splash(x, y, power) {
-    const n = Math.min(40, 8 + power * 2);
-    for (let i = 0; i < n; i++) {
-      this.spawn({ type: 'drop', x: x + (Math.random() - 0.5) * 0.4, y, vx: (Math.random() - 0.5) * 3,
-        vy: 2 + Math.random() * Math.min(9, 2 + power * 0.5), size: 0.06 + Math.random() * 0.08,
-        life: 0.6 + Math.random() * 0.6, max: 1.2, color: [220, 240, 255] });
+  // Круги на воде: волновые пакеты бегут от точки удара в обе стороны и затухают. Только рисунок кромки
+  // (Render.waterRipple), Physics.waterY не меняют. amp — начальная высота, м
+  rings: [],
+  RING_SPEED: 1.6, RING_LIFE: 4.5, RING_MAX: 24,
+  ring(x, amp) {
+    if (this.rings.length >= this.RING_MAX) this.rings.shift();
+    this.rings.push({ x, amp, t0: Physics.time });
+  },
+  // Сумма кругов в точке x на момент t (м)
+  ringHeight(x, t) {
+    let h = 0;
+    for (const r of this.rings) {
+      const age = t - r.t0;
+      if (age < 0 || age > this.RING_LIFE) continue;
+      const u = x - r.x, fade = r.amp * Math.exp(-age / 1.5);
+      if (Math.abs(u) > 1.2 + this.RING_SPEED * age) continue;
+      // Яма на месте удара, затем два пакета: вправо и влево
+      h -= r.amp * 1.4 * Math.exp(-u * u / 0.06 - age / 0.18);
+      const sg = 0.22 + 0.35 * age, front = this.RING_SPEED * age;
+      for (const d of [u - front, u + front]) h += fade * Math.cos(d * 7.5) * Math.exp(-d * d / (2 * sg * sg));
     }
+    return h;
+  },
+  // Падение в воду: корона из капель, через миг — опадающий столб, водяная пыль, круги и пенное пятно.
+  // Если (x, y) не у поверхности (брызги из пробоины в борту) — только капли
+  splash(x, y, power) {
+    const surf = Physics.waterY(x), atSurface = Math.abs(y - surf) < 0.3, k = Math.min(1, power / 9); // ядро входит в воду обычно на 4–10 м/с
+    // Корона: капли веером в обе стороны
+    const n = Math.min(44, 10 + power * 2.2);
+    for (let i = 0; i < n; i++) {
+      const side = Math.random() < 0.5 ? -1 : 1;
+      this.spawn({ type: 'drop', x: x + side * Math.random() * 0.15, y, vx: side * (0.8 + Math.random() * (1.5 + 2 * k)),
+        vy: 1.5 + Math.random() * (2.5 + 5 * k), size: 0.05 + Math.random() * 0.07,
+        life: 0.5 + Math.random() * 0.6, max: 1.1, color: [225, 242, 255] });
+    }
+    if (!atSurface) return;
+    // Столб высотой H: поднимается чуть позже короны, капли крупнее и почти вертикально
+    const H = 1 + 2.6 * k, m = Math.round(14 + 30 * k);
+    for (let i = 0; i < m; i++) {
+      const h = H * (0.35 + 0.65 * Math.random());
+      this.spawn({ type: 'drop', delay: 0.08 + Math.random() * 0.12, x: x + (Math.random() - 0.5) * 0.3, y: surf,
+        vx: (Math.random() - 0.5) * 0.8, vy: Math.sqrt(2 * 9.8 * h), size: 0.08 + Math.random() * 0.09,
+        life: 2 * Math.sqrt(2 * h / 9.8) + 0.3, max: 2 * Math.sqrt(2 * H / 9.8) + 0.3, color: [238, 248, 255] });
+    }
+    // Водяная пыль по всей высоте столба: появляется по мере подъёма, висит и тает
+    const nm = Math.round(3 + 6 * k);
+    for (let i = 0; i < nm; i++) {
+      const f = (i + Math.random()) / nm;
+      this.spawn({ type: 'smoke', delay: 0.1 + f * 0.35, x: x + (Math.random() - 0.5) * 0.4, y: surf + H * f * 0.85,
+        vx: (Math.random() - 0.5) * 0.3, vy: 0, size: 0.2, grow: 0.4 + 0.5 * k, tau: 0.35, life: 1.3 + Math.random() * 0.9, max: 2.2,
+        peak: 0.65, drag: 2, lift: -0.1, color: [242, 246, 250] });
+    }
+    this.ring(x, 0.1 + 0.15 * k);
+    this.spawn({ type: 'foam', x, y: surf, g: 0, size: 0.25 + 0.25 * k, grow: 0.8 + 1.0 * k, life: 4 + 2 * k, max: 4 + 2 * k });
+  },
+  // Капля упала обратно в воду: короткий белый штрих на поверхности
+  fleck(x) {
+    this.spawn({ type: 'foam', x, y: Physics.waterY(x), g: 0, size: 0.05, grow: 0.18, life: 0.5, max: 0.5, fleck: true });
   },
   debris(x, y, color, n = 8) {
     for (let i = 0; i < n; i++) {
@@ -432,17 +483,21 @@ const Particles = {
     }
   },
   // Подводный взрыв бомбы на глубине depth под поверхностью y: столб воды и пена — выше и шире, чем от падения ядра
+  // Сначала белёсый купол вспученной воды, через 0,2 с — столб
   waterBlast(x, y, depth) {
     const k = Math.max(0.5, 1 - depth / 3); // чем глубже, тем ниже столб
+    this.spawn({ type: 'dome', x, y, g: 0, size: 0.9 + 1.4 * k, life: 0.5, max: 0.5 });
+    this.ring(x, 0.35 * k);
+    this.spawn({ type: 'foam', x, y, g: 0, size: 0.6, grow: 2.0, life: 7, max: 7 });
     for (let i = 0; i < 160; i++) {
       const spread = (Math.random() - 0.5) * 2;
-      this.spawn({ type: 'drop', x: x + spread * 0.8, y, vx: spread * 2.5 + (Math.random() - 0.5) * 1.5,
-        vy: (7 + Math.random() * 7) * k * (1 - Math.abs(spread) * 0.45), size: 0.1 + Math.random() * 0.18,
+      this.spawn({ type: 'drop', delay: 0.15 + Math.random() * 0.15, x: x + spread * 0.8, y, vx: spread * 2.5 + (Math.random() - 0.5) * 1.5,
+        vy: (7 + Math.random() * 7) * k * (1 - Math.abs(spread) * 0.45), size: 0.06 + Math.random() * 0.1,
         life: 1.6 + Math.random() * 1.0, max: 2.6, color: [220, 240, 255] });
     }
     // Белая пена и водяная пыль над столбом
     for (let i = 0; i < 24; i++) {
-      this.spawn({ type: 'smoke', x: x + (Math.random() - 0.5) * 1.6, y: y + Math.random() * 3 * k, vx: (Math.random() - 0.5) * 1.2,
+      this.spawn({ type: 'smoke', delay: 0.2, x: x + (Math.random() - 0.5) * 1.6, y: y + Math.random() * 3 * k, vx: (Math.random() - 0.5) * 1.2,
         vy: 1 + Math.random() * 3 * k, g: 0.4, size: 0.35 + Math.random() * 0.5, life: 1.4 + Math.random(), max: 2.4, color: [235, 242, 248] });
     }
   },
@@ -483,8 +538,19 @@ const Particles = {
     return true;
   },
   update(dt) {
+    const t = Physics.time;
+    if (this.rings.length && t - this.rings[0].t0 > this.RING_LIFE) this.rings = this.rings.filter(r => t - r.t0 <= this.RING_LIFE);
+    let flecks = 0;
     for (const p of this.list) {
+      if (p.delay > 0) { p.delay -= dt; continue; } // ещё не появилась: не движется, не стареет, не рисуется
       if (p.type === 'splinter' && this.updateSplinter(p, dt)) continue;
+      if (p.type === 'foam' || p.type === 'dome') {
+        // Пена держится на поверхности и сносится ветром; купол стоит на месте
+        p.age = (p.age || 0) + dt;
+        if (p.type === 'foam') { p.x += (CFG.weather.wind || 0) * 0.15 * dt; p.y = Physics.waterY(p.x); }
+        p.life -= dt;
+        continue;
+      }
       p.vy += p.g * dt;
       if (p.type === 'smoke') {
         const k = Math.min(1, p.drag * dt), t = Physics.time;
@@ -506,7 +572,10 @@ const Particles = {
       }
       p.x += p.vx * dt; p.y += p.vy * dt;
       p.life -= dt;
-      if (p.type === 'drop' && p.vy < 0 && p.y < Physics.waterY(p.x)) p.life = 0;
+      if (p.type === 'drop' && p.vy < 0 && p.y < Physics.waterY(p.x)) {
+        p.life = 0;
+        if (p.size > 0.08 && flecks < 6 && p.y > Physics.waterY(p.x) - 0.3) { flecks++; this.fleck(p.x); }
+      }
     }
     this.list = this.list.filter(p => p.life > 0);
   },

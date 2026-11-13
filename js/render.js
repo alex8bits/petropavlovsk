@@ -774,7 +774,9 @@ const Render = {
   // Вода — только рисунок поверх Physics.waterY (физика, плавучесть и баланс не зависят): толща темнеет вглубь,
   // склоны к солнцу (справа) светлее, обратные темнее, пена пятнами на гребнях плывёт с главной волной,
   // под солнцем мерцают блики, по кромке — рябь до 4 см. Отрезок поверхности a..b; bottom(path) замыкает полигон снизу от b к a
-  waterRipple(x, t) { return 0.022 * Math.sin(x * 9.1 - t * 5.3) + 0.014 * Math.sin(x * 15.7 + t * 7.1); },
+  waterRipple(x, t) {
+    return 0.022 * Math.sin(x * 9.1 - t * 5.3) + 0.014 * Math.sin(x * 15.7 + t * 7.1) + (Particles.rings.length ? Particles.ringHeight(x, t) : 0);
+  },
   drawWaterSpan(a, b, bottom) {
     if (b - a < 0.05) return;
     const ctx = this.ctx, s = this.s, W = CFG.water, L = W.level, t = Physics.time, fog = CFG.weather.fog || 0;
@@ -842,11 +844,14 @@ const Render = {
     // Пена: пятна шума, плывут с главной волной, гуще на гребнях; 4 ступени толщины — 4 обводки
     const foam = [null, new Path2D(), new Path2D(), new Path2D(), new Path2D()], bubbles = new Path2D();
     const tb = Math.floor(t * 2), rb = Math.max(0.8, 0.025 * s);
+    const rings = Particles.rings.length > 0;
     for (let i = 0; i < n - 1; i++) {
       const x = xs[i], c = (Physics.waterY(x) - L) / 0.3;
-      if (c <= 0) continue;
+      // Гребни кругов от падений тоже в пене
+      const rh = rings ? Particles.ringHeight(x, t) : 0;
+      if (c <= 0 && rh <= 0.02) continue;
       const nz = this.vnoise((x - 1.6 * t) * 1.8, t * 0.25, 1 << 20, 5);
-      const d = clamp(c * 2, 0, 1) * clamp((nz - 0.3) * 2.5, 0, 1);
+      const d = Math.max(clamp(c * 2, 0, 1) * clamp((nz - 0.3) * 2.5, 0, 1), clamp((rh - 0.02) / 0.05, 0, 0.9));
       if (d <= 0.02) continue;
       const q = Math.ceil(d * 4);
       foam[q].moveTo(PX[i], this.Y(ys[i] - 0.01));
@@ -1112,10 +1117,47 @@ const Render = {
     const ctx = this.ctx, s = this.s;
     for (const p of Particles.list) {
       // 'pour' (вода, затекающая в трюм) рисуется под слоем моря: ниже поверхности её не видно
-      const isFront = p.type === 'smoke' || p.type === 'drop' || p.type === 'flame' || p.type === 'ember' || (p.type === 'splinter' && p.float);
+      if (p.delay > 0) continue;
+      const isFront = p.type === 'smoke' || p.type === 'drop' || p.type === 'flame' || p.type === 'ember' || p.type === 'foam' || p.type === 'dome' || (p.type === 'splinter' && p.float);
       if (isFront !== front) continue;
       const a = Math.max(0, p.life / p.max);
-      if (p.type === 'flame') {
+      if (p.type === 'drop') {
+        // Капля — штрих вдоль скорости (≈ 25 мс пути), к концу жизни прозрачнее
+        const x = this.X(p.x), y = this.Y(p.y), w = Math.max(1, p.size * s * 0.8);
+        let dx = p.vx * 0.025 * s, dy = -p.vy * 0.025 * s;
+        const L = Math.hypot(dx, dy);
+        if (L < w) { dx = 0; dy = 0.01; }
+        ctx.strokeStyle = this.rgb(p.color, 1, Math.min(0.9, a * 1.5));
+        ctx.lineWidth = w; ctx.lineCap = 'round';
+        ctx.beginPath(); ctx.moveTo(x - dx, y - dy); ctx.lineTo(x, y); ctx.stroke();
+        ctx.lineCap = 'butt';
+      } else if (p.type === 'foam') {
+        // Пенное пятно лежит на кромке воды (с кругами и рябью): полоса по поверхности растёт и тает,
+        // по краям тоньше; у штриха от капли — короче и быстрее
+        const age = p.age || 0, r = p.grow - (p.grow - p.size) * Math.exp(-age / (p.fleck ? 0.15 : 0.6)), t = Physics.time;
+        const th = (p.fleck ? 0.04 : Math.min(0.16, 0.07 + r * 0.1)) * s;
+        ctx.fillStyle = `rgba(242, 250, 255, ${(Math.min(1, a * 1.8) * (p.fleck ? 0.7 : 0.92)).toFixed(3)})`;
+        ctx.beginPath();
+        const N = Math.max(4, Math.ceil(r / 0.05)), top = [], bot = [];
+        for (let i = 0; i <= N; i++) {
+          const u = -1 + 2 * i / N, x = p.x + u * r, y = this.Y(Physics.waterY(x) + this.waterRipple(x, t));
+          const w = th * Math.sqrt(1 - u * u) * (p.fleck ? 1 : 0.7 + 0.6 * this.hash2(i, p.size * 1000 | 0, 3));
+          top.push(this.X(x), y - w * 0.6); bot.push(this.X(x), y + w * 0.4);
+        }
+        ctx.moveTo(top[0], top[1]);
+        for (let i = 2; i < top.length; i += 2) ctx.lineTo(top[i], top[i + 1]);
+        for (let i = bot.length - 2; i >= 0; i -= 2) ctx.lineTo(bot[i], bot[i + 1]);
+        ctx.fill();
+      } else if (p.type === 'dome') {
+        // Купол вспученной воды над подводным взрывом: растёт и тает за доли секунды
+        const k = 1 - a, r = p.size * (0.4 + 0.8 * Math.sqrt(k));
+        const x = this.X(p.x), y = this.Y(p.y), g = ctx.createRadialGradient(x, y, 0, x, y, r * s);
+        g.addColorStop(0, `rgba(245, 250, 252, ${(0.95 * a).toFixed(3)})`);
+        g.addColorStop(0.75, `rgba(150, 195, 215, ${(0.85 * a).toFixed(3)})`);
+        g.addColorStop(1, 'rgba(120, 175, 200, 0)');
+        ctx.fillStyle = g;
+        ctx.beginPath(); ctx.ellipse(x, y, r * s, r * 0.8 * s, 0, Math.PI, 0); ctx.fill();
+      } else if (p.type === 'flame') {
         // Язык пламени: заготовка из flameSet, мерцает, клонится по скорости (ветру), к концу жизни мельчает и тает
         const k = p.size * (0.55 + 0.45 * a) * (0.85 + 0.15 * Math.sin(Physics.time * 23 + p.ph)), w = 2.2 * k * s, h = 3.6 * k * s;
         ctx.save();
