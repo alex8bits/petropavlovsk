@@ -826,6 +826,7 @@ const Render = {
 
     ctx.save();
     ctx.clip(body);
+    this.drawWaterDepth(a, b, t, fog);
     // Полоса под поверхностью от o0 до o1 м вглубь; цвет — горизонтальный градиент по склону
     const band = (o0, o1) => {
       const p = new Path2D();
@@ -898,6 +899,97 @@ const Render = {
     ctx.moveTo(PX[0], this.Y(ys[0]));
     for (let i = 1; i < n; i++) ctx.lineTo(PX[i], this.Y(ys[i]));
     ctx.stroke();
+  },
+
+  // ---------- Толща воды (только рисунок) ----------
+  // Каустики — две заготовки-ленты (CAUS_LEN м, периодичны по x), считаются один раз; светлая сеть тает вглубь
+  CAUS_LEN: 12, CAUS_PPM: 40, CAUS_H: 1.8, caustics: null,
+  buildCaustics(seed) {
+    const P = this.CAUS_PPM, TW = this.CAUS_LEN * P, TH = Math.round(this.CAUS_H * P);
+    const cv = document.createElement('canvas'); cv.width = TW; cv.height = TH;
+    const g = cv.getContext('2d'), im = g.createImageData(TW, TH), D = im.data;
+    for (let py = 0; py < TH; py++) {
+      const depth = py / P, fade = Math.exp(-depth / 0.6) * Math.min(1, depth / 0.08);
+      for (let px = 0; px < TW; px++) {
+        const x = px / P;
+        // Хребты шума: 1 − |2n − 1| в высокой степени — тонкие яркие нити
+        const n = this.fbm(x * 14 / this.CAUS_LEN, depth / 0.5, 14, seed, 3); // 14 клеток на ленту — без шва
+        const c = Math.pow(1 - Math.abs(2 * n - 1), 7) * fade;
+        const k = (py * TW + px) * 4;
+        D[k] = 210; D[k + 1] = 245; D[k + 2] = 255; D[k + 3] = Math.min(255, c * 330);
+      }
+    }
+    g.putImageData(im, 0, 0);
+    return cv;
+  },
+  // Дно: камни и водоросли на дне и подводном склоне, раскладка — от id уровня
+  seabedItems(id) {
+    if (this.seabed && this.seabed.id === id) return this.seabed.items;
+    let seed = 0;
+    for (const ch of id) seed = Math.imul(seed, 31) + ch.charCodeAt(0) | 0;
+    const items = [];
+    for (let x = -1, i = 0; x < CFG.world.width + 1; i++) {
+      const h = (j) => this.hash2(i, j, seed & 0xffff);
+      x += 0.5 + h(1) * 1.4;
+      const kind = h(2) < 0.45 ? 'rock' : 'weed';
+      items.push({ x, kind, size: kind === 'rock' ? 0.15 + h(3) * 0.35 : 0.4 + h(3) * 0.9, n: 2 + (h(4) * 3 | 0), ph: h(5) * 6.28 });
+    }
+    this.seabed = { id, items };
+    return items;
+  },
+  drawWaterDepth(a, b, t, fog) {
+    const ctx = this.ctx, s = this.s, L = CFG.water.level;
+    // Дно (видно сквозь воду — тёмное и синеватое)
+    const items = this.seabedItems((Game.level && Game.level.id) || 'menu');
+    for (const it of items) {
+      if (it.x < a || it.x > b) continue;
+      const gy = this.groundY(it.x);
+      if (gy > Physics.waterY(it.x) - 0.6) continue;
+      const x = this.X(it.x), y = this.Y(gy);
+      if (it.kind === 'rock') {
+        ctx.fillStyle = 'rgba(18, 40, 56, 0.55)';
+        ctx.beginPath(); ctx.ellipse(x, y, it.size * 1.3 * s, it.size * 0.8 * s, 0, Math.PI, 0); ctx.fill();
+        ctx.fillStyle = 'rgba(70, 120, 140, 0.25)'; // блик сверху
+        ctx.beginPath(); ctx.ellipse(x + 0.15 * it.size * s, y - 0.45 * it.size * s, it.size * 0.6 * s, it.size * 0.25 * s, 0, 0, Math.PI * 2); ctx.fill();
+      } else {
+        ctx.strokeStyle = 'rgba(24, 66, 58, 0.55)';
+        ctx.lineWidth = Math.max(1, 0.05 * s); ctx.lineCap = 'round';
+        for (let k = 0; k < it.n; k++) {
+          const hgt = it.size * (0.6 + 0.4 * ((k * 0.37 + it.ph) % 1)), sway = Math.sin(t * 0.9 + it.ph + k) * 0.25 * hgt;
+          const bx = x + (k - it.n / 2) * 0.06 * s;
+          ctx.beginPath(); ctx.moveTo(bx, y);
+          ctx.quadraticCurveTo(bx + sway * 0.3 * s, y - hgt * 0.6 * s, bx + sway * s, y - hgt * s);
+          ctx.stroke();
+        }
+        ctx.lineCap = 'butt';
+      }
+    }
+    if (fog >= 1) return;
+    // Косые лучи от солнца (справа сверху): бледные клинья, медленно гуляют и мерцают
+    const k = 1 - fog;
+    for (let i = 0; i < 6; i++) {
+      const x0 = 14 + i * 6.3 + Math.sin(t * 0.15 + i * 1.7) * 1.2, w0 = 0.5 + 0.4 * Math.sin(i * 2.3 + 1), len = 4.5;
+      if (x0 + w0 < a || x0 - len * 0.45 > b) continue;
+      const al = (0.07 + 0.03 * Math.sin(t * 0.6 + i * 2.1)) * k, top = L + 0.5, bot = L - len;
+      const g = ctx.createLinearGradient(0, this.Y(top), 0, this.Y(bot));
+      g.addColorStop(0, `rgba(215, 240, 250, ${al.toFixed(3)})`); g.addColorStop(1, 'rgba(215, 240, 250, 0)');
+      ctx.fillStyle = g;
+      ctx.beginPath();
+      ctx.moveTo(this.X(x0 - w0), this.Y(top)); ctx.lineTo(this.X(x0 + w0), this.Y(top));
+      ctx.lineTo(this.X(x0 + w0 * 2.2 - len * 0.45), this.Y(bot)); ctx.lineTo(this.X(x0 - w0 * 2.2 - len * 0.45), this.Y(bot));
+      ctx.closePath(); ctx.fill();
+    }
+    // Каустики: две ленты плывут навстречу друг другу, складываются светом
+    if (!this.caustics) this.caustics = [this.buildCaustics(41), this.buildCaustics(97)];
+    const Lc = this.CAUS_LEN, H = this.CAUS_H;
+    ctx.globalCompositeOperation = 'lighter';
+    ctx.globalAlpha = 0.2 * k;
+    [[this.caustics[0], 0.18], [this.caustics[1], -0.12]].forEach(([img, sp], j) => {
+      const off = ((t * sp + j * 5) % Lc + Lc) % Lc, y0 = L + 0.25 + 0.05 * Math.sin(t * 0.7 + j);
+      for (let x = Math.floor((a - off) / Lc) * Lc + off; x < b; x += Lc) ctx.drawImage(img, this.X(x), this.Y(y0), Lc * s, H * s);
+    });
+    ctx.globalAlpha = 1;
+    ctx.globalCompositeOperation = 'source-over';
   },
 
   // Вода при заданном профиле берега: полигон между волной и рельефом на каждом «мокром» отрезке
