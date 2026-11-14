@@ -365,6 +365,7 @@ const Screens = {
         </div>
         <div class="row">
           ${next ? `<button class="primary" data-act="briefing" data-id="${esc(next.id)}">Бой ${next.n}: ${esc(next.title)}</button>` : ''}
+          ${done ? '<button data-act="epilogue">Эпилог</button>' : ''}
           <button data-act="workshop">Мастерская</button>
           <button data-act="menu">В меню</button>
         </div>
@@ -394,7 +395,7 @@ const Screens = {
       <div class="panel wide">
         <p class="sub">Глава ${level.chapter} · бой ${level.n} · ${esc(level.date || '')}</p>
         <h2>${esc(level.title)}</h2>
-        ${level.history ? `<p class="history">${esc(level.history)}</p>` : ''}
+        ${level.history ? `<div class="history">${[].concat(level.history).map(p => `<p>${esc(p)}</p>`).join('')}</div>` : ''}
         ${level.briefing ? `<p>${esc(level.briefing)}</p>` : ''}
         <dl>
           ${harbour
@@ -492,6 +493,20 @@ const Screens = {
       </div>`;
   },
 
+  epilogue() {
+    const E = Levels.epilogue;
+    return `
+      <div class="panel wide epilogue">
+        <p class="sub">Петропавловский Порт · 1854–1855</p>
+        <h2>${esc(E.title)}</h2>
+        <div class="history">${E.paragraphs.map(p => `<p>${esc(p)}</p>`).join('')}</div>
+        <div class="row">
+          <button class="primary" data-act="map">На карту</button>
+          <button data-act="menu">В меню</button>
+        </div>
+      </div>`;
+  },
+
   // unlocked — бой, который открылся этой победой (или null); missing — сколько звёзд не хватает до главы
   results({ level, res, record, reward, unlocked, finished }) {
     const next = Levels.next(level);
@@ -526,7 +541,8 @@ const Screens = {
         ${record.won ? `<p class="note">Звёзды за все попытки:${starsHtml(record.stars, 'one')}</p>` : ''}
         <div class="row">
           ${canNext ? `<button class="primary" data-act="briefing" data-id="${esc(next.id)}">Следующий бой</button>` : ''}
-          <button class="${canNext ? '' : 'primary'}" data-act="restart">Ещё раз</button>
+          ${finished ? '<button class="primary" data-act="epilogue">Эпилог</button>' : ''}
+          <button class="${canNext || finished ? '' : 'primary'}" data-act="restart">Ещё раз</button>
           <button data-act="workshop" data-id="${esc((canNext ? next : level).id)}">Мастерская</button>
           <button data-act="map">На карту</button>
         </div>

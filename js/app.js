@@ -59,6 +59,7 @@ const App = {
       case 'resume': return this.resume();
       case 'restart': return this.startBattle(Game.level, true);
       case 'quit': Game.stop(); return this.show('map');
+      case 'epilogue': Game.stop(); return this.show('epilogue');
     }
   },
 
@@ -115,7 +116,7 @@ window.addEventListener('keydown', e => {
     if (App.screen === 'battle') App.pause();
     else if (App.screen === 'pause') App.resume();
     else if (App.screen === 'workshop' && App.params.section) App.act('wsSection', {}); // из раздела — к списку разделов
-    else if (App.screen === 'briefing' || App.screen === 'workshop') App.show('map');
+    else if (App.screen === 'briefing' || App.screen === 'workshop' || App.screen === 'epilogue') App.show('map');
     else if (App.screen === 'settings') App.act('back');
     return;
   }

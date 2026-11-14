@@ -127,7 +127,11 @@ ul.conds { list-style: none; padding: 0; margin: 12px 0; }
 ul.conds li { margin: 4px 0; }
 
 /* Брифинг */
-.history { color: var(--muted); font-style: italic; border-left: 2px solid var(--powder); padding-left: 12px; }
+.history { color: var(--muted); font-style: italic; border-left: 2px solid var(--powder); padding-left: 12px; margin: 12px 0; }
+.history p { margin: 0 0 8px; }
+.history p:last-child { margin-bottom: 0; }
+.panel.epilogue { width: min(640px, 100%); }
+.epilogue .history { font-style: normal; color: inherit; }
 ul.fleet { list-style: none; padding: 0; margin: 0; }
 ul.fleet li { margin: 2px 0; }
 ul.fleet small { color: var(--muted); }
