@@ -450,7 +450,7 @@ const Screens = {
     const S = Settings.data;
     const toggle = (key, label, hint) => `
       <label class="toggle"><span><b>${label}</b><small>${hint}</small></span>
-        <button class="switch${S[key] ? ' on' : ''}" data-act="toggle" data-key="${key}" aria-pressed="${S[key]}">${S[key] ? 'вкл' : 'выкл'}</button>
+        <button class="switch${S[key] ? ' on' : ''}" data-act="toggle" data-key="${key}" aria-pressed="${S[key]}"><span class="t">${S[key] ? 'вкл' : 'выкл'}</span></button>
       </label>`;
     return `
       <div class="panel wide settings">
