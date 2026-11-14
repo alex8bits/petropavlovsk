@@ -17,7 +17,7 @@ Levels.add({
   },
 
   fleet: [
-    { t: 1, type: 'steamer', stopX: 28, name: 'Пароход', speedMul: 1.45, hpMul: 1.4, leaveAt: 75 },
+    { t: 1, type: 'steamer', stopX: 28, name: 'Virago', battleFlag: 'usa', speedMul: 1.45, hpMul: 1.4, leaveAt: 75 }, // на разведке «прикрылся флагом Соединенных Штатов» (vlms.ru); в других боях — британский
   ],
 
   tutorial: [
