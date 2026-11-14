@@ -132,6 +132,10 @@ const Game = {
     if (ud.kind === 'brick' && ud.tag === 'mast') { key = ud.mast; chance = CFG.ships.mastHitChance; }
     else if (ud.kind === 'shipGun') { key = ud; chance = CFG.ships.gunHitChance; }
     else if (ud.kind === 'fortGun') { key = ud; chance = CFG.fortGuns.hitChance; }
+    else if (ud.kind === 'wheel') {
+      if (ball.holdShip === ud.ship) return true; // ядро в трюме своё колесо не задевает (круг колеса перекрывает трюм)
+      key = ud; chance = CFG.ships.wheelHitChance;
+    }
     else return false;
     if (!ball.rolls) ball.rolls = new Map();
     let pass = ball.rolls.get(key);
