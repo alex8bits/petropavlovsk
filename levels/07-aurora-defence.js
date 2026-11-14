@@ -21,7 +21,7 @@ Levels.add({
   fleet: [
     { t: 0,  type: 'sloop',   x0: 46, stopX: 36, name: 'Obligado', flag: 'france' },
     { t: 4,  type: 'sloop',   x0: 48, stopX: 32, name: 'Eurydice', flag: 'france', hpMul: 1.3 },
-    { t: 12, type: 'steamer', stopX: 34, name: 'Virago' },
+    { t: 12, type: 'steamer', stopX: 34, name: 'Virago', battleFlag: 'usa' },
     { t: 24, type: 'frigate', stopX: 38, name: 'Forte', flag: 'france' },
   ],
 

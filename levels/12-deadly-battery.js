@@ -26,7 +26,7 @@ Levels.add({
   },
 
   fleet: [
-    { t: 1,  type: 'steamer', stopX: 32, name: 'Virago' },
+    { t: 1,  type: 'steamer', stopX: 32, name: 'Virago', battleFlag: 'usa' },
     { t: 6,  type: 'flagship', stopX: 28, name: 'President' },
     { t: 20, type: 'frigate', stopX: 34, name: 'Forte', flag: 'france', hpMul: 1.2 },
     { t: 40, type: 'sloop',   stopX: 37, name: 'Obligado', flag: 'france' },

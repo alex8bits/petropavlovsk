@@ -575,7 +575,7 @@ const Render = {
     if (top && top.alive) {
       const k = sh.T.scale, ang = top.body.getAngle();
       const tp = top.body.getWorldPoint(V(top.w / 2, top.h / 2));
-      const fw = sh.flag === 'uk' ? 1.1 : 0.85; // Юнион Джек 1:2, триколор и Андреевский 2:3
+      const fw = sh.flag === 'uk' ? 1.1 : sh.flag === 'usa' ? 1.05 : 0.85; // Юнион Джек 1:2, США 10:19, триколор и Андреевский 2:3
       Flags.draw(this, sh.flag, tp.x, tp.y, ang, fw * k, 0.55 * k, sh.hull.getPosition().x);
     }
 

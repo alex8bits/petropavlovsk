@@ -9,6 +9,8 @@
 //    над береговой батареей.
 //  • Франция — «Flag of France (1794–1815, 1830–1958).svg»: триколор образца Второй империи,
 //    вертикальные синяя, белая и красная полосы равной ширины, пропорции 2:3.
+//  • США — флаг 31 звезды (1851–1858): 13 красно-белых полос, синий крыж высотой в 7 полос,
+//    звёзды рядами 6-6-7-6-6, пропорции 10:19 (тогда не были узаконены). Под ним в бою идёт Virago.
 // Каждый флаг один раз рисуется в отдельный холст, а в игре выводится полосками с волной.
 
 const Flags = {
@@ -45,6 +47,29 @@ const Flags = {
       const diag = new Path2D('M0,0 L30,20 M0,20 L30,0');
       ctx.lineWidth = 4; ctx.stroke(diag);
       ctx.strokeStyle = '#0039A6'; ctx.lineWidth = 3; ctx.stroke(diag);
+    });
+    this.images.usa = this.make(1140, 600, ctx => {
+      ctx.scale(6, 6); // 190 × 100 (10:19): 13 полос, крыж — 7 полос в высоту, 0,4 длины
+      const st = 100 / 13;
+      ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, 190, 100);
+      ctx.fillStyle = '#B22234';
+      for (let i = 0; i < 13; i += 2) ctx.fillRect(0, i * st, 190, st);
+      const cw = 76, ch = 7 * st;
+      ctx.fillStyle = '#3C3B6E'; ctx.fillRect(0, 0, cw, ch);
+      ctx.fillStyle = '#fff';
+      const rows = [6, 6, 7, 6, 6]; // 31 звезда (1851–1858)
+      rows.forEach((n, r) => {
+        const y = ch * (r + 0.5) / rows.length;
+        for (let i = 0; i < n; i++) {
+          const x = cw * (i + 0.5) / n, R = 2.6;
+          ctx.beginPath();
+          for (let k = 0; k < 10; k++) {
+            const a = -Math.PI / 2 + k * Math.PI / 5, rr = k % 2 ? R * 0.382 : R;
+            ctx.lineTo(x + rr * Math.cos(a), y + rr * Math.sin(a));
+          }
+          ctx.fill();
+        }
+      });
     });
     this.images.france =this.make(900, 600, ctx => {
       ctx.scale(100, 100); // viewBox 0 0 9 6
