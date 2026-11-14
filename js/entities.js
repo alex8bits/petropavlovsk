@@ -343,7 +343,7 @@ const Entities = {
     if (B.shard) body.setAngularVelocity((Math.random() - 0.5) * 30);
     body.setLinearVelocity(V(vx, vy));
     // heat — накал калёного ядра (1 — из печи, 0 — остыло; у остальных всегда 0)
-    const ball = { kind: 'ball', type: typeKey, B, owner, body, hits: 0, age: 0, inWater: false, alive: true, heat: B.ignite ? 1 : 0,
+    const ball = { kind: 'ball', type: typeKey, B, owner, body, hits: 0, age: 0, inWater: false, alive: true, heat: B.ignite ? 1 : 0, born: Game.time || 0,
       fuse: !!B.explosive }; // fuse — бомба ещё может взорваться; fuseTimer — подожжена ударом
     body.setUserData(ball);
     return ball;

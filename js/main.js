@@ -158,9 +158,10 @@ const Game = {
   // Ядро лежит в трюме корабля — с другими кораблями (корпус, доски, пушки, колесо) не сталкивается:
   // они в глубине сцены на других линиях (как корабли друг с другом)
   heldElsewhere(ball, ud, target) {
+    const s = this.shipOf(ud) || (target && target.ship) || (ud && ud.ship);
+    if (this.wreckPass(ball, s)) return true; // погибший корабль — новые ядра его не задевают
     const h = ball.holdShip;
     if (!h) return false;
-    const s = this.shipOf(ud) || (target && target.ship) || (ud && ud.ship);
     return !!s && s !== h;
   },
 
@@ -253,7 +254,7 @@ const Game = {
     const X = CFG.blast, R = X.radius, bp = ball.body.getPosition(), x = bp.x, y = bp.y;
     const mass = ball.body.getMass();
     // Под водой (не в трюме): осколки медленнее (вода тормозит) и столб брызг
-    const surf = Physics.waterY(x), under = y < surf && !this.insideHull({ x, y });
+    const surf = Physics.waterY(x), under = y < surf && !this.insideHull({ x, y }, ball);
     ball.alive = false; ball.fuse = false;
     Physics.world.destroyBody(ball.body);
     this.shards(ball, x, y, mass, under);
@@ -634,6 +635,13 @@ const Game = {
     ship.alive = false;
     ship.hp = 0;
     ship.deadTime = 0;
+    ship.deadAt = this.time;
+    // Разбитый корпус даёт течь в днище — её уже не заделают (людей у борта нет)
+    const n = CFG.flood.wreck.holes, bw = ship.halfWidthAt(-ship.hh);
+    for (let k = 0; k < n; k++) {
+      const lx = n > 1 ? bw * 0.7 * (2 * k / (n - 1) - 1) : 0;
+      ship.leaks.push({ x: lx, y: -ship.hh + 0.05, left: Infinity, flow: 0, mul: CFG.flood.wreck.flowMul, wreck: true });
+    }
     if (ship.ally) {
       if (ship.key && !this.keyLost) this.keyLost = ship;
     } else {
@@ -989,8 +997,7 @@ const Game = {
       if (s.removed) continue;
       let mul = 1;
       if (!s.alive) {
-        s.deadTime += dt;
-        mul = Math.max(0.15, 1 - s.deadTime * 0.25);
+        s.deadTime += dt; // тонет от воды в трюме (течь в днище — killShip), плавучесть не урезается
       } else {
         mul = 0.85 + 0.15 * (s.hp / s.maxHp); // пробоины — корабль садится ниже
       }
@@ -1019,7 +1026,8 @@ const Game = {
         else if (this.state === 'play') this.escaped++;
         this.removeShip(s);
       }
-      if (!s.alive && (s.deadTime > 14 || s.hull.getPosition().y < CFG.water.seabedY + 0.5 && s.deadTime > 6)) {
+      // Убираем, когда лёг на дно (тонет ~25–30 с); 45 с — на случай, если сел на склон
+      if (!s.alive && (s.deadTime > 45 || s.hull.getPosition().y < CFG.water.seabedY + 1.2 && s.deadTime > 6)) {
         this.removeShip(s);
       }
     }
@@ -1045,7 +1053,7 @@ const Game = {
       const surf = Physics.waterY(p.x);
       // Ядро в трюме корабля — сухое и остаётся там (утяжеляет корабль)
       // Трюм «свой» держится, пока ядро в нём: проходящий корабль, перекрывший этот, его не перехватывает
-      const inHold = (b.holdShip && !b.holdShip.removed && this.inHullOf(b.holdShip, p)) ? b.holdShip : this.insideHull(p);
+      const inHold = (b.holdShip && !b.holdShip.removed && this.inHullOf(b.holdShip, p)) ? b.holdShip : this.insideHull(p, b);
       b.holdShip = inHold;
       const inWater = !inHold && p.y < surf;
       if (inWater && !b.inWater) {
@@ -1206,24 +1214,27 @@ const Game = {
     // Пробоины: каждая льёт, пока под водой, по напору — от моря до пробоины или до воды в трюме, если та выше.
     // Команда заделывает по одной (сначала ту, что льёт сильнее; × доля команды) и, пока льёт хоть одна, не откачивает
     let flowing = false;
-    const hands = s.menMax ? s.crew : 0; // без людей (учебный щит) пробоины не заделывают и воду не откачивают
-    if (s.alive && s.leaks.length) {
+    // без людей (учебный щит) и на погибшем корабле пробоины не заделывают и воду не откачивают
+    const hands = s.alive && s.menMax ? s.crew : 0;
+    if (s.leaks.length) {
       const L = F.leak;
       let inner = -Infinity; // уровень воды в трюме (с прошлого шага)
       if (s.waterPoly) for (const v of s.waterPoly) inner = Math.max(inner, v.y);
       for (const h of s.leaks) {
         const w = hull.getWorldPoint(V(h.x, h.y));
         const head = Physics.waterY(w.x) - Math.max(w.y, inner);
-        h.flow = head > 0 ? s.holdArea * L.inflow * Math.min(L.maxMul, Math.sqrt(head / L.refDepth)) : 0;
+        h.flow = head > 0 ? s.holdArea * L.inflow * (h.mul || 1) * Math.min(L.maxMul, Math.sqrt(head / L.refDepth)) : 0;
         s.water += h.flow * dt;
         if (h.flow > 0) flowing = true;
       }
-      let cur = s.leaks[0];
-      for (const h of s.leaks) if (h.flow > cur.flow) cur = h;
-      cur.left -= dt * hands;
-      s.leaks = s.leaks.filter(h => h.left > 0);
+      if (hands > 0) {
+        let cur = s.leaks[0];
+        for (const h of s.leaks) if (h.flow > cur.flow) cur = h;
+        cur.left -= dt * hands;
+        s.leaks = s.leaks.filter(h => h.left > 0);
+      }
     }
-    if (s.alive && !flowing) s.water -= s.holdArea * F.pumpFraction * hands * dt; // откачивает оставшаяся команда
+    if (hands > 0 && !flowing) s.water -= s.holdArea * F.pumpFraction * hands * dt; // откачивает оставшаяся команда
     s.water = Math.max(0, Math.min(s.holdArea, s.water));
 
     const poly = s.hold.map(v => hull.getWorldPoint(V(v.x, v.y)));
@@ -1238,11 +1249,17 @@ const Game = {
   },
 
   // Корабль, в трюме (внутри корпуса) которого находится точка, или null
-  insideHull(p) {
+  // ball — для ядра: погибший корабль, которого ядро не видит (wreckPass), не в счёт
+  insideHull(p, ball = null) {
     for (const s of this.ships) {
-      if (!s.removed && this.inHullOf(s, p)) return s;
+      if (!s.removed && !(ball && this.wreckPass(ball, s)) && this.inHullOf(s, p)) return s;
     }
     return null;
+  },
+
+  // Ядро, выпущенное после гибели корабля, проходит сквозь его обломки (корпус, доски, пушки, колесо)
+  wreckPass(ball, s) {
+    return !!s && !s.alive && s.deadAt !== undefined && ball.born >= s.deadAt;
   },
 
   inHullOf(s, p) {
