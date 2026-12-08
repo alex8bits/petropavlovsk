@@ -1,0 +1,253 @@
+{
+  "branches": [
+    {
+      "key": "cannon",
+      "name": "Пушка",
+      "note": "Ваше орудие: куда ляжет ядро и как быстро его чинят"
+    },
+    {
+      "key": "powder",
+      "name": "Пороховой склад",
+      "note": "Сколько пороха под рукой и как часто его подвозят"
+    },
+    {
+      "key": "support",
+      "name": "Пушки поддержки",
+      "note": "Автоматические пушки на крепости: без прокачки их нет"
+    },
+    {
+      "key": "fortress",
+      "name": "Крепость",
+      "note": "Кладка и земляной вал перед ней"
+    }
+  ],
+  "upgradeStars": [
+    0,
+    0,
+    0,
+    4,
+    9,
+    15
+  ],
+  "upgrades": [
+    {
+      "key": "accuracy",
+      "branch": "cannon",
+      "name": "Точность",
+      "maxLevel": 5,
+      "prices": [
+        80,
+        140,
+        220,
+        320,
+        450
+      ],
+      "hint": "Разброс угла и скорости ядра. Совсем точной пушка не станет: ядро круглое",
+      "value": {
+        "$fn": "upgrade/accuracy/value",
+        "src": "l => `±${fmtNum(lerp(2.5, 1.0, l, 5), 2)}° и ±${fmtNum(lerp(6, 2.5, l, 5), 1)}%`"
+      },
+      "apply": {
+        "$fn": "upgrade/accuracy/apply",
+        "src": "apply(cfg, l) { cfg.playerCannon.spread = lerp(2.5, 1.0, l, 5); cfg.playerCannon.speedSpread = lerp(0.06, 0.025, l, 5); }"
+      }
+    },
+    {
+      "key": "repair",
+      "branch": "cannon",
+      "name": "Ремонт",
+      "maxLevel": 5,
+      "prices": [
+        50,
+        90,
+        140,
+        200,
+        280
+      ],
+      "hint": "Сколько расчёт чинит разбитую пушку",
+      "value": {
+        "$fn": "upgrade/repair/value",
+        "src": "l => `${fmtNum(lerp(12, 8, l, 5))} с`"
+      },
+      "apply": {
+        "$fn": "upgrade/repair/apply",
+        "src": "apply(cfg, l) { cfg.playerCannon.repairTime = lerp(12, 8, l, 5); }"
+      }
+    },
+    {
+      "key": "capacity",
+      "branch": "powder",
+      "name": "Вместимость",
+      "maxLevel": 5,
+      "prices": [
+        60,
+        100,
+        150,
+        210,
+        290
+      ],
+      "hint": "Больше склад не вмещает; стартовый запас задаёт бой",
+      "value": {
+        "$fn": "upgrade/capacity/value",
+        "src": "l => `${Math.round(lerp(60, 110, l, 5))} мешков`"
+      },
+      "apply": {
+        "$fn": "upgrade/capacity/apply",
+        "src": "apply(cfg, l) { cfg.powderStore.capacity = Math.round(lerp(60, 110, l, 5)); }"
+      }
+    },
+    {
+      "key": "resupply",
+      "branch": "powder",
+      "name": "Подвоз",
+      "maxLevel": 5,
+      "prices": [
+        70,
+        120,
+        180,
+        260,
+        350
+      ],
+      "hint": "Как часто на батарею подвозят мешок пороха",
+      "value": {
+        "$fn": "upgrade/resupply/value",
+        "src": "l => `мешок за ${fmtNum(lerp(5.5, 3, l, 5))} с`"
+      },
+      "apply": {
+        "$fn": "upgrade/resupply/apply",
+        "src": "apply(cfg, l) { cfg.powderStore.resupplyEvery = lerp(5.5, 3, l, 5); }"
+      }
+    },
+    {
+      "key": "supportCount",
+      "branch": "support",
+      "name": "Количество",
+      "maxLevel": 2,
+      "prices": [
+        150,
+        300
+      ],
+      "hint": "Сколько пушек ставят на крепость (если у батареи хватает мест)",
+      "value": {
+        "$fn": "upgrade/supportCount/value",
+        "src": "l => l ? `${l} ${l === 1 ? 'пушка' : 'пушки'}` : 'нет'"
+      },
+      "apply": {
+        "$fn": "upgrade/supportCount/apply",
+        "src": "apply(cfg, l) { cfg.fortGuns.count = Math.min(cfg.fortGuns.count, l); }"
+      }
+    },
+    {
+      "key": "supportRange",
+      "branch": "support",
+      "name": "Дальность",
+      "maxLevel": 5,
+      "prices": [
+        50,
+        90,
+        140,
+        200,
+        280
+      ],
+      "requires": {
+        "supportCount": 1
+      },
+      "hint": "Дальше этого пушки поддержки не стреляют",
+      "value": {
+        "$fn": "upgrade/supportRange/value",
+        "src": "l => `${fmtNum(lerp(32, 40, l, 5))} м`"
+      },
+      "apply": {
+        "$fn": "upgrade/supportRange/apply",
+        "src": "apply(cfg, l) { cfg.fortGuns.maxRange = lerp(32, 40, l, 5); }"
+      }
+    },
+    {
+      "key": "supportReload",
+      "branch": "support",
+      "name": "Перезарядка",
+      "maxLevel": 5,
+      "prices": [
+        60,
+        110,
+        170,
+        240,
+        330
+      ],
+      "requires": {
+        "supportCount": 1
+      },
+      "hint": "Пауза между выстрелами пушки поддержки",
+      "value": {
+        "$fn": "upgrade/supportReload/value",
+        "src": "l => `${fmtNum(lerp(2.8, 2.0, l, 5), 2)} с`"
+      },
+      "apply": {
+        "$fn": "upgrade/supportReload/apply",
+        "src": "apply(cfg, l) { cfg.fortGuns.reload = lerp(2.8, 2.0, l, 5); }"
+      }
+    },
+    {
+      "key": "masonry",
+      "branch": "fortress",
+      "name": "Прочность кладки",
+      "maxLevel": 5,
+      "prices": [
+        60,
+        110,
+        170,
+        240,
+        330
+      ],
+      "hint": "Какую нагрузку выдерживает раствор между кирпичами",
+      "value": {
+        "$fn": "upgrade/masonry/value",
+        "src": "l => `× ${fmtNum(lerp(1, 2, l, 5))}`"
+      },
+      "apply": {
+        "$fn": "upgrade/masonry/apply",
+        "src": "apply(cfg, l) { const k = lerp(1, 2, l, 5); cfg.brick.jointBreakForce *= k; cfg.brick.jointBreakTorque *= k; }"
+      }
+    },
+    {
+      "key": "rampart",
+      "branch": "fortress",
+      "name": "Земляной вал",
+      "maxLevel": 3,
+      "prices": [
+        120,
+        220,
+        350
+      ],
+      "hint": "Насыпь перед стеной принимает ядра на себя и не рушится",
+      "value": {
+        "$fn": "upgrade/rampart/value",
+        "src": "l => ['нет', 'низкий вал', 'вал повыше', 'высокий вал с фашинами'][l]"
+      },
+      "apply": {
+        "$fn": "upgrade/rampart/apply",
+        "src": "apply(cfg, l) { cfg.rampart.level = l; }"
+      }
+    }
+  ],
+  "ammo": {
+    "bomb": {
+      "price": 15,
+      "max": 12,
+      "chapter": 2,
+      "hint": "Рвётся через полсекунды после удара о корабль или берег: взрыв и осколки бьют корпус, пушки, колесо и команду вокруг. Упавшее в воду мимо корабля не рвётся. Легче чугунного, летит чуть медленнее и заряжается дольше"
+    },
+    "heavy": {
+      "price": 13,
+      "max": 12,
+      "chapter": 3,
+      "hint": "Бьёт сильнее и точнее, но летит медленнее и заряжается дольше"
+    },
+    "hot": {
+      "price": 17,
+      "max": 12,
+      "chapter": 4,
+      "hint": "Поджигает корабль: огонь ест корпус и мачты и губит команду. Полная команда пожар потушит, поредевшая — нет. Попавшее в трюм горит изнутри. Греется в печи — заряжается дольше чугунного"
+    }
+  }
+}

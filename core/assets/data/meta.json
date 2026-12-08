@@ -1,0 +1,12 @@
+{
+  "webCommit": "88f8efe",
+  "webDirty": false,
+  "exportedAt": "2026-12-08T12:48:24.585Z",
+  "files": [
+    "config.json",
+    "batteries.json",
+    "levels.json",
+    "campaign.json",
+    "workshop.json"
+  ]
+}

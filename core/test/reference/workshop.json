@@ -1,0 +1,3822 @@
+{
+ "lerp": [
+  [
+   2.5,
+   1,
+   0,
+   5,
+   2.5
+  ],
+  [
+   2.5,
+   1,
+   1,
+   5,
+   2.2
+  ],
+  [
+   2.5,
+   1,
+   2,
+   5,
+   1.9
+  ],
+  [
+   2.5,
+   1,
+   3,
+   5,
+   1.6
+  ],
+  [
+   2.5,
+   1,
+   4,
+   5,
+   1.3
+  ],
+  [
+   2.5,
+   1,
+   5,
+   5,
+   1
+  ],
+  [
+   0.06,
+   0.025,
+   0,
+   5,
+   0.06
+  ],
+  [
+   0.06,
+   0.025,
+   1,
+   5,
+   0.053
+  ],
+  [
+   0.06,
+   0.025,
+   2,
+   5,
+   0.046
+  ],
+  [
+   0.06,
+   0.025,
+   3,
+   5,
+   0.039
+  ],
+  [
+   0.06,
+   0.025,
+   4,
+   5,
+   0.032
+  ],
+  [
+   0.06,
+   0.025,
+   5,
+   5,
+   0.025
+  ],
+  [
+   6,
+   2.5,
+   0,
+   5,
+   6
+  ],
+  [
+   6,
+   2.5,
+   1,
+   5,
+   5.3
+  ],
+  [
+   6,
+   2.5,
+   2,
+   5,
+   4.6
+  ],
+  [
+   6,
+   2.5,
+   3,
+   5,
+   3.9
+  ],
+  [
+   6,
+   2.5,
+   4,
+   5,
+   3.2
+  ],
+  [
+   6,
+   2.5,
+   5,
+   5,
+   2.5
+  ],
+  [
+   12,
+   8,
+   0,
+   5,
+   12
+  ],
+  [
+   12,
+   8,
+   1,
+   5,
+   11.2
+  ],
+  [
+   12,
+   8,
+   2,
+   5,
+   10.4
+  ],
+  [
+   12,
+   8,
+   3,
+   5,
+   9.6
+  ],
+  [
+   12,
+   8,
+   4,
+   5,
+   8.8
+  ],
+  [
+   12,
+   8,
+   5,
+   5,
+   8
+  ],
+  [
+   60,
+   110,
+   0,
+   5,
+   60
+  ],
+  [
+   60,
+   110,
+   1,
+   5,
+   70
+  ],
+  [
+   60,
+   110,
+   2,
+   5,
+   80
+  ],
+  [
+   60,
+   110,
+   3,
+   5,
+   90
+  ],
+  [
+   60,
+   110,
+   4,
+   5,
+   100
+  ],
+  [
+   60,
+   110,
+   5,
+   5,
+   110
+  ],
+  [
+   5.5,
+   3,
+   0,
+   5,
+   5.5
+  ],
+  [
+   5.5,
+   3,
+   1,
+   5,
+   5
+  ],
+  [
+   5.5,
+   3,
+   2,
+   5,
+   4.5
+  ],
+  [
+   5.5,
+   3,
+   3,
+   5,
+   4
+  ],
+  [
+   5.5,
+   3,
+   4,
+   5,
+   3.5
+  ],
+  [
+   5.5,
+   3,
+   5,
+   5,
+   3
+  ],
+  [
+   32,
+   40,
+   0,
+   5,
+   32
+  ],
+  [
+   32,
+   40,
+   1,
+   5,
+   33.6
+  ],
+  [
+   32,
+   40,
+   2,
+   5,
+   35.2
+  ],
+  [
+   32,
+   40,
+   3,
+   5,
+   36.8
+  ],
+  [
+   32,
+   40,
+   4,
+   5,
+   38.4
+  ],
+  [
+   32,
+   40,
+   5,
+   5,
+   40
+  ],
+  [
+   2.8,
+   2,
+   0,
+   5,
+   2.8
+  ],
+  [
+   2.8,
+   2,
+   1,
+   5,
+   2.6399999999999997
+  ],
+  [
+   2.8,
+   2,
+   2,
+   5,
+   2.48
+  ],
+  [
+   2.8,
+   2,
+   3,
+   5,
+   2.32
+  ],
+  [
+   2.8,
+   2,
+   4,
+   5,
+   2.16
+  ],
+  [
+   2.8,
+   2,
+   5,
+   5,
+   2
+  ],
+  [
+   1,
+   2,
+   0,
+   5,
+   1
+  ],
+  [
+   1,
+   2,
+   1,
+   5,
+   1.2
+  ],
+  [
+   1,
+   2,
+   2,
+   5,
+   1.4
+  ],
+  [
+   1,
+   2,
+   3,
+   5,
+   1.6
+  ],
+  [
+   1,
+   2,
+   4,
+   5,
+   1.8
+  ],
+  [
+   1,
+   2,
+   5,
+   5,
+   2
+  ]
+ ],
+ "values": [
+  {
+   "key": "accuracy",
+   "l": 0,
+   "text": "±2,5° и ±6%"
+  },
+  {
+   "key": "accuracy",
+   "l": 1,
+   "text": "±2,2° и ±5,3%"
+  },
+  {
+   "key": "accuracy",
+   "l": 2,
+   "text": "±1,9° и ±4,6%"
+  },
+  {
+   "key": "accuracy",
+   "l": 3,
+   "text": "±1,6° и ±3,9%"
+  },
+  {
+   "key": "accuracy",
+   "l": 4,
+   "text": "±1,3° и ±3,2%"
+  },
+  {
+   "key": "accuracy",
+   "l": 5,
+   "text": "±1° и ±2,5%"
+  },
+  {
+   "key": "repair",
+   "l": 0,
+   "text": "12 с"
+  },
+  {
+   "key": "repair",
+   "l": 1,
+   "text": "11,2 с"
+  },
+  {
+   "key": "repair",
+   "l": 2,
+   "text": "10,4 с"
+  },
+  {
+   "key": "repair",
+   "l": 3,
+   "text": "9,6 с"
+  },
+  {
+   "key": "repair",
+   "l": 4,
+   "text": "8,8 с"
+  },
+  {
+   "key": "repair",
+   "l": 5,
+   "text": "8 с"
+  },
+  {
+   "key": "capacity",
+   "l": 0,
+   "text": "60 мешков"
+  },
+  {
+   "key": "capacity",
+   "l": 1,
+   "text": "70 мешков"
+  },
+  {
+   "key": "capacity",
+   "l": 2,
+   "text": "80 мешков"
+  },
+  {
+   "key": "capacity",
+   "l": 3,
+   "text": "90 мешков"
+  },
+  {
+   "key": "capacity",
+   "l": 4,
+   "text": "100 мешков"
+  },
+  {
+   "key": "capacity",
+   "l": 5,
+   "text": "110 мешков"
+  },
+  {
+   "key": "resupply",
+   "l": 0,
+   "text": "мешок за 5,5 с"
+  },
+  {
+   "key": "resupply",
+   "l": 1,
+   "text": "мешок за 5 с"
+  },
+  {
+   "key": "resupply",
+   "l": 2,
+   "text": "мешок за 4,5 с"
+  },
+  {
+   "key": "resupply",
+   "l": 3,
+   "text": "мешок за 4 с"
+  },
+  {
+   "key": "resupply",
+   "l": 4,
+   "text": "мешок за 3,5 с"
+  },
+  {
+   "key": "resupply",
+   "l": 5,
+   "text": "мешок за 3 с"
+  },
+  {
+   "key": "supportCount",
+   "l": 0,
+   "text": "нет"
+  },
+  {
+   "key": "supportCount",
+   "l": 1,
+   "text": "1 пушка"
+  },
+  {
+   "key": "supportCount",
+   "l": 2,
+   "text": "2 пушки"
+  },
+  {
+   "key": "supportRange",
+   "l": 0,
+   "text": "32 м"
+  },
+  {
+   "key": "supportRange",
+   "l": 1,
+   "text": "33,6 м"
+  },
+  {
+   "key": "supportRange",
+   "l": 2,
+   "text": "35,2 м"
+  },
+  {
+   "key": "supportRange",
+   "l": 3,
+   "text": "36,8 м"
+  },
+  {
+   "key": "supportRange",
+   "l": 4,
+   "text": "38,4 м"
+  },
+  {
+   "key": "supportRange",
+   "l": 5,
+   "text": "40 м"
+  },
+  {
+   "key": "supportReload",
+   "l": 0,
+   "text": "2,8 с"
+  },
+  {
+   "key": "supportReload",
+   "l": 1,
+   "text": "2,64 с"
+  },
+  {
+   "key": "supportReload",
+   "l": 2,
+   "text": "2,48 с"
+  },
+  {
+   "key": "supportReload",
+   "l": 3,
+   "text": "2,32 с"
+  },
+  {
+   "key": "supportReload",
+   "l": 4,
+   "text": "2,16 с"
+  },
+  {
+   "key": "supportReload",
+   "l": 5,
+   "text": "2 с"
+  },
+  {
+   "key": "masonry",
+   "l": 0,
+   "text": "× 1"
+  },
+  {
+   "key": "masonry",
+   "l": 1,
+   "text": "× 1,2"
+  },
+  {
+   "key": "masonry",
+   "l": 2,
+   "text": "× 1,4"
+  },
+  {
+   "key": "masonry",
+   "l": 3,
+   "text": "× 1,6"
+  },
+  {
+   "key": "masonry",
+   "l": 4,
+   "text": "× 1,8"
+  },
+  {
+   "key": "masonry",
+   "l": 5,
+   "text": "× 2"
+  },
+  {
+   "key": "rampart",
+   "l": 0,
+   "text": "нет"
+  },
+  {
+   "key": "rampart",
+   "l": 1,
+   "text": "низкий вал"
+  },
+  {
+   "key": "rampart",
+   "l": 2,
+   "text": "вал повыше"
+  },
+  {
+   "key": "rampart",
+   "l": 3,
+   "text": "высокий вал с фашинами"
+  }
+ ],
+ "apply": [
+  {
+   "key": "accuracy",
+   "l": 0,
+   "playerCannon": {
+    "x": 8.4,
+    "hp": 100,
+    "minAngle": 0,
+    "maxAngle": 75,
+    "turnSpeed": 35,
+    "barrelLength": 1.5,
+    "repairTime": 12,
+    "spread": 2.5,
+    "speedSpread": 0.06,
+    "trajectoryPreview": 0.5
+   },
+   "powderStore": {
+    "start": 55,
+    "capacity": 60,
+    "resupplyEvery": 5.5,
+    "resupply": true
+   },
+   "fortGuns": {
+    "count": 0,
+    "spot": "wall",
+    "reload": 2.8,
+    "ball": "light",
+    "aimError": 6,
+    "leadTarget": false,
+    "maxRange": 32,
+    "aimTime": 0.6,
+    "barrelLength": 1.1,
+    "fallTilt": 50,
+    "fallDrop": 0.8,
+    "hitChance": 0.5
+   },
+   "brick": {
+    "jointBreakForce": 260,
+    "jointBreakTorque": 90
+   },
+   "rampart": {
+    "level": 0,
+    "heights": [
+     0,
+     0.3,
+     0.5,
+     0.72
+    ],
+    "width": 2.2,
+    "fascines": 3
+   }
+  },
+  {
+   "key": "accuracy",
+   "l": 1,
+   "playerCannon": {
+    "x": 8.4,
+    "hp": 100,
+    "minAngle": 0,
+    "maxAngle": 75,
+    "turnSpeed": 35,
+    "barrelLength": 1.5,
+    "repairTime": 12,
+    "spread": 2.2,
+    "speedSpread": 0.053,
+    "trajectoryPreview": 0.5
+   },
+   "powderStore": {
+    "start": 55,
+    "capacity": 60,
+    "resupplyEvery": 5.5,
+    "resupply": true
+   },
+   "fortGuns": {
+    "count": 0,
+    "spot": "wall",
+    "reload": 2.8,
+    "ball": "light",
+    "aimError": 6,
+    "leadTarget": false,
+    "maxRange": 32,
+    "aimTime": 0.6,
+    "barrelLength": 1.1,
+    "fallTilt": 50,
+    "fallDrop": 0.8,
+    "hitChance": 0.5
+   },
+   "brick": {
+    "jointBreakForce": 260,
+    "jointBreakTorque": 90
+   },
+   "rampart": {
+    "level": 0,
+    "heights": [
+     0,
+     0.3,
+     0.5,
+     0.72
+    ],
+    "width": 2.2,
+    "fascines": 3
+   }
+  },
+  {
+   "key": "accuracy",
+   "l": 2,
+   "playerCannon": {
+    "x": 8.4,
+    "hp": 100,
+    "minAngle": 0,
+    "maxAngle": 75,
+    "turnSpeed": 35,
+    "barrelLength": 1.5,
+    "repairTime": 12,
+    "spread": 1.9,
+    "speedSpread": 0.046,
+    "trajectoryPreview": 0.5
+   },
+   "powderStore": {
+    "start": 55,
+    "capacity": 60,
+    "resupplyEvery": 5.5,
+    "resupply": true
+   },
+   "fortGuns": {
+    "count": 0,
+    "spot": "wall",
+    "reload": 2.8,
+    "ball": "light",
+    "aimError": 6,
+    "leadTarget": false,
+    "maxRange": 32,
+    "aimTime": 0.6,
+    "barrelLength": 1.1,
+    "fallTilt": 50,
+    "fallDrop": 0.8,
+    "hitChance": 0.5
+   },
+   "brick": {
+    "jointBreakForce": 260,
+    "jointBreakTorque": 90
+   },
+   "rampart": {
+    "level": 0,
+    "heights": [
+     0,
+     0.3,
+     0.5,
+     0.72
+    ],
+    "width": 2.2,
+    "fascines": 3
+   }
+  },
+  {
+   "key": "accuracy",
+   "l": 3,
+   "playerCannon": {
+    "x": 8.4,
+    "hp": 100,
+    "minAngle": 0,
+    "maxAngle": 75,
+    "turnSpeed": 35,
+    "barrelLength": 1.5,
+    "repairTime": 12,
+    "spread": 1.6,
+    "speedSpread": 0.039,
+    "trajectoryPreview": 0.5
+   },
+   "powderStore": {
+    "start": 55,
+    "capacity": 60,
+    "resupplyEvery": 5.5,
+    "resupply": true
+   },
+   "fortGuns": {
+    "count": 0,
+    "spot": "wall",
+    "reload": 2.8,
+    "ball": "light",
+    "aimError": 6,
+    "leadTarget": false,
+    "maxRange": 32,
+    "aimTime": 0.6,
+    "barrelLength": 1.1,
+    "fallTilt": 50,
+    "fallDrop": 0.8,
+    "hitChance": 0.5
+   },
+   "brick": {
+    "jointBreakForce": 260,
+    "jointBreakTorque": 90
+   },
+   "rampart": {
+    "level": 0,
+    "heights": [
+     0,
+     0.3,
+     0.5,
+     0.72
+    ],
+    "width": 2.2,
+    "fascines": 3
+   }
+  },
+  {
+   "key": "accuracy",
+   "l": 4,
+   "playerCannon": {
+    "x": 8.4,
+    "hp": 100,
+    "minAngle": 0,
+    "maxAngle": 75,
+    "turnSpeed": 35,
+    "barrelLength": 1.5,
+    "repairTime": 12,
+    "spread": 1.3,
+    "speedSpread": 0.032,
+    "trajectoryPreview": 0.5
+   },
+   "powderStore": {
+    "start": 55,
+    "capacity": 60,
+    "resupplyEvery": 5.5,
+    "resupply": true
+   },
+   "fortGuns": {
+    "count": 0,
+    "spot": "wall",
+    "reload": 2.8,
+    "ball": "light",
+    "aimError": 6,
+    "leadTarget": false,
+    "maxRange": 32,
+    "aimTime": 0.6,
+    "barrelLength": 1.1,
+    "fallTilt": 50,
+    "fallDrop": 0.8,
+    "hitChance": 0.5
+   },
+   "brick": {
+    "jointBreakForce": 260,
+    "jointBreakTorque": 90
+   },
+   "rampart": {
+    "level": 0,
+    "heights": [
+     0,
+     0.3,
+     0.5,
+     0.72
+    ],
+    "width": 2.2,
+    "fascines": 3
+   }
+  },
+  {
+   "key": "accuracy",
+   "l": 5,
+   "playerCannon": {
+    "x": 8.4,
+    "hp": 100,
+    "minAngle": 0,
+    "maxAngle": 75,
+    "turnSpeed": 35,
+    "barrelLength": 1.5,
+    "repairTime": 12,
+    "spread": 1,
+    "speedSpread": 0.025,
+    "trajectoryPreview": 0.5
+   },
+   "powderStore": {
+    "start": 55,
+    "capacity": 60,
+    "resupplyEvery": 5.5,
+    "resupply": true
+   },
+   "fortGuns": {
+    "count": 0,
+    "spot": "wall",
+    "reload": 2.8,
+    "ball": "light",
+    "aimError": 6,
+    "leadTarget": false,
+    "maxRange": 32,
+    "aimTime": 0.6,
+    "barrelLength": 1.1,
+    "fallTilt": 50,
+    "fallDrop": 0.8,
+    "hitChance": 0.5
+   },
+   "brick": {
+    "jointBreakForce": 260,
+    "jointBreakTorque": 90
+   },
+   "rampart": {
+    "level": 0,
+    "heights": [
+     0,
+     0.3,
+     0.5,
+     0.72
+    ],
+    "width": 2.2,
+    "fascines": 3
+   }
+  },
+  {
+   "key": "repair",
+   "l": 0,
+   "playerCannon": {
+    "x": 8.4,
+    "hp": 100,
+    "minAngle": 0,
+    "maxAngle": 75,
+    "turnSpeed": 35,
+    "barrelLength": 1.5,
+    "repairTime": 12,
+    "spread": 2.5,
+    "speedSpread": 0.06,
+    "trajectoryPreview": 0.5
+   },
+   "powderStore": {
+    "start": 55,
+    "capacity": 60,
+    "resupplyEvery": 5.5,
+    "resupply": true
+   },
+   "fortGuns": {
+    "count": 0,
+    "spot": "wall",
+    "reload": 2.8,
+    "ball": "light",
+    "aimError": 6,
+    "leadTarget": false,
+    "maxRange": 32,
+    "aimTime": 0.6,
+    "barrelLength": 1.1,
+    "fallTilt": 50,
+    "fallDrop": 0.8,
+    "hitChance": 0.5
+   },
+   "brick": {
+    "jointBreakForce": 260,
+    "jointBreakTorque": 90
+   },
+   "rampart": {
+    "level": 0,
+    "heights": [
+     0,
+     0.3,
+     0.5,
+     0.72
+    ],
+    "width": 2.2,
+    "fascines": 3
+   }
+  },
+  {
+   "key": "repair",
+   "l": 1,
+   "playerCannon": {
+    "x": 8.4,
+    "hp": 100,
+    "minAngle": 0,
+    "maxAngle": 75,
+    "turnSpeed": 35,
+    "barrelLength": 1.5,
+    "repairTime": 11.2,
+    "spread": 2.5,
+    "speedSpread": 0.06,
+    "trajectoryPreview": 0.5
+   },
+   "powderStore": {
+    "start": 55,
+    "capacity": 60,
+    "resupplyEvery": 5.5,
+    "resupply": true
+   },
+   "fortGuns": {
+    "count": 0,
+    "spot": "wall",
+    "reload": 2.8,
+    "ball": "light",
+    "aimError": 6,
+    "leadTarget": false,
+    "maxRange": 32,
+    "aimTime": 0.6,
+    "barrelLength": 1.1,
+    "fallTilt": 50,
+    "fallDrop": 0.8,
+    "hitChance": 0.5
+   },
+   "brick": {
+    "jointBreakForce": 260,
+    "jointBreakTorque": 90
+   },
+   "rampart": {
+    "level": 0,
+    "heights": [
+     0,
+     0.3,
+     0.5,
+     0.72
+    ],
+    "width": 2.2,
+    "fascines": 3
+   }
+  },
+  {
+   "key": "repair",
+   "l": 2,
+   "playerCannon": {
+    "x": 8.4,
+    "hp": 100,
+    "minAngle": 0,
+    "maxAngle": 75,
+    "turnSpeed": 35,
+    "barrelLength": 1.5,
+    "repairTime": 10.4,
+    "spread": 2.5,
+    "speedSpread": 0.06,
+    "trajectoryPreview": 0.5
+   },
+   "powderStore": {
+    "start": 55,
+    "capacity": 60,
+    "resupplyEvery": 5.5,
+    "resupply": true
+   },
+   "fortGuns": {
+    "count": 0,
+    "spot": "wall",
+    "reload": 2.8,
+    "ball": "light",
+    "aimError": 6,
+    "leadTarget": false,
+    "maxRange": 32,
+    "aimTime": 0.6,
+    "barrelLength": 1.1,
+    "fallTilt": 50,
+    "fallDrop": 0.8,
+    "hitChance": 0.5
+   },
+   "brick": {
+    "jointBreakForce": 260,
+    "jointBreakTorque": 90
+   },
+   "rampart": {
+    "level": 0,
+    "heights": [
+     0,
+     0.3,
+     0.5,
+     0.72
+    ],
+    "width": 2.2,
+    "fascines": 3
+   }
+  },
+  {
+   "key": "repair",
+   "l": 3,
+   "playerCannon": {
+    "x": 8.4,
+    "hp": 100,
+    "minAngle": 0,
+    "maxAngle": 75,
+    "turnSpeed": 35,
+    "barrelLength": 1.5,
+    "repairTime": 9.6,
+    "spread": 2.5,
+    "speedSpread": 0.06,
+    "trajectoryPreview": 0.5
+   },
+   "powderStore": {
+    "start": 55,
+    "capacity": 60,
+    "resupplyEvery": 5.5,
+    "resupply": true
+   },
+   "fortGuns": {
+    "count": 0,
+    "spot": "wall",
+    "reload": 2.8,
+    "ball": "light",
+    "aimError": 6,
+    "leadTarget": false,
+    "maxRange": 32,
+    "aimTime": 0.6,
+    "barrelLength": 1.1,
+    "fallTilt": 50,
+    "fallDrop": 0.8,
+    "hitChance": 0.5
+   },
+   "brick": {
+    "jointBreakForce": 260,
+    "jointBreakTorque": 90
+   },
+   "rampart": {
+    "level": 0,
+    "heights": [
+     0,
+     0.3,
+     0.5,
+     0.72
+    ],
+    "width": 2.2,
+    "fascines": 3
+   }
+  },
+  {
+   "key": "repair",
+   "l": 4,
+   "playerCannon": {
+    "x": 8.4,
+    "hp": 100,
+    "minAngle": 0,
+    "maxAngle": 75,
+    "turnSpeed": 35,
+    "barrelLength": 1.5,
+    "repairTime": 8.8,
+    "spread": 2.5,
+    "speedSpread": 0.06,
+    "trajectoryPreview": 0.5
+   },
+   "powderStore": {
+    "start": 55,
+    "capacity": 60,
+    "resupplyEvery": 5.5,
+    "resupply": true
+   },
+   "fortGuns": {
+    "count": 0,
+    "spot": "wall",
+    "reload": 2.8,
+    "ball": "light",
+    "aimError": 6,
+    "leadTarget": false,
+    "maxRange": 32,
+    "aimTime": 0.6,
+    "barrelLength": 1.1,
+    "fallTilt": 50,
+    "fallDrop": 0.8,
+    "hitChance": 0.5
+   },
+   "brick": {
+    "jointBreakForce": 260,
+    "jointBreakTorque": 90
+   },
+   "rampart": {
+    "level": 0,
+    "heights": [
+     0,
+     0.3,
+     0.5,
+     0.72
+    ],
+    "width": 2.2,
+    "fascines": 3
+   }
+  },
+  {
+   "key": "repair",
+   "l": 5,
+   "playerCannon": {
+    "x": 8.4,
+    "hp": 100,
+    "minAngle": 0,
+    "maxAngle": 75,
+    "turnSpeed": 35,
+    "barrelLength": 1.5,
+    "repairTime": 8,
+    "spread": 2.5,
+    "speedSpread": 0.06,
+    "trajectoryPreview": 0.5
+   },
+   "powderStore": {
+    "start": 55,
+    "capacity": 60,
+    "resupplyEvery": 5.5,
+    "resupply": true
+   },
+   "fortGuns": {
+    "count": 0,
+    "spot": "wall",
+    "reload": 2.8,
+    "ball": "light",
+    "aimError": 6,
+    "leadTarget": false,
+    "maxRange": 32,
+    "aimTime": 0.6,
+    "barrelLength": 1.1,
+    "fallTilt": 50,
+    "fallDrop": 0.8,
+    "hitChance": 0.5
+   },
+   "brick": {
+    "jointBreakForce": 260,
+    "jointBreakTorque": 90
+   },
+   "rampart": {
+    "level": 0,
+    "heights": [
+     0,
+     0.3,
+     0.5,
+     0.72
+    ],
+    "width": 2.2,
+    "fascines": 3
+   }
+  },
+  {
+   "key": "capacity",
+   "l": 0,
+   "playerCannon": {
+    "x": 8.4,
+    "hp": 100,
+    "minAngle": 0,
+    "maxAngle": 75,
+    "turnSpeed": 35,
+    "barrelLength": 1.5,
+    "repairTime": 12,
+    "spread": 2.5,
+    "speedSpread": 0.06,
+    "trajectoryPreview": 0.5
+   },
+   "powderStore": {
+    "start": 55,
+    "capacity": 60,
+    "resupplyEvery": 5.5,
+    "resupply": true
+   },
+   "fortGuns": {
+    "count": 0,
+    "spot": "wall",
+    "reload": 2.8,
+    "ball": "light",
+    "aimError": 6,
+    "leadTarget": false,
+    "maxRange": 32,
+    "aimTime": 0.6,
+    "barrelLength": 1.1,
+    "fallTilt": 50,
+    "fallDrop": 0.8,
+    "hitChance": 0.5
+   },
+   "brick": {
+    "jointBreakForce": 260,
+    "jointBreakTorque": 90
+   },
+   "rampart": {
+    "level": 0,
+    "heights": [
+     0,
+     0.3,
+     0.5,
+     0.72
+    ],
+    "width": 2.2,
+    "fascines": 3
+   }
+  },
+  {
+   "key": "capacity",
+   "l": 1,
+   "playerCannon": {
+    "x": 8.4,
+    "hp": 100,
+    "minAngle": 0,
+    "maxAngle": 75,
+    "turnSpeed": 35,
+    "barrelLength": 1.5,
+    "repairTime": 12,
+    "spread": 2.5,
+    "speedSpread": 0.06,
+    "trajectoryPreview": 0.5
+   },
+   "powderStore": {
+    "start": 55,
+    "capacity": 70,
+    "resupplyEvery": 5.5,
+    "resupply": true
+   },
+   "fortGuns": {
+    "count": 0,
+    "spot": "wall",
+    "reload": 2.8,
+    "ball": "light",
+    "aimError": 6,
+    "leadTarget": false,
+    "maxRange": 32,
+    "aimTime": 0.6,
+    "barrelLength": 1.1,
+    "fallTilt": 50,
+    "fallDrop": 0.8,
+    "hitChance": 0.5
+   },
+   "brick": {
+    "jointBreakForce": 260,
+    "jointBreakTorque": 90
+   },
+   "rampart": {
+    "level": 0,
+    "heights": [
+     0,
+     0.3,
+     0.5,
+     0.72
+    ],
+    "width": 2.2,
+    "fascines": 3
+   }
+  },
+  {
+   "key": "capacity",
+   "l": 2,
+   "playerCannon": {
+    "x": 8.4,
+    "hp": 100,
+    "minAngle": 0,
+    "maxAngle": 75,
+    "turnSpeed": 35,
+    "barrelLength": 1.5,
+    "repairTime": 12,
+    "spread": 2.5,
+    "speedSpread": 0.06,
+    "trajectoryPreview": 0.5
+   },
+   "powderStore": {
+    "start": 55,
+    "capacity": 80,
+    "resupplyEvery": 5.5,
+    "resupply": true
+   },
+   "fortGuns": {
+    "count": 0,
+    "spot": "wall",
+    "reload": 2.8,
+    "ball": "light",
+    "aimError": 6,
+    "leadTarget": false,
+    "maxRange": 32,
+    "aimTime": 0.6,
+    "barrelLength": 1.1,
+    "fallTilt": 50,
+    "fallDrop": 0.8,
+    "hitChance": 0.5
+   },
+   "brick": {
+    "jointBreakForce": 260,
+    "jointBreakTorque": 90
+   },
+   "rampart": {
+    "level": 0,
+    "heights": [
+     0,
+     0.3,
+     0.5,
+     0.72
+    ],
+    "width": 2.2,
+    "fascines": 3
+   }
+  },
+  {
+   "key": "capacity",
+   "l": 3,
+   "playerCannon": {
+    "x": 8.4,
+    "hp": 100,
+    "minAngle": 0,
+    "maxAngle": 75,
+    "turnSpeed": 35,
+    "barrelLength": 1.5,
+    "repairTime": 12,
+    "spread": 2.5,
+    "speedSpread": 0.06,
+    "trajectoryPreview": 0.5
+   },
+   "powderStore": {
+    "start": 55,
+    "capacity": 90,
+    "resupplyEvery": 5.5,
+    "resupply": true
+   },
+   "fortGuns": {
+    "count": 0,
+    "spot": "wall",
+    "reload": 2.8,
+    "ball": "light",
+    "aimError": 6,
+    "leadTarget": false,
+    "maxRange": 32,
+    "aimTime": 0.6,
+    "barrelLength": 1.1,
+    "fallTilt": 50,
+    "fallDrop": 0.8,
+    "hitChance": 0.5
+   },
+   "brick": {
+    "jointBreakForce": 260,
+    "jointBreakTorque": 90
+   },
+   "rampart": {
+    "level": 0,
+    "heights": [
+     0,
+     0.3,
+     0.5,
+     0.72
+    ],
+    "width": 2.2,
+    "fascines": 3
+   }
+  },
+  {
+   "key": "capacity",
+   "l": 4,
+   "playerCannon": {
+    "x": 8.4,
+    "hp": 100,
+    "minAngle": 0,
+    "maxAngle": 75,
+    "turnSpeed": 35,
+    "barrelLength": 1.5,
+    "repairTime": 12,
+    "spread": 2.5,
+    "speedSpread": 0.06,
+    "trajectoryPreview": 0.5
+   },
+   "powderStore": {
+    "start": 55,
+    "capacity": 100,
+    "resupplyEvery": 5.5,
+    "resupply": true
+   },
+   "fortGuns": {
+    "count": 0,
+    "spot": "wall",
+    "reload": 2.8,
+    "ball": "light",
+    "aimError": 6,
+    "leadTarget": false,
+    "maxRange": 32,
+    "aimTime": 0.6,
+    "barrelLength": 1.1,
+    "fallTilt": 50,
+    "fallDrop": 0.8,
+    "hitChance": 0.5
+   },
+   "brick": {
+    "jointBreakForce": 260,
+    "jointBreakTorque": 90
+   },
+   "rampart": {
+    "level": 0,
+    "heights": [
+     0,
+     0.3,
+     0.5,
+     0.72
+    ],
+    "width": 2.2,
+    "fascines": 3
+   }
+  },
+  {
+   "key": "capacity",
+   "l": 5,
+   "playerCannon": {
+    "x": 8.4,
+    "hp": 100,
+    "minAngle": 0,
+    "maxAngle": 75,
+    "turnSpeed": 35,
+    "barrelLength": 1.5,
+    "repairTime": 12,
+    "spread": 2.5,
+    "speedSpread": 0.06,
+    "trajectoryPreview": 0.5
+   },
+   "powderStore": {
+    "start": 55,
+    "capacity": 110,
+    "resupplyEvery": 5.5,
+    "resupply": true
+   },
+   "fortGuns": {
+    "count": 0,
+    "spot": "wall",
+    "reload": 2.8,
+    "ball": "light",
+    "aimError": 6,
+    "leadTarget": false,
+    "maxRange": 32,
+    "aimTime": 0.6,
+    "barrelLength": 1.1,
+    "fallTilt": 50,
+    "fallDrop": 0.8,
+    "hitChance": 0.5
+   },
+   "brick": {
+    "jointBreakForce": 260,
+    "jointBreakTorque": 90
+   },
+   "rampart": {
+    "level": 0,
+    "heights": [
+     0,
+     0.3,
+     0.5,
+     0.72
+    ],
+    "width": 2.2,
+    "fascines": 3
+   }
+  },
+  {
+   "key": "resupply",
+   "l": 0,
+   "playerCannon": {
+    "x": 8.4,
+    "hp": 100,
+    "minAngle": 0,
+    "maxAngle": 75,
+    "turnSpeed": 35,
+    "barrelLength": 1.5,
+    "repairTime": 12,
+    "spread": 2.5,
+    "speedSpread": 0.06,
+    "trajectoryPreview": 0.5
+   },
+   "powderStore": {
+    "start": 55,
+    "capacity": 60,
+    "resupplyEvery": 5.5,
+    "resupply": true
+   },
+   "fortGuns": {
+    "count": 0,
+    "spot": "wall",
+    "reload": 2.8,
+    "ball": "light",
+    "aimError": 6,
+    "leadTarget": false,
+    "maxRange": 32,
+    "aimTime": 0.6,
+    "barrelLength": 1.1,
+    "fallTilt": 50,
+    "fallDrop": 0.8,
+    "hitChance": 0.5
+   },
+   "brick": {
+    "jointBreakForce": 260,
+    "jointBreakTorque": 90
+   },
+   "rampart": {
+    "level": 0,
+    "heights": [
+     0,
+     0.3,
+     0.5,
+     0.72
+    ],
+    "width": 2.2,
+    "fascines": 3
+   }
+  },
+  {
+   "key": "resupply",
+   "l": 1,
+   "playerCannon": {
+    "x": 8.4,
+    "hp": 100,
+    "minAngle": 0,
+    "maxAngle": 75,
+    "turnSpeed": 35,
+    "barrelLength": 1.5,
+    "repairTime": 12,
+    "spread": 2.5,
+    "speedSpread": 0.06,
+    "trajectoryPreview": 0.5
+   },
+   "powderStore": {
+    "start": 55,
+    "capacity": 60,
+    "resupplyEvery": 5,
+    "resupply": true
+   },
+   "fortGuns": {
+    "count": 0,
+    "spot": "wall",
+    "reload": 2.8,
+    "ball": "light",
+    "aimError": 6,
+    "leadTarget": false,
+    "maxRange": 32,
+    "aimTime": 0.6,
+    "barrelLength": 1.1,
+    "fallTilt": 50,
+    "fallDrop": 0.8,
+    "hitChance": 0.5
+   },
+   "brick": {
+    "jointBreakForce": 260,
+    "jointBreakTorque": 90
+   },
+   "rampart": {
+    "level": 0,
+    "heights": [
+     0,
+     0.3,
+     0.5,
+     0.72
+    ],
+    "width": 2.2,
+    "fascines": 3
+   }
+  },
+  {
+   "key": "resupply",
+   "l": 2,
+   "playerCannon": {
+    "x": 8.4,
+    "hp": 100,
+    "minAngle": 0,
+    "maxAngle": 75,
+    "turnSpeed": 35,
+    "barrelLength": 1.5,
+    "repairTime": 12,
+    "spread": 2.5,
+    "speedSpread": 0.06,
+    "trajectoryPreview": 0.5
+   },
+   "powderStore": {
+    "start": 55,
+    "capacity": 60,
+    "resupplyEvery": 4.5,
+    "resupply": true
+   },
+   "fortGuns": {
+    "count": 0,
+    "spot": "wall",
+    "reload": 2.8,
+    "ball": "light",
+    "aimError": 6,
+    "leadTarget": false,
+    "maxRange": 32,
+    "aimTime": 0.6,
+    "barrelLength": 1.1,
+    "fallTilt": 50,
+    "fallDrop": 0.8,
+    "hitChance": 0.5
+   },
+   "brick": {
+    "jointBreakForce": 260,
+    "jointBreakTorque": 90
+   },
+   "rampart": {
+    "level": 0,
+    "heights": [
+     0,
+     0.3,
+     0.5,
+     0.72
+    ],
+    "width": 2.2,
+    "fascines": 3
+   }
+  },
+  {
+   "key": "resupply",
+   "l": 3,
+   "playerCannon": {
+    "x": 8.4,
+    "hp": 100,
+    "minAngle": 0,
+    "maxAngle": 75,
+    "turnSpeed": 35,
+    "barrelLength": 1.5,
+    "repairTime": 12,
+    "spread": 2.5,
+    "speedSpread": 0.06,
+    "trajectoryPreview": 0.5
+   },
+   "powderStore": {
+    "start": 55,
+    "capacity": 60,
+    "resupplyEvery": 4,
+    "resupply": true
+   },
+   "fortGuns": {
+    "count": 0,
+    "spot": "wall",
+    "reload": 2.8,
+    "ball": "light",
+    "aimError": 6,
+    "leadTarget": false,
+    "maxRange": 32,
+    "aimTime": 0.6,
+    "barrelLength": 1.1,
+    "fallTilt": 50,
+    "fallDrop": 0.8,
+    "hitChance": 0.5
+   },
+   "brick": {
+    "jointBreakForce": 260,
+    "jointBreakTorque": 90
+   },
+   "rampart": {
+    "level": 0,
+    "heights": [
+     0,
+     0.3,
+     0.5,
+     0.72
+    ],
+    "width": 2.2,
+    "fascines": 3
+   }
+  },
+  {
+   "key": "resupply",
+   "l": 4,
+   "playerCannon": {
+    "x": 8.4,
+    "hp": 100,
+    "minAngle": 0,
+    "maxAngle": 75,
+    "turnSpeed": 35,
+    "barrelLength": 1.5,
+    "repairTime": 12,
+    "spread": 2.5,
+    "speedSpread": 0.06,
+    "trajectoryPreview": 0.5
+   },
+   "powderStore": {
+    "start": 55,
+    "capacity": 60,
+    "resupplyEvery": 3.5,
+    "resupply": true
+   },
+   "fortGuns": {
+    "count": 0,
+    "spot": "wall",
+    "reload": 2.8,
+    "ball": "light",
+    "aimError": 6,
+    "leadTarget": false,
+    "maxRange": 32,
+    "aimTime": 0.6,
+    "barrelLength": 1.1,
+    "fallTilt": 50,
+    "fallDrop": 0.8,
+    "hitChance": 0.5
+   },
+   "brick": {
+    "jointBreakForce": 260,
+    "jointBreakTorque": 90
+   },
+   "rampart": {
+    "level": 0,
+    "heights": [
+     0,
+     0.3,
+     0.5,
+     0.72
+    ],
+    "width": 2.2,
+    "fascines": 3
+   }
+  },
+  {
+   "key": "resupply",
+   "l": 5,
+   "playerCannon": {
+    "x": 8.4,
+    "hp": 100,
+    "minAngle": 0,
+    "maxAngle": 75,
+    "turnSpeed": 35,
+    "barrelLength": 1.5,
+    "repairTime": 12,
+    "spread": 2.5,
+    "speedSpread": 0.06,
+    "trajectoryPreview": 0.5
+   },
+   "powderStore": {
+    "start": 55,
+    "capacity": 60,
+    "resupplyEvery": 3,
+    "resupply": true
+   },
+   "fortGuns": {
+    "count": 0,
+    "spot": "wall",
+    "reload": 2.8,
+    "ball": "light",
+    "aimError": 6,
+    "leadTarget": false,
+    "maxRange": 32,
+    "aimTime": 0.6,
+    "barrelLength": 1.1,
+    "fallTilt": 50,
+    "fallDrop": 0.8,
+    "hitChance": 0.5
+   },
+   "brick": {
+    "jointBreakForce": 260,
+    "jointBreakTorque": 90
+   },
+   "rampart": {
+    "level": 0,
+    "heights": [
+     0,
+     0.3,
+     0.5,
+     0.72
+    ],
+    "width": 2.2,
+    "fascines": 3
+   }
+  },
+  {
+   "key": "supportCount",
+   "l": 0,
+   "playerCannon": {
+    "x": 8.4,
+    "hp": 100,
+    "minAngle": 0,
+    "maxAngle": 75,
+    "turnSpeed": 35,
+    "barrelLength": 1.5,
+    "repairTime": 12,
+    "spread": 2.5,
+    "speedSpread": 0.06,
+    "trajectoryPreview": 0.5
+   },
+   "powderStore": {
+    "start": 55,
+    "capacity": 60,
+    "resupplyEvery": 5.5,
+    "resupply": true
+   },
+   "fortGuns": {
+    "count": 0,
+    "spot": "wall",
+    "reload": 2.8,
+    "ball": "light",
+    "aimError": 6,
+    "leadTarget": false,
+    "maxRange": 32,
+    "aimTime": 0.6,
+    "barrelLength": 1.1,
+    "fallTilt": 50,
+    "fallDrop": 0.8,
+    "hitChance": 0.5
+   },
+   "brick": {
+    "jointBreakForce": 260,
+    "jointBreakTorque": 90
+   },
+   "rampart": {
+    "level": 0,
+    "heights": [
+     0,
+     0.3,
+     0.5,
+     0.72
+    ],
+    "width": 2.2,
+    "fascines": 3
+   }
+  },
+  {
+   "key": "supportCount",
+   "l": 1,
+   "playerCannon": {
+    "x": 8.4,
+    "hp": 100,
+    "minAngle": 0,
+    "maxAngle": 75,
+    "turnSpeed": 35,
+    "barrelLength": 1.5,
+    "repairTime": 12,
+    "spread": 2.5,
+    "speedSpread": 0.06,
+    "trajectoryPreview": 0.5
+   },
+   "powderStore": {
+    "start": 55,
+    "capacity": 60,
+    "resupplyEvery": 5.5,
+    "resupply": true
+   },
+   "fortGuns": {
+    "count": 0,
+    "spot": "wall",
+    "reload": 2.8,
+    "ball": "light",
+    "aimError": 6,
+    "leadTarget": false,
+    "maxRange": 32,
+    "aimTime": 0.6,
+    "barrelLength": 1.1,
+    "fallTilt": 50,
+    "fallDrop": 0.8,
+    "hitChance": 0.5
+   },
+   "brick": {
+    "jointBreakForce": 260,
+    "jointBreakTorque": 90
+   },
+   "rampart": {
+    "level": 0,
+    "heights": [
+     0,
+     0.3,
+     0.5,
+     0.72
+    ],
+    "width": 2.2,
+    "fascines": 3
+   }
+  },
+  {
+   "key": "supportCount",
+   "l": 2,
+   "playerCannon": {
+    "x": 8.4,
+    "hp": 100,
+    "minAngle": 0,
+    "maxAngle": 75,
+    "turnSpeed": 35,
+    "barrelLength": 1.5,
+    "repairTime": 12,
+    "spread": 2.5,
+    "speedSpread": 0.06,
+    "trajectoryPreview": 0.5
+   },
+   "powderStore": {
+    "start": 55,
+    "capacity": 60,
+    "resupplyEvery": 5.5,
+    "resupply": true
+   },
+   "fortGuns": {
+    "count": 0,
+    "spot": "wall",
+    "reload": 2.8,
+    "ball": "light",
+    "aimError": 6,
+    "leadTarget": false,
+    "maxRange": 32,
+    "aimTime": 0.6,
+    "barrelLength": 1.1,
+    "fallTilt": 50,
+    "fallDrop": 0.8,
+    "hitChance": 0.5
+   },
+   "brick": {
+    "jointBreakForce": 260,
+    "jointBreakTorque": 90
+   },
+   "rampart": {
+    "level": 0,
+    "heights": [
+     0,
+     0.3,
+     0.5,
+     0.72
+    ],
+    "width": 2.2,
+    "fascines": 3
+   }
+  },
+  {
+   "key": "supportRange",
+   "l": 0,
+   "playerCannon": {
+    "x": 8.4,
+    "hp": 100,
+    "minAngle": 0,
+    "maxAngle": 75,
+    "turnSpeed": 35,
+    "barrelLength": 1.5,
+    "repairTime": 12,
+    "spread": 2.5,
+    "speedSpread": 0.06,
+    "trajectoryPreview": 0.5
+   },
+   "powderStore": {
+    "start": 55,
+    "capacity": 60,
+    "resupplyEvery": 5.5,
+    "resupply": true
+   },
+   "fortGuns": {
+    "count": 0,
+    "spot": "wall",
+    "reload": 2.8,
+    "ball": "light",
+    "aimError": 6,
+    "leadTarget": false,
+    "maxRange": 32,
+    "aimTime": 0.6,
+    "barrelLength": 1.1,
+    "fallTilt": 50,
+    "fallDrop": 0.8,
+    "hitChance": 0.5
+   },
+   "brick": {
+    "jointBreakForce": 260,
+    "jointBreakTorque": 90
+   },
+   "rampart": {
+    "level": 0,
+    "heights": [
+     0,
+     0.3,
+     0.5,
+     0.72
+    ],
+    "width": 2.2,
+    "fascines": 3
+   }
+  },
+  {
+   "key": "supportRange",
+   "l": 1,
+   "playerCannon": {
+    "x": 8.4,
+    "hp": 100,
+    "minAngle": 0,
+    "maxAngle": 75,
+    "turnSpeed": 35,
+    "barrelLength": 1.5,
+    "repairTime": 12,
+    "spread": 2.5,
+    "speedSpread": 0.06,
+    "trajectoryPreview": 0.5
+   },
+   "powderStore": {
+    "start": 55,
+    "capacity": 60,
+    "resupplyEvery": 5.5,
+    "resupply": true
+   },
+   "fortGuns": {
+    "count": 0,
+    "spot": "wall",
+    "reload": 2.8,
+    "ball": "light",
+    "aimError": 6,
+    "leadTarget": false,
+    "maxRange": 33.6,
+    "aimTime": 0.6,
+    "barrelLength": 1.1,
+    "fallTilt": 50,
+    "fallDrop": 0.8,
+    "hitChance": 0.5
+   },
+   "brick": {
+    "jointBreakForce": 260,
+    "jointBreakTorque": 90
+   },
+   "rampart": {
+    "level": 0,
+    "heights": [
+     0,
+     0.3,
+     0.5,
+     0.72
+    ],
+    "width": 2.2,
+    "fascines": 3
+   }
+  },
+  {
+   "key": "supportRange",
+   "l": 2,
+   "playerCannon": {
+    "x": 8.4,
+    "hp": 100,
+    "minAngle": 0,
+    "maxAngle": 75,
+    "turnSpeed": 35,
+    "barrelLength": 1.5,
+    "repairTime": 12,
+    "spread": 2.5,
+    "speedSpread": 0.06,
+    "trajectoryPreview": 0.5
+   },
+   "powderStore": {
+    "start": 55,
+    "capacity": 60,
+    "resupplyEvery": 5.5,
+    "resupply": true
+   },
+   "fortGuns": {
+    "count": 0,
+    "spot": "wall",
+    "reload": 2.8,
+    "ball": "light",
+    "aimError": 6,
+    "leadTarget": false,
+    "maxRange": 35.2,
+    "aimTime": 0.6,
+    "barrelLength": 1.1,
+    "fallTilt": 50,
+    "fallDrop": 0.8,
+    "hitChance": 0.5
+   },
+   "brick": {
+    "jointBreakForce": 260,
+    "jointBreakTorque": 90
+   },
+   "rampart": {
+    "level": 0,
+    "heights": [
+     0,
+     0.3,
+     0.5,
+     0.72
+    ],
+    "width": 2.2,
+    "fascines": 3
+   }
+  },
+  {
+   "key": "supportRange",
+   "l": 3,
+   "playerCannon": {
+    "x": 8.4,
+    "hp": 100,
+    "minAngle": 0,
+    "maxAngle": 75,
+    "turnSpeed": 35,
+    "barrelLength": 1.5,
+    "repairTime": 12,
+    "spread": 2.5,
+    "speedSpread": 0.06,
+    "trajectoryPreview": 0.5
+   },
+   "powderStore": {
+    "start": 55,
+    "capacity": 60,
+    "resupplyEvery": 5.5,
+    "resupply": true
+   },
+   "fortGuns": {
+    "count": 0,
+    "spot": "wall",
+    "reload": 2.8,
+    "ball": "light",
+    "aimError": 6,
+    "leadTarget": false,
+    "maxRange": 36.8,
+    "aimTime": 0.6,
+    "barrelLength": 1.1,
+    "fallTilt": 50,
+    "fallDrop": 0.8,
+    "hitChance": 0.5
+   },
+   "brick": {
+    "jointBreakForce": 260,
+    "jointBreakTorque": 90
+   },
+   "rampart": {
+    "level": 0,
+    "heights": [
+     0,
+     0.3,
+     0.5,
+     0.72
+    ],
+    "width": 2.2,
+    "fascines": 3
+   }
+  },
+  {
+   "key": "supportRange",
+   "l": 4,
+   "playerCannon": {
+    "x": 8.4,
+    "hp": 100,
+    "minAngle": 0,
+    "maxAngle": 75,
+    "turnSpeed": 35,
+    "barrelLength": 1.5,
+    "repairTime": 12,
+    "spread": 2.5,
+    "speedSpread": 0.06,
+    "trajectoryPreview": 0.5
+   },
+   "powderStore": {
+    "start": 55,
+    "capacity": 60,
+    "resupplyEvery": 5.5,
+    "resupply": true
+   },
+   "fortGuns": {
+    "count": 0,
+    "spot": "wall",
+    "reload": 2.8,
+    "ball": "light",
+    "aimError": 6,
+    "leadTarget": false,
+    "maxRange": 38.4,
+    "aimTime": 0.6,
+    "barrelLength": 1.1,
+    "fallTilt": 50,
+    "fallDrop": 0.8,
+    "hitChance": 0.5
+   },
+   "brick": {
+    "jointBreakForce": 260,
+    "jointBreakTorque": 90
+   },
+   "rampart": {
+    "level": 0,
+    "heights": [
+     0,
+     0.3,
+     0.5,
+     0.72
+    ],
+    "width": 2.2,
+    "fascines": 3
+   }
+  },
+  {
+   "key": "supportRange",
+   "l": 5,
+   "playerCannon": {
+    "x": 8.4,
+    "hp": 100,
+    "minAngle": 0,
+    "maxAngle": 75,
+    "turnSpeed": 35,
+    "barrelLength": 1.5,
+    "repairTime": 12,
+    "spread": 2.5,
+    "speedSpread": 0.06,
+    "trajectoryPreview": 0.5
+   },
+   "powderStore": {
+    "start": 55,
+    "capacity": 60,
+    "resupplyEvery": 5.5,
+    "resupply": true
+   },
+   "fortGuns": {
+    "count": 0,
+    "spot": "wall",
+    "reload": 2.8,
+    "ball": "light",
+    "aimError": 6,
+    "leadTarget": false,
+    "maxRange": 40,
+    "aimTime": 0.6,
+    "barrelLength": 1.1,
+    "fallTilt": 50,
+    "fallDrop": 0.8,
+    "hitChance": 0.5
+   },
+   "brick": {
+    "jointBreakForce": 260,
+    "jointBreakTorque": 90
+   },
+   "rampart": {
+    "level": 0,
+    "heights": [
+     0,
+     0.3,
+     0.5,
+     0.72
+    ],
+    "width": 2.2,
+    "fascines": 3
+   }
+  },
+  {
+   "key": "supportReload",
+   "l": 0,
+   "playerCannon": {
+    "x": 8.4,
+    "hp": 100,
+    "minAngle": 0,
+    "maxAngle": 75,
+    "turnSpeed": 35,
+    "barrelLength": 1.5,
+    "repairTime": 12,
+    "spread": 2.5,
+    "speedSpread": 0.06,
+    "trajectoryPreview": 0.5
+   },
+   "powderStore": {
+    "start": 55,
+    "capacity": 60,
+    "resupplyEvery": 5.5,
+    "resupply": true
+   },
+   "fortGuns": {
+    "count": 0,
+    "spot": "wall",
+    "reload": 2.8,
+    "ball": "light",
+    "aimError": 6,
+    "leadTarget": false,
+    "maxRange": 32,
+    "aimTime": 0.6,
+    "barrelLength": 1.1,
+    "fallTilt": 50,
+    "fallDrop": 0.8,
+    "hitChance": 0.5
+   },
+   "brick": {
+    "jointBreakForce": 260,
+    "jointBreakTorque": 90
+   },
+   "rampart": {
+    "level": 0,
+    "heights": [
+     0,
+     0.3,
+     0.5,
+     0.72
+    ],
+    "width": 2.2,
+    "fascines": 3
+   }
+  },
+  {
+   "key": "supportReload",
+   "l": 1,
+   "playerCannon": {
+    "x": 8.4,
+    "hp": 100,
+    "minAngle": 0,
+    "maxAngle": 75,
+    "turnSpeed": 35,
+    "barrelLength": 1.5,
+    "repairTime": 12,
+    "spread": 2.5,
+    "speedSpread": 0.06,
+    "trajectoryPreview": 0.5
+   },
+   "powderStore": {
+    "start": 55,
+    "capacity": 60,
+    "resupplyEvery": 5.5,
+    "resupply": true
+   },
+   "fortGuns": {
+    "count": 0,
+    "spot": "wall",
+    "reload": 2.6399999999999997,
+    "ball": "light",
+    "aimError": 6,
+    "leadTarget": false,
+    "maxRange": 32,
+    "aimTime": 0.6,
+    "barrelLength": 1.1,
+    "fallTilt": 50,
+    "fallDrop": 0.8,
+    "hitChance": 0.5
+   },
+   "brick": {
+    "jointBreakForce": 260,
+    "jointBreakTorque": 90
+   },
+   "rampart": {
+    "level": 0,
+    "heights": [
+     0,
+     0.3,
+     0.5,
+     0.72
+    ],
+    "width": 2.2,
+    "fascines": 3
+   }
+  },
+  {
+   "key": "supportReload",
+   "l": 2,
+   "playerCannon": {
+    "x": 8.4,
+    "hp": 100,
+    "minAngle": 0,
+    "maxAngle": 75,
+    "turnSpeed": 35,
+    "barrelLength": 1.5,
+    "repairTime": 12,
+    "spread": 2.5,
+    "speedSpread": 0.06,
+    "trajectoryPreview": 0.5
+   },
+   "powderStore": {
+    "start": 55,
+    "capacity": 60,
+    "resupplyEvery": 5.5,
+    "resupply": true
+   },
+   "fortGuns": {
+    "count": 0,
+    "spot": "wall",
+    "reload": 2.48,
+    "ball": "light",
+    "aimError": 6,
+    "leadTarget": false,
+    "maxRange": 32,
+    "aimTime": 0.6,
+    "barrelLength": 1.1,
+    "fallTilt": 50,
+    "fallDrop": 0.8,
+    "hitChance": 0.5
+   },
+   "brick": {
+    "jointBreakForce": 260,
+    "jointBreakTorque": 90
+   },
+   "rampart": {
+    "level": 0,
+    "heights": [
+     0,
+     0.3,
+     0.5,
+     0.72
+    ],
+    "width": 2.2,
+    "fascines": 3
+   }
+  },
+  {
+   "key": "supportReload",
+   "l": 3,
+   "playerCannon": {
+    "x": 8.4,
+    "hp": 100,
+    "minAngle": 0,
+    "maxAngle": 75,
+    "turnSpeed": 35,
+    "barrelLength": 1.5,
+    "repairTime": 12,
+    "spread": 2.5,
+    "speedSpread": 0.06,
+    "trajectoryPreview": 0.5
+   },
+   "powderStore": {
+    "start": 55,
+    "capacity": 60,
+    "resupplyEvery": 5.5,
+    "resupply": true
+   },
+   "fortGuns": {
+    "count": 0,
+    "spot": "wall",
+    "reload": 2.32,
+    "ball": "light",
+    "aimError": 6,
+    "leadTarget": false,
+    "maxRange": 32,
+    "aimTime": 0.6,
+    "barrelLength": 1.1,
+    "fallTilt": 50,
+    "fallDrop": 0.8,
+    "hitChance": 0.5
+   },
+   "brick": {
+    "jointBreakForce": 260,
+    "jointBreakTorque": 90
+   },
+   "rampart": {
+    "level": 0,
+    "heights": [
+     0,
+     0.3,
+     0.5,
+     0.72
+    ],
+    "width": 2.2,
+    "fascines": 3
+   }
+  },
+  {
+   "key": "supportReload",
+   "l": 4,
+   "playerCannon": {
+    "x": 8.4,
+    "hp": 100,
+    "minAngle": 0,
+    "maxAngle": 75,
+    "turnSpeed": 35,
+    "barrelLength": 1.5,
+    "repairTime": 12,
+    "spread": 2.5,
+    "speedSpread": 0.06,
+    "trajectoryPreview": 0.5
+   },
+   "powderStore": {
+    "start": 55,
+    "capacity": 60,
+    "resupplyEvery": 5.5,
+    "resupply": true
+   },
+   "fortGuns": {
+    "count": 0,
+    "spot": "wall",
+    "reload": 2.16,
+    "ball": "light",
+    "aimError": 6,
+    "leadTarget": false,
+    "maxRange": 32,
+    "aimTime": 0.6,
+    "barrelLength": 1.1,
+    "fallTilt": 50,
+    "fallDrop": 0.8,
+    "hitChance": 0.5
+   },
+   "brick": {
+    "jointBreakForce": 260,
+    "jointBreakTorque": 90
+   },
+   "rampart": {
+    "level": 0,
+    "heights": [
+     0,
+     0.3,
+     0.5,
+     0.72
+    ],
+    "width": 2.2,
+    "fascines": 3
+   }
+  },
+  {
+   "key": "supportReload",
+   "l": 5,
+   "playerCannon": {
+    "x": 8.4,
+    "hp": 100,
+    "minAngle": 0,
+    "maxAngle": 75,
+    "turnSpeed": 35,
+    "barrelLength": 1.5,
+    "repairTime": 12,
+    "spread": 2.5,
+    "speedSpread": 0.06,
+    "trajectoryPreview": 0.5
+   },
+   "powderStore": {
+    "start": 55,
+    "capacity": 60,
+    "resupplyEvery": 5.5,
+    "resupply": true
+   },
+   "fortGuns": {
+    "count": 0,
+    "spot": "wall",
+    "reload": 2,
+    "ball": "light",
+    "aimError": 6,
+    "leadTarget": false,
+    "maxRange": 32,
+    "aimTime": 0.6,
+    "barrelLength": 1.1,
+    "fallTilt": 50,
+    "fallDrop": 0.8,
+    "hitChance": 0.5
+   },
+   "brick": {
+    "jointBreakForce": 260,
+    "jointBreakTorque": 90
+   },
+   "rampart": {
+    "level": 0,
+    "heights": [
+     0,
+     0.3,
+     0.5,
+     0.72
+    ],
+    "width": 2.2,
+    "fascines": 3
+   }
+  },
+  {
+   "key": "masonry",
+   "l": 0,
+   "playerCannon": {
+    "x": 8.4,
+    "hp": 100,
+    "minAngle": 0,
+    "maxAngle": 75,
+    "turnSpeed": 35,
+    "barrelLength": 1.5,
+    "repairTime": 12,
+    "spread": 2.5,
+    "speedSpread": 0.06,
+    "trajectoryPreview": 0.5
+   },
+   "powderStore": {
+    "start": 55,
+    "capacity": 60,
+    "resupplyEvery": 5.5,
+    "resupply": true
+   },
+   "fortGuns": {
+    "count": 0,
+    "spot": "wall",
+    "reload": 2.8,
+    "ball": "light",
+    "aimError": 6,
+    "leadTarget": false,
+    "maxRange": 32,
+    "aimTime": 0.6,
+    "barrelLength": 1.1,
+    "fallTilt": 50,
+    "fallDrop": 0.8,
+    "hitChance": 0.5
+   },
+   "brick": {
+    "jointBreakForce": 260,
+    "jointBreakTorque": 90
+   },
+   "rampart": {
+    "level": 0,
+    "heights": [
+     0,
+     0.3,
+     0.5,
+     0.72
+    ],
+    "width": 2.2,
+    "fascines": 3
+   }
+  },
+  {
+   "key": "masonry",
+   "l": 1,
+   "playerCannon": {
+    "x": 8.4,
+    "hp": 100,
+    "minAngle": 0,
+    "maxAngle": 75,
+    "turnSpeed": 35,
+    "barrelLength": 1.5,
+    "repairTime": 12,
+    "spread": 2.5,
+    "speedSpread": 0.06,
+    "trajectoryPreview": 0.5
+   },
+   "powderStore": {
+    "start": 55,
+    "capacity": 60,
+    "resupplyEvery": 5.5,
+    "resupply": true
+   },
+   "fortGuns": {
+    "count": 0,
+    "spot": "wall",
+    "reload": 2.8,
+    "ball": "light",
+    "aimError": 6,
+    "leadTarget": false,
+    "maxRange": 32,
+    "aimTime": 0.6,
+    "barrelLength": 1.1,
+    "fallTilt": 50,
+    "fallDrop": 0.8,
+    "hitChance": 0.5
+   },
+   "brick": {
+    "jointBreakForce": 312,
+    "jointBreakTorque": 108
+   },
+   "rampart": {
+    "level": 0,
+    "heights": [
+     0,
+     0.3,
+     0.5,
+     0.72
+    ],
+    "width": 2.2,
+    "fascines": 3
+   }
+  },
+  {
+   "key": "masonry",
+   "l": 2,
+   "playerCannon": {
+    "x": 8.4,
+    "hp": 100,
+    "minAngle": 0,
+    "maxAngle": 75,
+    "turnSpeed": 35,
+    "barrelLength": 1.5,
+    "repairTime": 12,
+    "spread": 2.5,
+    "speedSpread": 0.06,
+    "trajectoryPreview": 0.5
+   },
+   "powderStore": {
+    "start": 55,
+    "capacity": 60,
+    "resupplyEvery": 5.5,
+    "resupply": true
+   },
+   "fortGuns": {
+    "count": 0,
+    "spot": "wall",
+    "reload": 2.8,
+    "ball": "light",
+    "aimError": 6,
+    "leadTarget": false,
+    "maxRange": 32,
+    "aimTime": 0.6,
+    "barrelLength": 1.1,
+    "fallTilt": 50,
+    "fallDrop": 0.8,
+    "hitChance": 0.5
+   },
+   "brick": {
+    "jointBreakForce": 364,
+    "jointBreakTorque": 125.99999999999999
+   },
+   "rampart": {
+    "level": 0,
+    "heights": [
+     0,
+     0.3,
+     0.5,
+     0.72
+    ],
+    "width": 2.2,
+    "fascines": 3
+   }
+  },
+  {
+   "key": "masonry",
+   "l": 3,
+   "playerCannon": {
+    "x": 8.4,
+    "hp": 100,
+    "minAngle": 0,
+    "maxAngle": 75,
+    "turnSpeed": 35,
+    "barrelLength": 1.5,
+    "repairTime": 12,
+    "spread": 2.5,
+    "speedSpread": 0.06,
+    "trajectoryPreview": 0.5
+   },
+   "powderStore": {
+    "start": 55,
+    "capacity": 60,
+    "resupplyEvery": 5.5,
+    "resupply": true
+   },
+   "fortGuns": {
+    "count": 0,
+    "spot": "wall",
+    "reload": 2.8,
+    "ball": "light",
+    "aimError": 6,
+    "leadTarget": false,
+    "maxRange": 32,
+    "aimTime": 0.6,
+    "barrelLength": 1.1,
+    "fallTilt": 50,
+    "fallDrop": 0.8,
+    "hitChance": 0.5
+   },
+   "brick": {
+    "jointBreakForce": 416,
+    "jointBreakTorque": 144
+   },
+   "rampart": {
+    "level": 0,
+    "heights": [
+     0,
+     0.3,
+     0.5,
+     0.72
+    ],
+    "width": 2.2,
+    "fascines": 3
+   }
+  },
+  {
+   "key": "masonry",
+   "l": 4,
+   "playerCannon": {
+    "x": 8.4,
+    "hp": 100,
+    "minAngle": 0,
+    "maxAngle": 75,
+    "turnSpeed": 35,
+    "barrelLength": 1.5,
+    "repairTime": 12,
+    "spread": 2.5,
+    "speedSpread": 0.06,
+    "trajectoryPreview": 0.5
+   },
+   "powderStore": {
+    "start": 55,
+    "capacity": 60,
+    "resupplyEvery": 5.5,
+    "resupply": true
+   },
+   "fortGuns": {
+    "count": 0,
+    "spot": "wall",
+    "reload": 2.8,
+    "ball": "light",
+    "aimError": 6,
+    "leadTarget": false,
+    "maxRange": 32,
+    "aimTime": 0.6,
+    "barrelLength": 1.1,
+    "fallTilt": 50,
+    "fallDrop": 0.8,
+    "hitChance": 0.5
+   },
+   "brick": {
+    "jointBreakForce": 468,
+    "jointBreakTorque": 162
+   },
+   "rampart": {
+    "level": 0,
+    "heights": [
+     0,
+     0.3,
+     0.5,
+     0.72
+    ],
+    "width": 2.2,
+    "fascines": 3
+   }
+  },
+  {
+   "key": "masonry",
+   "l": 5,
+   "playerCannon": {
+    "x": 8.4,
+    "hp": 100,
+    "minAngle": 0,
+    "maxAngle": 75,
+    "turnSpeed": 35,
+    "barrelLength": 1.5,
+    "repairTime": 12,
+    "spread": 2.5,
+    "speedSpread": 0.06,
+    "trajectoryPreview": 0.5
+   },
+   "powderStore": {
+    "start": 55,
+    "capacity": 60,
+    "resupplyEvery": 5.5,
+    "resupply": true
+   },
+   "fortGuns": {
+    "count": 0,
+    "spot": "wall",
+    "reload": 2.8,
+    "ball": "light",
+    "aimError": 6,
+    "leadTarget": false,
+    "maxRange": 32,
+    "aimTime": 0.6,
+    "barrelLength": 1.1,
+    "fallTilt": 50,
+    "fallDrop": 0.8,
+    "hitChance": 0.5
+   },
+   "brick": {
+    "jointBreakForce": 520,
+    "jointBreakTorque": 180
+   },
+   "rampart": {
+    "level": 0,
+    "heights": [
+     0,
+     0.3,
+     0.5,
+     0.72
+    ],
+    "width": 2.2,
+    "fascines": 3
+   }
+  },
+  {
+   "key": "rampart",
+   "l": 0,
+   "playerCannon": {
+    "x": 8.4,
+    "hp": 100,
+    "minAngle": 0,
+    "maxAngle": 75,
+    "turnSpeed": 35,
+    "barrelLength": 1.5,
+    "repairTime": 12,
+    "spread": 2.5,
+    "speedSpread": 0.06,
+    "trajectoryPreview": 0.5
+   },
+   "powderStore": {
+    "start": 55,
+    "capacity": 60,
+    "resupplyEvery": 5.5,
+    "resupply": true
+   },
+   "fortGuns": {
+    "count": 0,
+    "spot": "wall",
+    "reload": 2.8,
+    "ball": "light",
+    "aimError": 6,
+    "leadTarget": false,
+    "maxRange": 32,
+    "aimTime": 0.6,
+    "barrelLength": 1.1,
+    "fallTilt": 50,
+    "fallDrop": 0.8,
+    "hitChance": 0.5
+   },
+   "brick": {
+    "jointBreakForce": 260,
+    "jointBreakTorque": 90
+   },
+   "rampart": {
+    "level": 0,
+    "heights": [
+     0,
+     0.3,
+     0.5,
+     0.72
+    ],
+    "width": 2.2,
+    "fascines": 3
+   }
+  },
+  {
+   "key": "rampart",
+   "l": 1,
+   "playerCannon": {
+    "x": 8.4,
+    "hp": 100,
+    "minAngle": 0,
+    "maxAngle": 75,
+    "turnSpeed": 35,
+    "barrelLength": 1.5,
+    "repairTime": 12,
+    "spread": 2.5,
+    "speedSpread": 0.06,
+    "trajectoryPreview": 0.5
+   },
+   "powderStore": {
+    "start": 55,
+    "capacity": 60,
+    "resupplyEvery": 5.5,
+    "resupply": true
+   },
+   "fortGuns": {
+    "count": 0,
+    "spot": "wall",
+    "reload": 2.8,
+    "ball": "light",
+    "aimError": 6,
+    "leadTarget": false,
+    "maxRange": 32,
+    "aimTime": 0.6,
+    "barrelLength": 1.1,
+    "fallTilt": 50,
+    "fallDrop": 0.8,
+    "hitChance": 0.5
+   },
+   "brick": {
+    "jointBreakForce": 260,
+    "jointBreakTorque": 90
+   },
+   "rampart": {
+    "level": 1,
+    "heights": [
+     0,
+     0.3,
+     0.5,
+     0.72
+    ],
+    "width": 2.2,
+    "fascines": 3
+   }
+  },
+  {
+   "key": "rampart",
+   "l": 2,
+   "playerCannon": {
+    "x": 8.4,
+    "hp": 100,
+    "minAngle": 0,
+    "maxAngle": 75,
+    "turnSpeed": 35,
+    "barrelLength": 1.5,
+    "repairTime": 12,
+    "spread": 2.5,
+    "speedSpread": 0.06,
+    "trajectoryPreview": 0.5
+   },
+   "powderStore": {
+    "start": 55,
+    "capacity": 60,
+    "resupplyEvery": 5.5,
+    "resupply": true
+   },
+   "fortGuns": {
+    "count": 0,
+    "spot": "wall",
+    "reload": 2.8,
+    "ball": "light",
+    "aimError": 6,
+    "leadTarget": false,
+    "maxRange": 32,
+    "aimTime": 0.6,
+    "barrelLength": 1.1,
+    "fallTilt": 50,
+    "fallDrop": 0.8,
+    "hitChance": 0.5
+   },
+   "brick": {
+    "jointBreakForce": 260,
+    "jointBreakTorque": 90
+   },
+   "rampart": {
+    "level": 2,
+    "heights": [
+     0,
+     0.3,
+     0.5,
+     0.72
+    ],
+    "width": 2.2,
+    "fascines": 3
+   }
+  },
+  {
+   "key": "rampart",
+   "l": 3,
+   "playerCannon": {
+    "x": 8.4,
+    "hp": 100,
+    "minAngle": 0,
+    "maxAngle": 75,
+    "turnSpeed": 35,
+    "barrelLength": 1.5,
+    "repairTime": 12,
+    "spread": 2.5,
+    "speedSpread": 0.06,
+    "trajectoryPreview": 0.5
+   },
+   "powderStore": {
+    "start": 55,
+    "capacity": 60,
+    "resupplyEvery": 5.5,
+    "resupply": true
+   },
+   "fortGuns": {
+    "count": 0,
+    "spot": "wall",
+    "reload": 2.8,
+    "ball": "light",
+    "aimError": 6,
+    "leadTarget": false,
+    "maxRange": 32,
+    "aimTime": 0.6,
+    "barrelLength": 1.1,
+    "fallTilt": 50,
+    "fallDrop": 0.8,
+    "hitChance": 0.5
+   },
+   "brick": {
+    "jointBreakForce": 260,
+    "jointBreakTorque": 90
+   },
+   "rampart": {
+    "level": 3,
+    "heights": [
+     0,
+     0.3,
+     0.5,
+     0.72
+    ],
+    "width": 2.2,
+    "fascines": 3
+   }
+  }
+ ],
+ "fmtNum": [
+  [
+   0,
+   1,
+   "0"
+  ],
+  [
+   0,
+   2,
+   "0"
+  ],
+  [
+   1,
+   1,
+   "1"
+  ],
+  [
+   1,
+   2,
+   "1"
+  ],
+  [
+   2.5,
+   1,
+   "2,5"
+  ],
+  [
+   2.5,
+   2,
+   "2,5"
+  ],
+  [
+   2.05,
+   1,
+   "2"
+  ],
+  [
+   2.05,
+   2,
+   "2,05"
+  ],
+  [
+   2.25,
+   1,
+   "2,3"
+  ],
+  [
+   2.25,
+   2,
+   "2,25"
+  ],
+  [
+   12,
+   1,
+   "12"
+  ],
+  [
+   12,
+   2,
+   "12"
+  ],
+  [
+   1,
+   1,
+   "1"
+  ],
+  [
+   1,
+   2,
+   "1"
+  ],
+  [
+   0.30000000000000004,
+   1,
+   "0,3"
+  ],
+  [
+   0.30000000000000004,
+   2,
+   "0,3"
+  ],
+  [
+   5.55,
+   1,
+   "5,5"
+  ],
+  [
+   5.55,
+   2,
+   "5,55"
+  ],
+  [
+   1.005,
+   1,
+   "1"
+  ],
+  [
+   1.005,
+   2,
+   "1"
+  ],
+  [
+   32,
+   1,
+   "32"
+  ],
+  [
+   32,
+   2,
+   "32"
+  ],
+  [
+   39.999,
+   1,
+   "40"
+  ],
+  [
+   39.999,
+   2,
+   "40"
+  ],
+  [
+   -0.04,
+   1,
+   "0"
+  ],
+  [
+   -0.04,
+   2,
+   "-0,04"
+  ],
+  [
+   1234.5678,
+   1,
+   "1234,6"
+  ],
+  [
+   1234.5678,
+   2,
+   "1234,57"
+  ]
+ ],
+ "plural": [
+  [
+   0,
+   "кораблей"
+  ],
+  [
+   1,
+   "корабль"
+  ],
+  [
+   2,
+   "корабля"
+  ],
+  [
+   3,
+   "корабля"
+  ],
+  [
+   4,
+   "корабля"
+  ],
+  [
+   5,
+   "кораблей"
+  ],
+  [
+   6,
+   "кораблей"
+  ],
+  [
+   7,
+   "кораблей"
+  ],
+  [
+   8,
+   "кораблей"
+  ],
+  [
+   9,
+   "кораблей"
+  ],
+  [
+   10,
+   "кораблей"
+  ],
+  [
+   11,
+   "кораблей"
+  ],
+  [
+   12,
+   "кораблей"
+  ],
+  [
+   13,
+   "кораблей"
+  ],
+  [
+   14,
+   "кораблей"
+  ],
+  [
+   15,
+   "кораблей"
+  ],
+  [
+   16,
+   "кораблей"
+  ],
+  [
+   17,
+   "кораблей"
+  ],
+  [
+   18,
+   "кораблей"
+  ],
+  [
+   19,
+   "кораблей"
+  ],
+  [
+   20,
+   "кораблей"
+  ],
+  [
+   21,
+   "корабль"
+  ],
+  [
+   22,
+   "корабля"
+  ],
+  [
+   23,
+   "корабля"
+  ],
+  [
+   24,
+   "корабля"
+  ],
+  [
+   25,
+   "кораблей"
+  ],
+  [
+   26,
+   "кораблей"
+  ],
+  [
+   27,
+   "кораблей"
+  ],
+  [
+   28,
+   "кораблей"
+  ],
+  [
+   29,
+   "кораблей"
+  ],
+  [
+   30,
+   "кораблей"
+  ],
+  [
+   31,
+   "корабль"
+  ],
+  [
+   32,
+   "корабля"
+  ],
+  [
+   33,
+   "корабля"
+  ],
+  [
+   34,
+   "корабля"
+  ],
+  [
+   35,
+   "кораблей"
+  ],
+  [
+   36,
+   "кораблей"
+  ],
+  [
+   37,
+   "кораблей"
+  ],
+  [
+   38,
+   "кораблей"
+  ],
+  [
+   39,
+   "кораблей"
+  ],
+  [
+   40,
+   "кораблей"
+  ],
+  [
+   41,
+   "корабль"
+  ],
+  [
+   42,
+   "корабля"
+  ],
+  [
+   43,
+   "корабля"
+  ],
+  [
+   44,
+   "корабля"
+  ],
+  [
+   45,
+   "кораблей"
+  ],
+  [
+   46,
+   "кораблей"
+  ],
+  [
+   47,
+   "кораблей"
+  ],
+  [
+   48,
+   "кораблей"
+  ],
+  [
+   49,
+   "кораблей"
+  ],
+  [
+   50,
+   "кораблей"
+  ],
+  [
+   51,
+   "корабль"
+  ],
+  [
+   52,
+   "корабля"
+  ],
+  [
+   53,
+   "корабля"
+  ],
+  [
+   54,
+   "корабля"
+  ],
+  [
+   55,
+   "кораблей"
+  ],
+  [
+   56,
+   "кораблей"
+  ],
+  [
+   57,
+   "кораблей"
+  ],
+  [
+   58,
+   "кораблей"
+  ],
+  [
+   59,
+   "кораблей"
+  ],
+  [
+   60,
+   "кораблей"
+  ],
+  [
+   61,
+   "корабль"
+  ],
+  [
+   62,
+   "корабля"
+  ],
+  [
+   63,
+   "корабля"
+  ],
+  [
+   64,
+   "корабля"
+  ],
+  [
+   65,
+   "кораблей"
+  ],
+  [
+   66,
+   "кораблей"
+  ],
+  [
+   67,
+   "кораблей"
+  ],
+  [
+   68,
+   "кораблей"
+  ],
+  [
+   69,
+   "кораблей"
+  ],
+  [
+   70,
+   "кораблей"
+  ],
+  [
+   71,
+   "корабль"
+  ],
+  [
+   72,
+   "корабля"
+  ],
+  [
+   73,
+   "корабля"
+  ],
+  [
+   74,
+   "корабля"
+  ],
+  [
+   75,
+   "кораблей"
+  ],
+  [
+   76,
+   "кораблей"
+  ],
+  [
+   77,
+   "кораблей"
+  ],
+  [
+   78,
+   "кораблей"
+  ],
+  [
+   79,
+   "кораблей"
+  ],
+  [
+   80,
+   "кораблей"
+  ],
+  [
+   81,
+   "корабль"
+  ],
+  [
+   82,
+   "корабля"
+  ],
+  [
+   83,
+   "корабля"
+  ],
+  [
+   84,
+   "корабля"
+  ],
+  [
+   85,
+   "кораблей"
+  ],
+  [
+   86,
+   "кораблей"
+  ],
+  [
+   87,
+   "кораблей"
+  ],
+  [
+   88,
+   "кораблей"
+  ],
+  [
+   89,
+   "кораблей"
+  ],
+  [
+   90,
+   "кораблей"
+  ],
+  [
+   91,
+   "корабль"
+  ],
+  [
+   92,
+   "корабля"
+  ],
+  [
+   93,
+   "корабля"
+  ],
+  [
+   94,
+   "корабля"
+  ],
+  [
+   95,
+   "кораблей"
+  ],
+  [
+   96,
+   "кораблей"
+  ],
+  [
+   97,
+   "кораблей"
+  ],
+  [
+   98,
+   "кораблей"
+  ],
+  [
+   99,
+   "кораблей"
+  ],
+  [
+   100,
+   "кораблей"
+  ],
+  [
+   101,
+   "корабль"
+  ],
+  [
+   102,
+   "корабля"
+  ],
+  [
+   103,
+   "корабля"
+  ],
+  [
+   104,
+   "корабля"
+  ],
+  [
+   105,
+   "кораблей"
+  ],
+  [
+   106,
+   "кораблей"
+  ],
+  [
+   107,
+   "кораблей"
+  ],
+  [
+   108,
+   "кораблей"
+  ],
+  [
+   109,
+   "кораблей"
+  ],
+  [
+   110,
+   "кораблей"
+  ],
+  [
+   111,
+   "кораблей"
+  ],
+  [
+   112,
+   "кораблей"
+  ],
+  [
+   113,
+   "кораблей"
+  ],
+  [
+   114,
+   "кораблей"
+  ],
+  [
+   115,
+   "кораблей"
+  ],
+  [
+   116,
+   "кораблей"
+  ],
+  [
+   117,
+   "кораблей"
+  ],
+  [
+   118,
+   "кораблей"
+  ],
+  [
+   119,
+   "кораблей"
+  ],
+  [
+   120,
+   "кораблей"
+  ],
+  [
+   121,
+   "корабль"
+  ],
+  [
+   122,
+   "корабля"
+  ],
+  [
+   123,
+   "корабля"
+  ],
+  [
+   124,
+   "корабля"
+  ],
+  [
+   125,
+   "кораблей"
+  ],
+  [
+   126,
+   "кораблей"
+  ],
+  [
+   127,
+   "кораблей"
+  ],
+  [
+   128,
+   "кораблей"
+  ],
+  [
+   129,
+   "кораблей"
+  ],
+  [
+   130,
+   "кораблей"
+  ],
+  [
+   111,
+   "кораблей"
+  ],
+  [
+   112,
+   "кораблей"
+  ],
+  [
+   114,
+   "кораблей"
+  ],
+  [
+   121,
+   "корабль"
+  ],
+  [
+   1001,
+   "корабль"
+  ],
+  [
+   1011,
+   "кораблей"
+  ]
+ ]
+}
