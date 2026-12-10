@@ -4,6 +4,14 @@ library;
 export 'src/ballistics/ballistics.dart';
 export 'src/ballistics/js_math.dart';
 export 'src/ballistics/terrain.dart';
+export 'src/battle/entities.dart';
+export 'src/battle/events.dart';
+export 'src/battle/game.dart';
+export 'src/battle/particles.dart';
+export 'src/battle/results.dart';
+export 'src/battle/tutorial.dart';
+export 'src/battle/tutorial_fns.dart';
+export 'src/bot/bot.dart';
 export 'src/config/build_config.dart';
 // ShoreConfig скрыт: имя занято пробой (src/probe/probe_config.dart), тесты пробы берут его из core.dart.
 export 'src/config/game_config.dart' hide ShoreConfig;

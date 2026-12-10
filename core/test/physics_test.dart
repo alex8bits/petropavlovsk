@@ -1,3 +1,5 @@
+import 'dart:math' show Random;
+
 import 'package:core/core.dart';
 import 'package:forge2d/forge2d.dart' as f2d;
 import 'package:forge2d/forge2d.dart' show Body, BodyDef, BodyType, Vector2;
@@ -136,5 +138,27 @@ void main() {
     expect(p.applyBuoyancySimple(body, 0.32, 0.2), isTrue);
     final sub = p.applyBuoyancyPoints(body, const [BuoyPoint(0, 0, 0.3)], 0.4);
     expect(sub, greaterThan(0));
+  });
+
+  test('buildBricks: shade с fx в [0,85; 1,15], без fx — 1', () {
+    List<Brick> build(Random? fx) {
+      final p = Physics(basePhysicsConfig)..create();
+      final ground = p.world.createBody(BodyDef(type: BodyType.static));
+      return p.buildBricks(
+        rects: const [
+          BrickRect(0.4, 0.2, 0.8, 0.4),
+          BrickRect(0.4, 0.6, 0.8, 0.4),
+          BrickRect(1.2, 0.2, 0.8, 0.4),
+        ],
+        material: basePhysicsConfig.brick.stone,
+        anchorBody: ground,
+        fx: fx,
+      );
+    }
+
+    for (final b in build(Random(3))) {
+      expect(b.shade, inInclusiveRange(0.85, 1.15));
+    }
+    expect(build(null).every((b) => b.shade == 1), isTrue);
   });
 }

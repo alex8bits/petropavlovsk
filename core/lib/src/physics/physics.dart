@@ -10,6 +10,10 @@ import 'package:forge2d/forge2d.dart' as f2d;
 import 'bricks.dart';
 import 'physics_config.dart';
 
+/// Сила к центру масс (planck `applyForceToCenter`): в forge2d такого метода нет;
+/// `applyForce` без `point` берёт `worldCenter` (момента нет) и будит тело.
+void applyForceToCenter(Body b, Vector2 f) => b.applyForce(f);
+
 class Physics {
   Physics(this.cfg);
 
@@ -160,7 +164,7 @@ class Physics {
   /// rects — центры кирпичей. Если задан frame, координаты локальные
   /// относительно него, иначе — мировые. Касающиеся кирпичи свариваются ломкими
   /// соединениями; кирпичи, для которых onBase(rect) == true, привариваются
-  /// к anchorBody. r.weld — индексы в rects: эти доски свариваются с r явно.
+  /// к anchorBody. fx — генератор оттенка кирпичей (`shade`); без него shade = 1. r.weld — индексы в rects: эти доски свариваются с r явно.
   List<Brick> buildBricks({
     required List<BrickRect> rects,
     required BrickMaterial material,
@@ -168,6 +172,7 @@ class Physics {
     required Body anchorBody,
     bool Function(BrickRect r)? onBase,
     Object? owner,
+    math.Random? fx,
   }) {
     final bricks = <Brick>[];
     final welded = <String>{};
@@ -203,6 +208,7 @@ class Physics {
         tag: r.tag,
         localHome: frame != null ? Pt(r.x, r.y) : null,
       );
+      if (fx != null) brick.shade = 0.85 + fx.nextDouble() * 0.3;
       body.userData = brick;
       bricks.add(brick);
     }

@@ -50,6 +50,12 @@ class Brick {
   final Set<Joint> joints = {};
   bool alive = true;
 
+  /// Сколько секунд кирпич в воде (`br.wet` в `Game.step`).
+  double wet = 0;
+
+  /// Оттенок кирпича для рисунка: 0,85…1,15 (1 — без разброса).
+  double shade = 1;
+
   /// Мировая позиция при постройке.
   Vector2 home;
   String? tag;
