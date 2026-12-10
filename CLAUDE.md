@@ -47,6 +47,11 @@ node server.js
 | `js/screens.js` | `Screens`: HTML экранов (меню, карта кампании — морская лоция губы `MapGeo`, мастерская — два уровня: разделы `workshopSections` → улучшения раздела (`App.params.section`), брифинг, пауза, итоги, эпилог — текст в `Levels.epilogue`, кнопка в итогах последнего боя и на карте пройденной кампании) |
 | `js/app.js` | `App`: переключатель экранов, ввод, игровой цикл. Экраны — HTML в `#ui` поверх канваса, стили в `css/ui.css` |
 | `tools/bot.js` | `Bot`: бот для баланса, в игру не подключён (загрузка — комментарий в файле). `Bot.run(id, {passive, ball, profile})`, `Bot.campaign({profile, runs})` |
+| `tools/node-env.js` | `loadGame(root, {physics, seed})` — скрипты игры в `vm`-контексте Node с заглушкой `localStorage`, для выгрузок Flutter-порта и `tools/bot-node.js`. Без опций — без planck и отрисовки; `{ physics: true }` — ещё planck 1.0.0 (из `tools/.cache/` или `PLANCK_JS`, при отсутствии скачивается), `js/physics.js`, заглушки `Sound` и `Settings`; `{ seed }` — `Math.random` с зерном (mulberry32) |
+| `tools/export-data.js` | Выгрузка данных для Flutter-порта: `BASE_CFG`, батареи, уровни, главы и эпилог, мастерская → JSON в `../petropavlovsk_flutter/core/assets/data`; функции из данных — маркер `{"$fn": id, "src"}`. Запускать после каждой правки данных или баланса |
+| `tools/export-reference.js` | Эталонные ответы JS (`buildConfig`, мастерская, профиль, `fmtNum`/`plural`, баллистика, `entities.json` — с настоящей физикой planck) → `../petropavlovsk_flutter/core/test/reference` для Dart-тестов порта |
+| `tools/bot-node.js` | Веб-бот в Node (planck, зерно на прогон) → `bot_web_<profile>[_passive].json` в `core/test/reference` порта. Флаги: `--profile zero\|max --runs N [--passive] [--ids a,b] [--seed S] [--out file]` |
+| `tools/mechanics-node.js` | Сценарии механик M1–M8 в Node (planck) → `mechanics_web.json` в `core/test/reference` порта. Флаги: `--only M1,M2 --seeds N --out file`; полный прогон ~30 мин |
 
 Единицы — метры, секунды, кг; ось Y вверх. Фиксированный шаг 1/60 с.
 
