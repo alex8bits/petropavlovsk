@@ -1,7 +1,9 @@
+import 'package:core/core.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
-import 'probe_screen.dart';
+import 'data/asset_data.dart';
+import 'launcher_screen.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -10,19 +12,21 @@ Future<void> main() async {
     DeviceOrientation.landscapeRight,
   ]);
   await SystemChrome.setEnabledSystemUIMode(SystemUiMode.immersiveSticky);
-  runApp(const ProbeApp());
+  final data = await loadGameDataFromAssets();
+  runApp(PetropavlovskApp(data));
 }
 
-class ProbeApp extends StatelessWidget {
-  const ProbeApp({super.key});
+class PetropavlovskApp extends StatelessWidget {
+  final GameData data;
+  const PetropavlovskApp(this.data, {super.key});
 
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
-      title: 'Проба физики',
+      title: 'Петропавловск',
       debugShowCheckedModeBanner: false,
       theme: ThemeData.dark(useMaterial3: true),
-      home: const ProbeScreen(),
+      home: LauncherScreen(data),
     );
   }
 }

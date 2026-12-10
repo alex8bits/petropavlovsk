@@ -86,3 +86,51 @@ node tools/bot-node.js --profile zero --runs 4 --passive
 [--passive] [--ids a,b] [--seed S] [--out <file>]`. По умолчанию эталоны пишутся в `core/test/reference/`.
 
 Отчёт этапа 2 и сверка с вебом — [docs/stage2-report.md](docs/stage2-report.md).
+
+## Бой на телефоне (этап 3)
+
+Бой с простой графикой: сцена (`CustomPainter`), панель и кнопки — виджеты в `Stack`, без Flame
+(отступление от плана, решение пользователя; дизайн — `.claude/thoughts/design/` веб-репо). Логика боя — та же, что в `core/`.
+
+Запуск (из корня порта):
+
+```
+cd app && flutter run -d <id>            # телефон по USB; замер FPS — с --profile
+cd app && flutter run --profile -d <id>
+cd app && flutter run -d chrome          # только для разработки
+```
+
+Экран «Выбор боя»: профиль (без прокачки / полная), «Подсказки», «Показывать FPS», «Проба физики».
+
+Управление на телефоне (альбомная ориентация):
+
+- протяжка пальцем вверх-вниз — угол (8 px на градус, `kAimPxPerDeg` в `app/lib/battle/controls.dart`);
+- ▲ ▼ — слева внизу (удержание, как ↑↓);
+- «Огонь!» — справа внизу;
+- порох 1–5 и ядро — слева сверху;
+- ⏸ (вверху по центру), «Назад» и сворачивание приложения — пауза.
+
+Клавиши в Chrome: ↑↓ (и W/S) — угол, ←→ — порох, пробел — выстрел, Q — ядро, Esc — пауза.
+
+Файлы `app/lib/battle/`:
+
+- `battle_route.dart` — `openBattle`: открывает экран боя маршрутом;
+- `battle_screen.dart` — экран боя: цикл с фиксированным шагом 1/60 с, пауза, «Назад», сворачивание, клавиши, итоги;
+- `camera.dart` — `BattleCamera`: мир 48 × 27 м вписан в экран, ось Y вверх;
+- `scene_painter.dart` — `paintScene`/`ScenePainter`: сцена на `CustomPainter` (тела, вода, ядра, пушка, траектория, полосы кораблей);
+- `hud_state.dart` — неизменяемый снимок значений панели (`FireState`, полосы своих кораблей);
+- `hud.dart` — `BattleHud`: панель боя виджетами, обновляется только при изменении снимка;
+- `controls.dart` — `AimDragLayer` (протяжка), `HoldButton` (▲ ▼), `FireButton` («Огонь!»), `kAimPxPerDeg`;
+- `perf.dart` — `PerfMeter`: FPS и средние / p95 времени шага и отрисовки (оверлей «Показывать FPS»).
+
+Прочее:
+
+- `app/lib/data/asset_data.dart` — `loadGameDataFromAssets`: читает JSON из ассетов пакета `core` и разбирает `GameData`;
+- `app/lib/launcher_screen.dart` — экран «Выбор боя» и пункт «Проба физики»;
+- ассеты данных — `core/pubspec.yaml`, `flutter: assets: - assets/data/` (пакет `core`, путь `packages/core/assets/data/`).
+
+Тесты приложения:
+
+```
+cd app && flutter test
+```
