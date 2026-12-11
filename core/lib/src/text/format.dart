@@ -33,3 +33,28 @@ String plural(int n, String one, String few, String many) {
   if (m10 >= 2 && m10 <= 4 && (m100 < 12 || m100 > 14)) return few;
   return many;
 }
+
+/// Время `М:СС` (js/screens.js `fmtTime`): `fmtTime(75)` → «1:15».
+String fmtTime(num sec) {
+  final m = (sec / 60).floor();
+  final s = (sec % 60).floor();
+  return '$m:${s.toString().padLeft(2, '0')}';
+}
+
+/// Сумма с группами по три цифры через неразрывный пробел и «руб.»
+/// (`n.toLocaleString('ru-RU') + ' руб.'`): `rub(12345)` → «12 345 руб.» (U+00A0).
+/// Только целые неотрицательные (как в данных).
+String rub(num n) {
+  final v = n.round();
+  final digits = v.abs().toString();
+  final b = StringBuffer(v < 0 ? '-' : '');
+  for (var i = 0; i < digits.length; i++) {
+    if (i > 0 && (digits.length - i) % 3 == 0) b.write(' ');
+    b.write(digits[i]);
+  }
+  return '$b руб.';
+}
+
+/// Число, как его печатает JS в шаблонной строке: целое без «.0», дробное с точкой.
+String jsNum(num n) =>
+    n == n.truncate() && n.isFinite ? n.truncate().toString() : n.toString();

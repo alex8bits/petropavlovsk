@@ -53,4 +53,18 @@ void main() {
     expect(lerp(2.5, 1.0, 0, 5), 2.5);
     expect(lerp(2.5, 1.0, 5, 5), 1.0);
   });
+
+  test('fmtTime и rub: границы', () {
+    expect(fmtTime(0), '0:00');
+    expect(fmtTime(59.9), '0:59');
+    expect(fmtTime(3599), '59:59');
+    expect(rub(999), '999 руб.');
+    expect(rub(1000), '1\u00a0000 руб.');
+    expect(rub(1234567.0), '1\u00a0234\u00a0567 руб.');
+  });
+
+  test('jsNum: целые без дробной части', () {
+    expect(jsNum(50.0), '50');
+    expect(jsNum(5.5), '5.5');
+  });
 }

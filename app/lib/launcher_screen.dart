@@ -1,7 +1,7 @@
 import 'package:core/core.dart';
 import 'package:flutter/material.dart';
 
-import 'battle/battle_route.dart';
+import 'app_controller.dart';
 import 'probe_screen.dart';
 
 /// Выбранные в лаунчере параметры боя.
@@ -26,8 +26,8 @@ class BattleOptions {
 
 /// Служебный экран «Выбор боя».
 class LauncherScreen extends StatefulWidget {
-  final GameData data;
-  const LauncherScreen(this.data, {super.key});
+  final AppController controller;
+  const LauncherScreen(this.controller, {super.key});
 
   @override
   State<LauncherScreen> createState() => _LauncherScreenState();
@@ -40,9 +40,12 @@ class _LauncherScreenState extends State<LauncherScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final levels = widget.data.levels.list;
+    final levels = widget.controller.data.levels.list;
     return Scaffold(
-      appBar: AppBar(title: const Text('Выбор боя')),
+      appBar: AppBar(
+        title: const Text('Выбор боя'),
+        leading: BackButton(onPressed: widget.controller.openSettings),
+      ),
       body: SafeArea(
         child: Row(
           children: [
@@ -60,15 +63,16 @@ class _LauncherScreenState extends State<LauncherScreen> {
                           style: FilledButton.styleFrom(
                             alignment: Alignment.centerLeft,
                           ),
-                          onPressed: () => openBattle(
-                            context,
+                          onPressed: () => widget.controller.startDebugBattle(
                             l,
                             BattleOptions(
-                              data: widget.data,
+                              data: widget.controller.data,
                               profile: _profile,
                               hints: _hints,
                               showPerf: _showPerf,
-                            ),
+                            ).profileMap(),
+                            hints: _hints,
+                            showPerf: _showPerf,
                           ),
                           child: Text('${l.n}. ${l.title}'),
                         ),

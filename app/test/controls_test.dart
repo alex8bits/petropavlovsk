@@ -1,12 +1,24 @@
 import 'package:core/core.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:petropavlovsk/app_controller.dart';
 import 'package:petropavlovsk/battle/battle_screen.dart';
 import 'package:petropavlovsk/battle/controls.dart';
 import 'package:petropavlovsk/battle/hud.dart';
 import 'package:petropavlovsk/battle/hud_state.dart';
 import 'package:petropavlovsk/data/asset_data.dart';
 import 'package:petropavlovsk/launcher_screen.dart';
+
+AppController debugController(GameData data, String id, BattleOptions o) {
+  final storage = MemoryStorage();
+  final c = AppController(
+    data: data,
+    profile: Profile(data, storage)..load(),
+    settings: Settings(storage)..load(),
+  );
+  c.startDebugBattle(data.levels.get(id)!, o.profileMap(), hints: o.hints, showPerf: o.showPerf);
+  return c;
+}
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
@@ -68,8 +80,7 @@ void main() {
     await tester.pumpWidget(
       MaterialApp(
         home: BattleScreen(
-          level: data.levels.get('training')!,
-          options: options,
+          controller: debugController(data, 'training', options),
         ),
       ),
     );
@@ -173,8 +184,7 @@ void main() {
     await tester.pumpWidget(
       MaterialApp(
         home: BattleScreen(
-          level: data.levels.get('aurora-defence')!,
-          options: options,
+          controller: debugController(data, 'aurora-defence', options),
         ),
       ),
     );

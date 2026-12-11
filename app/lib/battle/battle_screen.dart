@@ -8,14 +8,12 @@ import 'package:flutter/material.dart';
 import 'package:flutter/scheduler.dart';
 import 'package:flutter/services.dart';
 
-import '../launcher_screen.dart';
+import '../app_controller.dart';
 import 'controls.dart';
 import 'hud.dart';
 import 'hud_state.dart';
 import 'perf.dart';
 import 'scene_painter.dart';
-
-const _panel = Color(0xCC1E2228);
 
 /// Перерисовка по требованию цикла.
 class _Repaint extends ChangeNotifier {
@@ -42,8 +40,8 @@ class _TimedPainter extends CustomPainter {
 }
 
 class BattleScreen extends StatefulWidget {
-  final LevelDef level;
-  final BattleOptions options;
+  final AppController controller;
+
   /// Вызывается перед каждым шагом боя (только для тестов).
   @visibleForTesting
   final void Function(Game g)? beforeStep;
@@ -54,8 +52,7 @@ class BattleScreen extends StatefulWidget {
 
   const BattleScreen({
     super.key,
-    required this.level,
-    required this.options,
+    required this.controller,
     this.beforeStep,
     this.maxCatchUp = 0.1,
   });
@@ -66,7 +63,8 @@ class BattleScreen extends StatefulWidget {
 
 class BattleScreenState extends State<BattleScreen>
     with SingleTickerProviderStateMixin {
-  late Game game;
+  AppController get _c => widget.controller;
+  Game get game => _c.game!;
 
   /// Бой — для тестов.
   @visibleForTesting
@@ -80,15 +78,16 @@ class BattleScreenState extends State<BattleScreen>
   late final ValueNotifier<HudState> hud;
   final FocusNode _focus = FocusNode(debugLabel: 'battle');
 
-  BattleResults? results;
   Duration _last = Duration.zero;
   double _acc = 0;
+  AppScreen _prevScreen = AppScreen.battle;
 
   @override
   void initState() {
     super.initState();
-    _startGame();
     hud = ValueNotifier(HudState.from(game));
+    _prevScreen = _c.screen;
+    _c.addListener(_onController);
     _ticker = createTicker(_onTick)..start();
     _lifecycle = AppLifecycleListener(
       onInactive: _pause,
@@ -97,23 +96,11 @@ class BattleScreenState extends State<BattleScreen>
     );
   }
 
-  void _startGame() {
-    game = Game(widget.options.data, events: const NoEvents());
-    game.start(
-      widget.level,
-      widget.options.profileMap(),
-      hints: widget.options.hints,
-    );
-    game.onEnd = (r) {
-      if (mounted) setState(() => results = r);
-    };
-  }
-
   @override
   void dispose() {
+    _c.removeListener(_onController);
     _ticker.dispose();
     _lifecycle.dispose();
-    game.stop();
     hud.dispose();
     _perfText.dispose();
     _focus.dispose();
@@ -122,6 +109,8 @@ class BattleScreenState extends State<BattleScreen>
   }
 
   void _onTick(Duration elapsed) {
+    // Контроллер мог уже остановить бой (итоги → «Эпилог»/«На карту»), а экран боя ещё не снят.
+    if (_c.game == null) return;
     final delta = (elapsed - _last).inMicroseconds / 1e6;
     _last = elapsed;
     _acc += math.min(widget.maxCatchUp, delta);
@@ -138,47 +127,31 @@ class BattleScreenState extends State<BattleScreen>
     _perf.frame(delta);
     hud.value = HudState.from(game);
     _repaint.notify();
-    if (widget.options.showPerf && _perf.ready) {
+    if (_c.showPerf && _perf.ready) {
       _perfText.value = _perf.summary(game.physics.world.bodies.length);
     }
   }
 
+  /// Возврат на экран боя (из паузы любой кнопкой) — вернуть фокус клавиатуре.
+  void _onController() {
+    final now = _c.screen;
+    final back = now == AppScreen.battle && _prevScreen != AppScreen.battle;
+    _prevScreen = now;
+    if (!back) return;
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted) _focus.requestFocus();
+    });
+  }
+
   // ---------- Пауза ----------
   void _pause() {
-    if (!mounted || game.state != 'play' || game.paused) return;
-    game.paused = true;
-    game.keys.clear();
-    setState(() {});
+    if (!mounted) return;
+    _c.pause();
   }
 
   void _resume() {
-    if (!game.paused) return;
-    game.paused = false;
-    game.keys.clear();
-    setState(() {});
+    _c.resume();
     _focus.requestFocus();
-  }
-
-  void _restart() {
-    game.stop();
-    _startGame();
-    results = null;
-    _acc = 0;
-    hud.value = HudState.from(game);
-    setState(() {});
-    _focus.requestFocus();
-  }
-
-  void _exit() => Navigator.of(context).pop();
-
-  void _onPop() {
-    if (results != null || game.state != 'play') {
-      _exit();
-    } else if (game.paused) {
-      _resume();
-    } else {
-      _pause();
-    }
   }
 
   // ---------- Клавиатура ----------
@@ -190,10 +163,13 @@ class BattleScreenState extends State<BattleScreen>
   };
 
   KeyEventResult _onKey(FocusNode node, KeyEvent e) {
+    if (_c.screen != AppScreen.battle && _c.screen != AppScreen.pause) {
+      return KeyEventResult.ignored;
+    }
     final k = e.logicalKey;
     if (k == LogicalKeyboardKey.escape) {
-      if (e is KeyDownEvent && results == null && game.state == 'play') {
-        game.paused ? _resume() : _pause();
+      if (e is KeyDownEvent) {
+        _c.screen == AppScreen.pause ? _resume() : _pause();
       }
       return KeyEventResult.handled;
     }
@@ -228,12 +204,7 @@ class BattleScreenState extends State<BattleScreen>
   // ---------- Сборка ----------
   @override
   Widget build(BuildContext context) {
-    return PopScope(
-      canPop: false,
-      onPopInvokedWithResult: (didPop, _) {
-        if (!didPop) _onPop();
-      },
-      child: Scaffold(
+    return Scaffold(
         backgroundColor: Colors.black,
         body: Focus(
           autofocus: true,
@@ -251,7 +222,7 @@ class BattleScreenState extends State<BattleScreen>
                 ),
               ),
               Positioned.fill(child: buildHud(context)),
-              if (widget.options.showPerf)
+              if (_c.showPerf)
                 Positioned(
                   left: 0,
                   right: 0,
@@ -272,15 +243,11 @@ class BattleScreenState extends State<BattleScreen>
                     ),
                   ),
                 ),
-              if (results == null) Positioned.fill(child: _endBanner()),
-              if (game.paused && results == null)
-                Positioned.fill(child: _pauseOverlay()),
-              if (results != null)
-                Positioned.fill(child: _resultsOverlay(results!)),
+              if (_c.screen == AppScreen.battle)
+                Positioned.fill(child: _endBanner()),
             ],
           ),
         ),
-      ),
     );
   }
 
@@ -336,91 +303,5 @@ class BattleScreenState extends State<BattleScreen>
         );
       },
     );
-  }
-
-  Widget _button(String label, VoidCallback onTap) {
-    return SizedBox(
-      height: 48,
-      child: FilledButton(
-        style: FilledButton.styleFrom(
-          minimumSize: const Size(160, 48),
-          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
-        ),
-        onPressed: onTap,
-        child: Text(label),
-      ),
-    );
-  }
-
-  Widget _card(List<Widget> children) {
-    return Stack(
-      children: [
-        const ModalBarrier(dismissible: false, color: Color(0x66000000)),
-        Center(
-          child: SingleChildScrollView(
-            child: Material(
-              color: _panel,
-              borderRadius: BorderRadius.circular(8),
-              child: Padding(
-                padding: const EdgeInsets.all(20),
-                child: DefaultTextStyle(
-                  style: const TextStyle(color: Colors.white, fontSize: 16),
-                  child: Column(
-                    mainAxisSize: MainAxisSize.min,
-                    crossAxisAlignment: CrossAxisAlignment.center,
-                    children: children,
-                  ),
-                ),
-              ),
-            ),
-          ),
-        ),
-      ],
-    );
-  }
-
-  Widget _pauseOverlay() {
-    return _card([
-      const Text(
-        'Пауза',
-        style: TextStyle(fontSize: 28, fontWeight: FontWeight.bold),
-      ),
-      const SizedBox(height: 12),
-      _button('Продолжить', _resume),
-      const SizedBox(height: 8),
-      _button('Начать бой заново', _restart),
-      const SizedBox(height: 8),
-      _button('К выбору боя', _exit),
-    ]);
-  }
-
-  Widget _resultsOverlay(BattleResults r) {
-    final lines = <String>[
-      'Потоплено ${r.sunk} из ${r.total}${r.routed > 0 ? ' (ушли разбитыми: ${r.routed})' : ''}',
-      'Точность ${(r.accuracy * 100).round()}%',
-      'Порох ${r.powderSpent}',
-      r.integrity != null
-          ? 'Крепость ${(r.integrity! * 100).round()}%'
-          : 'Свои на плаву ${r.alliesAfloat} / ${r.alliesTotal}',
-    ];
-    return _card([
-      Text(
-        r.win ? 'Победа' : 'Поражение',
-        style: const TextStyle(fontSize: 28, fontWeight: FontWeight.bold),
-      ),
-      if (r.message.isNotEmpty)
-        Padding(padding: const EdgeInsets.only(top: 4), child: Text(r.message)),
-      const SizedBox(height: 8),
-      for (final l in lines) Text(l),
-      const SizedBox(height: 8),
-      Text(
-        r.stars.map((s) => s ? '★' : '☆').join(' '),
-        style: const TextStyle(fontSize: 32, color: Color(0xFFE8B84A)),
-      ),
-      const SizedBox(height: 12),
-      _button('Ещё раз', _restart),
-      const SizedBox(height: 8),
-      _button('К выбору боя', _exit),
-    ]);
   }
 }

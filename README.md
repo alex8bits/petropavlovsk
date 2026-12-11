@@ -134,3 +134,56 @@ cd app && flutter run -d chrome          # только для разработ�
 ```
 cd app && flutter test
 ```
+
+## Экраны и кампания (этап 4)
+
+Меню, карта, брифинги, мастерская, пауза, итоги, эпилог и настройки; сквозной проход кампании — в тесте.
+Логика экранов — в `core/` (тексты, сборка видов), виджеты — в `app/`.
+
+Файлы:
+
+- `core/lib/src/screens/` — то, что считает экраны, без вёрстки: `ui_text.dart` (`UiText` — все тексты интерфейса,
+  сверены с `screens.json`), `campaign_view.dart` (`MenuView`, `CampaignView`, `nextToPlay`, `tapTarget`),
+  `briefing_view.dart`, `star_conditions.dart`, `fleet_lines.dart`, `results_view.dart` (`ResultsParams.record` /
+  `preview`, `ResultsView`), `workshop_view.dart`; `core/lib/src/text/format.dart` — `fmtTime`, `rub`;
+- `app/lib/app_controller.dart` — `AppController`: текущий экран, `act(act, id)` (кнопки брифинга и итогов),
+  `startBattle(level, {restart})` с запасом ядер на начало боя (`ammoAtStart`), `onBack()` (кнопка «Назад»),
+  итоги боя (`game.onEnd` → `ResultsParams.record` → экран итогов);
+- `app/lib/app_shell.dart` — `AppShell(controller, {beforeStep})`: Stack из фона, боя, затемнения и текущего экрана;
+  `PopScope` отдаёт «Назад» контроллеру;
+- `app/lib/ui/iron/` — набор «Чугун» (как `css/ui.css`): `IronPanel` (`iron_panel.dart`), `IronButton` и `LevelRowButton`
+  (`iron_button.dart`, подписи — прописными), `Medal`, `Stars`, `DefList`, `IronSwitch`, `SegToggle` (`iron_widgets.dart`);
+  `starText` — ★ ☆ ▲ ▼ ⏸ рисуются кодом (их нет в шрифтах); стрелки ← ↑ → ↓ в текстах уровней остаются текстом;
+- `app/lib/screens/` — экраны: `menu_screen`, `confirm_new_screen`, `map_screen` + `map_painter` (лоция и точки батарей),
+  `briefing_screen`, `workshop_screen`, `pause_screen`, `results_screen`, `epilogue_screen`, `settings_screen`, `backdrop`;
+- `app/lib/storage/prefs_storage.dart` — `PrefsStorage` на `shared_preferences`: чтение из кэша, запись в фоне; ключи
+  те же, что в вебе (`petropavlovsk.save`, `petropavlovsk.settings`), формат JSON тот же.
+
+Картинки и эталон текстов:
+
+- `app/assets/ui/` — `map_base.png` (основа карты), `title_plate.png` (доска-заголовок), `grain.png` (зерно «Чугуна»).
+  Снимаются из веба: `node tools/export-ui-art.js` в корне веб-репо (headless Edge или Chrome, нужен интернет для шрифтов).
+  Перезапускать после правки карты, доски или зерна;
+- `core/test/reference/screens.json` — тексты экранов из веба: `node tools/export-reference.js` (там же). Тесты
+  `core/test/screens/` сверяют с ним `UiText`, склонения и виды.
+
+Служебное: пункт «Служебное» в настройках (экран «Выбор боя», `LauncherScreen`) — только в отладочной сборке (`kDebugMode`).
+В релизе его нет.
+
+Отличия от веба:
+
+- касание точки батареи на карте открывает брифинг (в вебе точки на карте не нажимаются, только список боёв); закрытые точки ничего не делают;
+- «Назад»: на карте — в меню, на итогах — на карту (бой при этом останавливается), на брифинге и эпилоге — на карту;
+  на паузе — продолжить;
+- на паузе подпись ««Назад» — продолжить» вместо «Esc»; подсказка «M — звук» в приложении не показывается;
+- справка о касаниях — в настройках («Управление в бою»).
+
+Тесты:
+
+- `app/test/campaign_e2e_test.dart` — проход от меню «Продолжить» через карту, брифинг и бой 12 (бот) до итогов,
+  эпилога и карты, затем новый профиль из того же хранилища видит `campaignDone()`. Бот — подкласс `Bot`,
+  который берёт бомбы, калёное, тяжёлое (порядок `Bot.campaign`): базовый бот с одними чугунными проигрывает бой 12;
+- `app/test/support/snapshot.dart` — хелперы тестов экранов: `makeTestController` (контроллер на памяти), шрифты и зерно для снимков;
+- снимки экранов в PNG — `flutter test --dart-define=SNAPSHOTS=true test/snapshots_test.dart` (без флага — пропускаются).
+
+Готово, когда: кампания проходится от меню до эпилога, прогресс переживает перезапуск приложения.
