@@ -10,11 +10,10 @@ const { loadGame } = require('./node-env');
 const outDir = path.resolve(process.argv[2] || path.join(__dirname, '../../petropavlovsk_flutter/core/test/reference'));
 const { run, ctx, root } = loadGame();
 
-// plural живёт в js/screens.js, который загрузчик не грузит: вырезаем текст функции и выполняем в контексте
+// js/screens.js грузим целиком (функции, MapGeo, TITLE_PLATE — DOM при загрузке не трогают): из него нужны plural и экраны
+run('var Settings = Settings || { data: { sound: true, volume: 0.7, hints: true } };');
 const screensSrc = fs.readFileSync(path.join(root, 'js/screens.js'), 'utf8');
-const pluralSrc = screensSrc.match(/function plural\([\s\S]*?\r?\n}\r?\n/);
-if (!pluralSrc) throw new Error('plural не найден в js/screens.js');
-run(pluralSrc[0]);
+run(screensSrc);
 
 const Levels = run('Levels'), Profile = run('Profile'), Game = run('Game'), Entities = run('Entities');
 const UPGRADES = run('UPGRADES'), AMMO = run('AMMO');
@@ -249,6 +248,188 @@ function terrain(levelId) {
 
 const terrains = { shore: terrain('krasny-yar'), harbour: terrain('aurora-defence') };
 write('ballistics.json', { hypot, trig: { sincostan: trig, atan2 }, dragK: dragCases, terrains });
+
+// ---------- 4b. screens.json (тексты экранов из js/screens.js) ----------
+{
+  const Screens = run('Screens'), Batteries = run('Batteries');
+  const fmtTime = run('fmtTime'), rub = run('rub'), starConditions = run('starConditions'), fleetHtml = run('fleetHtml');
+  const nextToPlay = run('nextToPlay'), workshopSections = run('workshopSections'), sectionCard = run('sectionCard');
+  const setProfile = run('(p => { Profile.data = p; })');
+
+  const dec = { '&amp;': '&', '&lt;': '<', '&gt;': '>', '&quot;': '"', '&#39;': "'" };
+  const text = html => html.replace(/<[^>]+>/g, ' ').replace(/&(?:lt|gt|quot|#39);/g, m => dec[m]).replace(/&amp;/g, '&')
+    .replace(/[ \t\r\n]+/g, ' ').trim();
+  const opt = (html, re) => { const m = html.match(re); return m ? text(m[1]) : null; };
+  const attr = (attrs, name) => { const m = attrs.match(new RegExp(`${name}="([^"]*)"`)); return m ? m[1] : null; };
+  const dlPairs = html => [...html.matchAll(/<dt>([\s\S]*?)<\/dt>\s*<dd[^>]*>([\s\S]*?)<\/dd>/g)].map(m => [text(m[1]), text(m[2])]);
+  const lis = (html, cls) => {
+    const m = html.match(new RegExp(`<ul class="${cls}">([\\s\\S]*?)<\\/ul>`));
+    return m ? [...m[1].matchAll(/<li>([\s\S]*?)<\/li>/g)].map(x => text(x[1])) : [];
+  };
+  // Кнопки из блока html (по порядку); у кнопок только data-атрибуты, которые есть
+  const buttons = html => [...html.matchAll(/<button([^>]*)>([\s\S]*?)<\/button>/g)].map(m => {
+    const a = m[1], classes = (attr(a, 'class') || '').split(' ');
+    const b = { act: attr(a, 'data-act'), id: attr(a, 'data-id'), text: text(m[2]), primary: classes.includes('primary'), disabled: /\sdisabled(\s|$)/.test(a) };
+    if (classes.includes('danger')) b.danger = true;
+    for (const k of ['key', 'type', 'section', 'spot']) { const v = attr(a, `data-${k}`); if (v !== null) b[k] = v; }
+    return b;
+  });
+  const after = (html, marker) => html.slice(html.lastIndexOf(marker));
+
+  const sec = [0, 5, 59, 60, 75, 150, 3599];
+  const rubs = [0, 15, 90, 500, 1000, 12345];
+  const levelIds = levelsByN.map(l => l.id);
+
+  const mid = clone(MID);
+  levelsByN.slice(0, 3).forEach(l => { mid.levels[l.id] = { stars: [true, true, false], won: true, plays: 1, bestPowder: 50 }; });
+  mid.treasury = 500;
+  const maxP = clone(Profile.maxed());
+  for (const l of levelsByN) maxP.levels[l.id] = { stars: [true, true, true], won: true, plays: 1, bestPowder: 50 };
+  const scrProfiles = { zero: clone(Profile.fresh()), mid, max: maxP };
+
+  const points = html => [...html.matchAll(/<g class="bat (\w+)">([\s\S]*?)<\/g>/g)].map(m => ({
+    battery: null, cls: m[1], label: opt(m[2], /<text x=[^>]*>([^<]*)<\/text>/), nums: opt(m[2], /<text class="nums"[^>]*>([^<]*)<\/text>/),
+  }));
+  const batteryKeys = Object.keys(Batteries);
+
+  const upgRows = html => html.split('<div class="upg">').slice(1).map(part => {
+    const val = part.match(/<div class="upg-val">([\s\S]*?)<\/div>/);
+    const buy = part.match(/<button class="buy[^"]*"([^>]*)>([\s\S]*?)<\/button>/);
+    return {
+      name: opt(part, /<b>([\s\S]*?)<\/b>/),
+      now: val ? text(val[1].split('<span class="arrow">')[0]) : null,
+      next: val ? opt(val[1], /<span class="next">([\s\S]*?)<\/span>/) : null,
+      hint: opt(part, /<small>([\s\S]*?)<\/small>/),
+      price: buy ? text(buy[2]) : null,
+      canBuy: buy ? /class="buy primary"/.test(buy[0]) : false,
+      why: opt(part, /<small class="why">([\s\S]*?)<\/small>/),
+      maxed: /<span class="maxed">/.test(part),
+      have: opt(part, /<span class="ammo-have">([\s\S]*?)<\/span>/),
+    };
+  });
+
+  const byProfile = {};
+  for (const [pname, prof] of Object.entries(scrProfiles)) {
+    setProfile(clone(prof));
+    const menuHtml = Screens.menu();
+    const mapHtml = Screens.map();
+    const entry = {
+      nextToPlay: (nextToPlay() || {}).id || null,
+      menu: { note: opt(menuHtml, /<p class="note">([\s\S]*?)<\/p>/), buttons: buttons(after(menuHtml, '<div class="col">')) },
+      map: {
+        chapters: [...mapHtml.matchAll(/<h3>([\s\S]*?)<\/h3>/g)].map(m => ({ title: text(m[1]) })),
+        rows: [...mapHtml.matchAll(/<button class="level([^"]*)"([^>]*)>([\s\S]*?)<\/button>/g)].map(m => {
+          const stars = [...m[3].matchAll(/<span class="star( on)?">/g)].map(x => !!x[1]);
+          return {
+            id: attr(m[2], 'data-id'), n: Number(opt(m[3], /<span class="num">([\s\S]*?)<\/span>/)), title: opt(m[3], /<b>([\s\S]*?)<\/b>/),
+            sub: opt(m[3], /<small>([\s\S]*?)<\/small>/), stars: stars.length ? stars : null,
+            locked: m[1].includes('locked'), next: m[1].includes('next'),
+          };
+        }),
+        points: points(mapHtml).map((p, i) => ({ ...p, battery: batteryKeys[i] })),
+        buttons: buttons(after(mapHtml, '<div class="row">')),
+        winNote: opt(mapHtml, /<p class="win-note">([\s\S]*?)<\/p>/),
+      },
+      briefing: {},
+      workshop: { intro: null, sections: [], rows: {} },
+    };
+    for (const lv of levelsByN) {
+      const h = Screens.briefing({ level: lv });
+      const spotBtn = [...h.matchAll(/<button class="on" data-act="fortSpot" data-spot="(\w+)"/g)][0];
+      entry.briefing[lv.id] = {
+        sub: opt(h, /<p class="sub">([\s\S]*?)<\/p>/), title: opt(h, /<h2>([\s\S]*?)<\/h2>/),
+        history: (h.match(/<div class="history">([\s\S]*?)<\/div>/) ? [...h.match(/<div class="history">([\s\S]*?)<\/div>/)[1].matchAll(/<p>([\s\S]*?)<\/p>/g)].map(m => text(m[1])) : []),
+        briefing: opt(h, /<\/h2>\s*(?:<div class="history">[\s\S]*?<\/div>)?\s*<p>([\s\S]*?)<\/p>\s*<dl>/),
+        dl: dlPairs(h), conds: lis(h, 'conds'), spot: spotBtn ? spotBtn[1] : null,
+        buttons: buttons(after(h, '<div class="row">')),
+      };
+    }
+    const wsHtml = Screens.workshop({});
+    entry.workshop.intro = opt(wsHtml, /<p class="sub">([\s\S]*?)<\/p>/);
+    entry.workshop.sections = [...wsHtml.matchAll(/<button class="section[^"]*" data-act="wsSection" data-section="(\w+)">([\s\S]*?)<\/button>/g)].map(m => ({
+      key: m[1], name: opt(m[2], /<b>([\s\S]*?)<\/b>/), note: opt(m[2], /<small>([\s\S]*?)<\/small>/),
+      pct: Number(m[2].match(/width:(\d+)%/)[1]), foot: opt(m[2], /<span class="sec-foot">([\s\S]*?)<\/span>\s*$/),
+    }));
+    for (const s of entry.workshop.sections) entry.workshop.rows[s.key] = upgRows(Screens.workshop({ section: s.key }));
+    byProfile[pname] = entry;
+  }
+
+  // Итоги: res — вручную, record/reward — настоящим Profile.recordResult на клоне профиля, unlocked/finished — как в js/app.js
+  const resultCases = [];
+  const mkRes = (lv, o) => ({
+    win: true, message: 'Эскадра отбита', stars: [true, true, true], sunk: 3, total: 3, routed: 0, integrity: 0.82,
+    alliesAfloat: 0, alliesTotal: 0, powderSpent: 41, shots: 20, hits: 12, accuracy: 0.6, time: 134, sunkTypes: {}, routedTypes: {}, ...o,
+  });
+  const addResult = (name, lvId, profileData, res) => {
+    const level = Levels.get(lvId);
+    const before = clone(profileData);
+    setProfile(clone(profileData));
+    const next = Levels.next(level);
+    const wasOpen = next && Profile.isUnlocked(next);
+    const { record, reward } = Profile.recordResult(level, res);
+    const unlocked = next && !wasOpen && Profile.isUnlocked(next) ? next : null;
+    const finished = res.win && !next;
+    const html = Screens.results({ level, res, record, reward, unlocked, finished });
+    const noteM = html.match(/<p class="(?:win|gate)-note">([\s\S]*?)<\/p>/);
+    resultCases.push({
+      name,
+      input: { levelId: lvId, profileBefore: before, profile: clone(Profile.data), res, record: clone(record), reward, unlocked: unlocked ? unlocked.id : null, finished },
+      out: {
+        h2: opt(html, /<h2[^>]*>([\s\S]*?)<\/h2>/), sub: opt(html, /<p class="sub">([\s\S]*?)<\/p>/), note: noteM ? text(noteM[1]) : null,
+        conds: lis(html, 'conds'), dl: dlPairs(html), recordNote: opt(html, /<p class="note">([\s\S]*?)<\/p>/),
+        buttons: buttons(after(html, '<div class="row">')),
+      },
+    });
+  };
+  const wonProfile = (ids, stars, treasury = 0) => {
+    const p = clone(Profile.fresh());
+    for (const id of ids) p.levels[id] = { stars: [...stars], won: true, plays: 1, bestPowder: 50 };
+    p.treasury = treasury;
+    return p;
+  };
+  const lastOf = c => levelsByN.filter(l => l.chapter === c).pop();
+  const idsBefore = lv => levelsByN.filter(l => l.n < lv.n).map(l => l.id);
+  const lastLv = levelsByN[levelsByN.length - 1];
+  const aurora = levelsByN.find(l => Levels.batteryOf(l).key === 'aurora' || l.scene === 'harbour' || l.id === 'aurora-defence');
+  const ch1 = lastOf(1);
+
+  addResult('first win, 3 new stars', 'training', scrProfiles.zero,
+    mkRes(null, { sunk: 5, total: 5, integrity: 1, sunkTypes: { target: 5 }, powderSpent: 30, shots: 12, hits: 10, accuracy: 10 / 12 }));
+  addResult('win, no new stars', 'training', wonProfile(['training'], [true, true, true], 120),
+    mkRes(null, { sunk: 5, total: 5, stars: [true, false, false], sunkTypes: { target: 5 }, powderSpent: 70, time: 61 }));
+  addResult('loss with sunk', 'steamer', wonProfile(['training'], [true, true, false], 90),
+    mkRes(null, { win: false, message: 'Крепость разрушена', stars: [false, false, false], sunk: 1, total: 3, integrity: 0.3, sunkTypes: { sloop: 1 }, powderSpent: 25, shots: 9, hits: 3, accuracy: 1 / 3, time: 75 }));
+  addResult('harbour battle, allies afloat', aurora.id, wonProfile(idsBefore(aurora), [true, true, false], 400),
+    mkRes(null, { win: true, message: 'Аврора устояла', sunk: 2, total: 4, routed: 1, routedTypes: { steamer: 1 }, sunkTypes: { frigate: 2 }, integrity: null, alliesAfloat: 2, alliesTotal: 2, powderSpent: 58, shots: 33, hits: 15, accuracy: 15 / 33, time: 60 }));
+  addResult('last battle, campaign finished', lastLv.id, wonProfile(idsBefore(lastLv), [true, true, true], 800),
+    mkRes(null, { sunk: 4, total: 6, routed: 2, routedTypes: { flagship: 1, steamer: 1 }, sunkTypes: { frigate: 3, sloop: 1 }, integrity: 0.55, powderSpent: 120, time: 3599 }));
+  addResult('win opens a new chapter', ch1.id, wonProfile(idsBefore(ch1), [true, true, true], 200),
+    mkRes(null, { sunk: 3, total: 3, sunkTypes: { sloop: 3 } }));
+  let gated = null;
+  for (let c = 1; c < levelsByN[levelsByN.length - 1].chapter && !gated; c++) {
+    const L = lastOf(c);
+    if (idsBefore(L).length * 1 + 1 < Levels.chapters[c + 1].stars) gated = L;
+  }
+  if (!gated) throw new Error('screens.json: не найден бой, после победы в котором следующей главе не хватает звёзд');
+  addResult('win, next chapter needs more stars', gated.id, wonProfile(idsBefore(gated), [true, false, false], 150),
+    mkRes(null, { stars: [true, false, false], sunk: 2, total: 2, sunkTypes: { frigate: 2 } }));
+  addResult('no shots fired', 'training', scrProfiles.zero,
+    mkRes(null, { win: false, message: 'Время вышло', stars: [false, false, false], sunk: 0, total: 5, integrity: 1, powderSpent: 0, shots: 0, hits: 0, accuracy: 0, time: 5 }));
+  setProfile(clone(Profile.fresh()));
+
+  const fleet = {}, conds = {};
+  for (const lv of levelsByN) { conds[lv.id] = starConditions(lv); fleet[lv.id] = lis(fleetHtml(lv), 'fleet'); }
+  write('screens.json', {
+    fmtTime: sec.map(n => [n, fmtTime(n)]),
+    rub: rubs.concat(12345).filter((n, i, a) => a.indexOf(n) === i).map(n => [n, rub(n)]),
+    starConditions: conds,
+    fleet,
+    profiles: scrProfiles,
+    byProfile,
+    results: resultCases,
+  });
+  console.log(`screens.json: levels=${levelIds.length} profiles=${Object.keys(scrProfiles).length} results=${resultCases.length}`);
+}
 
 // ---------- Сводка ----------
 const count = o => Object.entries(o).map(([k, v]) => `${k}=${Array.isArray(v) ? v.length : '-'}`).join(' ');
