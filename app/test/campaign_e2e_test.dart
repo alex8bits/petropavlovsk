@@ -76,6 +76,11 @@ void main() {
 
     // брифинг → бой
     await tapButton(tester, find.text('В БОЙ'));
+    // заготовки неба считаются в изоляте — ждём в настоящем времени
+    for (var i = 0; i < 200 && c.screen != AppScreen.battle; i++) {
+      await tester.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 50)));
+      await tester.pump();
+    }
     await tester.pump();
     expect(c.screen, AppScreen.battle);
     expect(c.game, isNotNull);

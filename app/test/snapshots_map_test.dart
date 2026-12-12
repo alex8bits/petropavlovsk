@@ -27,7 +27,7 @@ void main() {
 
     final zero = makeTestController(data);
     zero.screen = AppScreen.map;
-    await snapshotScreen(tester, _on(zero, MapScreen(zero, mapTime: 0.5)), 'map_zero.png');
+    await snapshotScreen(tester, _on(zero, MapScreen(zero, mapTime: 0.5)), 'map_zero.png', backdrop: zero);
 
     final done = makeTestController(data, profile: {
       'treasury': 1234,
@@ -40,7 +40,7 @@ void main() {
       },
     });
     done.screen = AppScreen.map;
-    await snapshotScreen(tester, _on(done, MapScreen(done, mapTime: 0.5)), 'map_done.png');
+    await snapshotScreen(tester, _on(done, MapScreen(done, mapTime: 0.5)), 'map_done.png', backdrop: done);
 
     for (final (id, name) in [('training', 'briefing_training.png'), ('aurora-defence', 'briefing_aurora.png')]) {
       final c = makeTestController(data, profile: {
@@ -54,7 +54,7 @@ void main() {
       });
       c.briefingLevel = data.levels.get(id);
       c.screen = AppScreen.briefing;
-      await snapshotScreen(tester, _on(c, BriefingScreen(c)), name);
+      await snapshotScreen(tester, _on(c, BriefingScreen(c)), name, backdrop: c);
     }
   }, skip: !snapshotsEnabled);
 }

@@ -2,7 +2,13 @@
 library;
 
 import 'package:core/core.dart';
+import 'dart:async';
+import 'dart:ui' show Size;
+
 import 'package:flutter/foundation.dart';
+
+import 'battle/camera.dart';
+import 'render/scene_art.dart';
 
 enum AppScreen { menu, confirmNew, map, briefing, workshop, settings, pause, results, epilogue, battle, debug }
 
@@ -30,6 +36,29 @@ class AppController extends ChangeNotifier {
   bool debugBattle = false;
   bool showPerf = false;
 
+  /// Заготовки рисунка боя (готовятся при брифинге).
+  final SceneArt art = SceneArt();
+
+  /// Последний размер экрана и плотность пикселей — для подготовки к старту боя.
+  Size lastViewport = const Size(844, 390);
+  double lastDpr = 2;
+  bool _starting = false;
+
+  /// Готовит заготовки рисунка боя [level] под [viewport] (без ожидания на экране брифинга).
+  Future<void> prepareArt(
+    LevelDef level,
+    Size viewport,
+    double dpr, {
+    Map<String, Object?>? profileMap,
+  }) async {
+    lastViewport = viewport;
+    lastDpr = dpr;
+    final cfg = buildConfig(data, level, profileMap ?? profile.data);
+    final cam = BattleCamera.forGame(viewport, cfg);
+    await art.prepare(cfg: cfg, levelId: level.id, cam: cam, dpr: dpr);
+    await SharedArt.load();
+  }
+
   /// Запас ядер на начало боя: «Ещё раз» возвращает его.
   ({String id, Map<String, Object?> ammo})? ammoAtStart;
 
@@ -37,7 +66,20 @@ class AppController extends ChangeNotifier {
   Map<String, Object?>? _debugProfile;
   bool _debugHints = false;
 
+  /// Запуск без ожидания: ошибка не теряется.
+  void _report(Future<void> f) => f.catchError((Object e, StackTrace st) {
+    FlutterError.reportError(FlutterErrorDetails(exception: e, stack: st, library: 'petropavlovsk'));
+  });
+
+  /// Подготовка заготовок в фоне (брифинг, лаунчер): ошибка не теряется.
+  void prepareArtInBackground(LevelDef level, Size viewport, double dpr) =>
+      _report(prepareArt(level, viewport, dpr));
+
+  // Растёт при каждой смене экрана: запуск боя, пока готовились заготовки, не стартует, если игрок ушёл.
+  int _nav = 0;
+
   void _go(AppScreen s) {
+    _nav++;
     screen = s;
     notifyListeners();
   }
@@ -71,13 +113,13 @@ class AppController extends ChangeNotifier {
     _go(AppScreen.briefing);
   }
 
-  void start(String id) {
+  Future<void> start(String id) async {
     final level = data.levels.get(id);
     if (level == null) {
       _go(AppScreen.map);
       return;
     }
-    startBattle(level);
+    await startBattle(level);
   }
 
   void workshop({String? back}) {
@@ -145,9 +187,9 @@ class AppController extends ChangeNotifier {
     if (l == null) {
       _go(AppScreen.map);
     } else if (debugBattle) {
-      startDebugBattle(l, _debugProfile ?? freshProfileMap(), hints: _debugHints, showPerf: showPerf);
+      _report(startDebugBattle(l, _debugProfile ?? freshProfileMap(), hints: _debugHints, showPerf: showPerf));
     } else {
-      startBattle(l, restart: true);
+      _report(startBattle(l, restart: true));
     }
   }
 
@@ -168,7 +210,7 @@ class AppController extends ChangeNotifier {
   void act(String act, [String? id]) {
     switch (act) {
       case 'start':
-        start(id!);
+        _report(start(id!));
       case 'briefing':
         briefing(id!);
       case 'workshop':
@@ -187,7 +229,16 @@ class AppController extends ChangeNotifier {
       settings.hints && l.tutorial.isNotEmpty && profile.levelRecord(l.id)['won'] != true;
 
   /// Запуск боя кампании (`startBattle` в js/app.js). [restart] — вернуть ядра на начало боя.
-  void startBattle(LevelDef level, {bool restart = false}) {
+  Future<void> startBattle(LevelDef level, {bool restart = false}) async {
+    if (_starting) return;
+    _starting = true;
+    final nav = _nav;
+    try {
+      await prepareArt(level, lastViewport, lastDpr);
+    } finally {
+      _starting = false;
+    }
+    if (nav != _nav) return;
     final snap = ammoAtStart;
     if (restart && snap != null && snap.id == level.id) {
       profile.data['ammo'] = {...snap.ammo};
@@ -211,12 +262,21 @@ class AppController extends ChangeNotifier {
   }
 
   /// Служебный бой: профиль из лаунчера, без списания ядер и записи итогов.
-  void startDebugBattle(
+  Future<void> startDebugBattle(
     LevelDef level,
     Map<String, Object?> profileMap, {
     required bool hints,
     required bool showPerf,
-  }) {
+  }) async {
+    if (_starting) return;
+    _starting = true;
+    final nav = _nav;
+    try {
+      await prepareArt(level, lastViewport, lastDpr, profileMap: profileMap);
+    } finally {
+      _starting = false;
+    }
+    if (nav != _nav) return;
     _stopGame();
     final g = Game(data, events: const NoEvents());
     g.start(level, profileMap, hints: hints);

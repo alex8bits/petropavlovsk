@@ -13,6 +13,10 @@ import 'package:flutter/rendering.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:petropavlovsk/app_controller.dart';
+import 'package:petropavlovsk/battle/camera.dart';
+import 'package:petropavlovsk/data/asset_data.dart';
+import 'package:petropavlovsk/render/battle_renderer.dart';
+import 'package:petropavlovsk/render/scene_art.dart';
 import 'package:petropavlovsk/screens/backdrop.dart';
 import 'package:petropavlovsk/ui/iron/iron_theme.dart';
 
@@ -76,6 +80,7 @@ Future<void> snapshotScreen(
   String name, {
   Size size = const Size(844, 390),
   double pixelRatio = 2,
+  AppController? backdrop,
 }) async {
   tester.view.devicePixelRatio = 1;
   tester.view.physicalSize = size;
@@ -86,7 +91,10 @@ Future<void> snapshotScreen(
     theme: ThemeData(brightness: Brightness.dark, useMaterial3: true, fontFamily: 'PTSerif'),
     home: RepaintBoundary(
       key: key,
-      child: Stack(children: [const Positioned.fill(child: ScreenBackdrop()), Positioned.fill(child: screen)]),
+      child: Stack(children: [
+        Positioned.fill(child: ScreenBackdrop(controller: backdrop, fixedTime: backdrop == null ? null : 3)),
+        Positioned.fill(child: screen),
+      ]),
     ),
   ));
   await tester.runAsync(() async {
@@ -96,6 +104,12 @@ Future<void> snapshotScreen(
     }
   });
   await tester.pump();
+  // фон готовит заготовки в изолятах: дождаться и перерисовать
+  // (готовность приходит из реального изолята, а продолжения живут в зоне теста — их двигает pump)
+  for (var i = 0; i < 400 && ScreenBackdrop.pending.isNotEmpty; i++) {
+    await tester.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 50)));
+    await tester.pump();
+  }
   await tester.pump(const Duration(milliseconds: 100));
   await tester.runAsync(() async {
     final boundary = tester.renderObject<RenderRepaintBoundary>(find.byKey(key));
@@ -105,4 +119,43 @@ Future<void> snapshotScreen(
     await file.parent.create(recursive: true);
     await file.writeAsBytes(bytes!.buffer.asUint8List());
   });
+}
+
+/// Сцена боя [levelId] после [steps] шагов — в PNG `snapshotDir/name`, без виджетов.
+Future<void> snapshotBattle(
+  String levelId, {
+  int steps = 240,
+  Size size = const Size(844, 390),
+  double pixelRatio = 2,
+  required String name,
+  bool fire = false,
+  bool maxed = false,
+}) async {
+  final data = await loadGameDataFromAssets();
+  final game = Game(data, seed: 1)..start(data.levels.get(levelId)!, maxed ? maxedProfileMap(data.workshop) : freshProfileMap());
+  for (var i = 0; i < steps; i++) {
+    game.step(1 / 60);
+  }
+  if (fire) {
+    // выстрел игрока и два шага — лафет откатывается
+    game.playerFire();
+    for (var i = 0; i < 2; i++) {
+      game.step(1 / 60);
+    }
+  }
+  final cam = BattleCamera.forGame(size, game.cfg);
+  final art = SceneArt();
+  await SharedArt.load();
+  await art.prepare(cfg: game.cfg, levelId: levelId, cam: cam, dpr: pixelRatio);
+  final recorder = ui.PictureRecorder();
+  final canvas = ui.Canvas(recorder)..scale(pixelRatio);
+  BattleRenderer().paint(canvas, size, game, cam, art, RenderClock(t: steps / 60));
+  final image = await recorder.endRecording().toImage(
+    (size.width * pixelRatio).round(),
+    (size.height * pixelRatio).round(),
+  );
+  final bytes = await image.toByteData(format: ui.ImageByteFormat.png);
+  final file = File('$snapshotDir${Platform.pathSeparator}$name');
+  await file.parent.create(recursive: true);
+  await file.writeAsBytes(bytes!.buffer.asUint8List());
 }

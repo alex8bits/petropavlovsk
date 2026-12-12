@@ -187,3 +187,33 @@ cd app && flutter test
 - снимки экранов в PNG — `flutter test --dart-define=SNAPSHOTS=true test/snapshots_test.dart` (без флага — пропускаются).
 
 Готово, когда: кампания проходится от меню до эпилога, прогресс переживает перезапуск приложения.
+
+## Рисунок (этап 5)
+
+Рисунок боя и фона экранов — перенос `js/render.js`, `js/ground.js`, `js/guns.js`, `js/flags.js` на `dart:ui` `Canvas`.
+Только картинка: физика, баланс и бот не затронуты.
+
+Каталог `app/lib/render/`:
+
+- `battle_renderer.dart` — `BattleRenderer.paint(canvas, size, game, cam, art, clock)`: слои в порядке `render.js: draw`
+  (небо, облака, дальний берег, земля, флагшток, кирпичи, вал, пушки, корабли, ядра, отсвет огня, частицы, вода под маской
+  земли, передние частицы, туман); `RenderClock` — время и случайность рисунка вместо `performance.now()` и `Math.random`;
+- `scene_art.dart` — `SceneArt` (небо и земля одного боя: `prepare`, ключ `keyFor`, `matches`) и `SharedArt` (каустики,
+  заготовки клубов дыма и языков огня; общие на все бои, `SharedArt.load()` / `current`);
+- `sky_art.dart` (небо, облака, туман), `ground_art.dart` (земля, маска для воды `groundClipPath`, дальний берег),
+  `water_art.dart` (вода, круги, бурун, дно, лучи, каустики; `drawWaterBackdrop` — вода без боя), `ship_art.dart`,
+  `gun_art.dart`, `fort_art.dart` (крепость, вал, флагшток), `flags.dart`, `particle_art.dart`;
+- `bake/` — заготовки пикселей (шум, небо, земля, каустики, спрайты частиц) без `dart:ui`: считаются в фоновом
+  изоляте (`Isolate.run`) во время брифинга, картинки собираются на главном потоке через `premultiplied()`.
+
+Фон экранов (`app/lib/screens/backdrop.dart`) рисует те же слои без боя: небо, облака, дальний берег, землю, флагшток
+(не в ковше), воду под маской земли и туман. В меню — сцена `menu` по базовой конфигурации, на брифинге — берег батареи
+боя. Заготовки — свой `SceneArt`; пока не готовы, показывается прежняя простая картинка.
+
+Эталоны и снимки:
+
+- `app/test/reference/art/` — эталоны веба для тестов рисунка: `node tools/export-art-reference.js` в корне веб-репо;
+- `app/test/web_shots/` — снимки боёв веба для сравнения глазами: `node tools/export-battle-shots.js`
+  (флаги `--ids`, `--size`, `--dpr`, `--steps`, `--seed`);
+- снимки порта в PNG — `flutter test test/snapshots_test.dart test/snapshots_map_test.dart --dart-define=SNAPSHOTS=true
+  [--dart-define=SNAPSHOT_DIR=...]` (без флага пропускаются; бой снимает `snapshotBattle` в `test/support/snapshot.dart`).

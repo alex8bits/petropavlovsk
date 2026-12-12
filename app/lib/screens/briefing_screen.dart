@@ -5,9 +5,26 @@ import '../app_controller.dart';
 import '../ui/iron/iron.dart';
 
 /// Брифинг боя: справка, состав эскадры, поддержка, условия звёзд (`Screens.briefing` веба).
-class BriefingScreen extends StatelessWidget {
+class BriefingScreen extends StatefulWidget {
   const BriefingScreen(this.c, {super.key});
   final AppController c;
+
+  @override
+  State<BriefingScreen> createState() => _BriefingScreenState();
+}
+
+class _BriefingScreenState extends State<BriefingScreen> {
+  AppController get c => widget.c;
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    // Заготовки рисунка боя — в фоне, пока игрок читает брифинг.
+    final level = c.briefingLevel;
+    if (level != null) {
+      c.prepareArtInBackground(level, MediaQuery.sizeOf(context), MediaQuery.devicePixelRatioOf(context));
+    }
+  }
 
   @override
   Widget build(BuildContext context) {

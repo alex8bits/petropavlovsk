@@ -134,7 +134,15 @@ class _HoldButtonState extends State<HoldButton> {
 class FireButton extends StatelessWidget {
   final HudState state;
   final VoidCallback onFire;
-  const FireButton({super.key, required this.state, required this.onFire});
+
+  /// Ключ кнопки для подсветки подсказкой (`focus: 'fire'`).
+  final Key? highlightKey;
+  const FireButton({
+    super.key,
+    required this.state,
+    required this.onFire,
+    this.highlightKey,
+  });
 
   String get _label => switch (state.fire) {
     FireState.ready => 'Огонь!',
@@ -152,6 +160,7 @@ class FireButton extends StatelessWidget {
       behavior: HitTestBehavior.opaque,
       onPointerDown: (_) => onFire(),
       child: Container(
+        key: highlightKey,
         width: 120,
         height: 72,
         decoration: BoxDecoration(

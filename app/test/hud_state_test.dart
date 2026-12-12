@@ -58,7 +58,7 @@ void main() {
     expect(m.ready, isTrue);
     expect(
       m.summary(312),
-      'FPS 60  step 0.8/0.8 ms  paint 2.0/2.0 ms  bodies 312',
+      'FPS 60  step 0.8/0.8 ms  paint 2.0/2.0 ms  build 0.0/0.0 ms  raster 0.0/0.0 ms  bodies 312',
     );
     expect(m.ready, isFalse);
   });

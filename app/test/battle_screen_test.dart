@@ -21,7 +21,7 @@ void main() {
     await tester.pumpWidget(MaterialApp(home: AppShell(c)));
     expect(find.text('НОВАЯ КАМПАНИЯ'), findsOneWidget);
     c.newCampaign();
-    c.start('training');
+    await tester.runAsync(() => c.start('training'));
     await tester.pump();
     for (var i = 0; i < 60; i++) {
       await tester.pump(const Duration(milliseconds: 16));
@@ -48,7 +48,7 @@ void main() {
       }),
     ));
     c.newCampaign();
-    c.start('training');
+    await tester.runAsync(() => c.start('training'));
     await tester.pump();
     final first = c.game!;
     var i = 0;
@@ -63,6 +63,11 @@ void main() {
     expect(find.text('ЕЩЁ РАЗ'), findsOneWidget);
 
     await tester.tap(find.text('ЕЩЁ РАЗ'));
+    // заготовки под размер окна теста (земля — в изоляте) могут ещё считаться
+    for (var k = 0; k < 200 && c.screen != AppScreen.battle; k++) {
+      await tester.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 50)));
+      await tester.pump();
+    }
     await tester.pump();
     expect(find.text('ЕЩЁ РАЗ'), findsNothing);
     expect(c.screen, AppScreen.battle);
@@ -76,7 +81,7 @@ void main() {
     final c = makeController(data);
     await tester.pumpWidget(MaterialApp(home: AppShell(c)));
     c.newCampaign();
-    c.start('training');
+    await tester.runAsync(() => c.start('training'));
     await tester.pump();
     for (var i = 0; i < 30; i++) {
       await tester.pump(const Duration(milliseconds: 100));

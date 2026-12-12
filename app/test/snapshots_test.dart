@@ -20,12 +20,12 @@ void main() {
     await loadSnapshotAssets(tester);
 
     final fresh = makeTestController(data);
-    await snapshotScreen(tester, MenuScreen(fresh), 'menu.png');
+    await snapshotScreen(tester, MenuScreen(fresh), 'menu.png', backdrop: fresh);
 
     final c = makeTestController(data);
     giveProgress(c);
-    await snapshotScreen(tester, MenuScreen(c), 'menu_progress.png');
-    await snapshotScreen(tester, ConfirmNewScreen(c), 'confirm.png');
+    await snapshotScreen(tester, MenuScreen(c), 'menu_progress.png', backdrop: c);
+    await snapshotScreen(tester, ConfirmNewScreen(c), 'confirm.png', backdrop: c);
     await snapshotScreen(
       tester,
       Center(

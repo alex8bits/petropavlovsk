@@ -43,13 +43,13 @@ void main() {
 
   tearDown(() => c.dispose());
 
-  test('кампания: новая -> брифинг -> бой -> итоги записаны', () {
+  test('кампания: новая -> брифинг -> бой -> итоги записаны', () async {
     c.newCampaign();
     expect(c.screen, AppScreen.map);
     c.briefing('training');
     expect(c.screen, AppScreen.briefing);
     final treasury = c.profile.treasury;
-    c.start('training');
+    await c.start('training');
     expect(c.screen, AppScreen.battle);
     expect(c.game, isNotNull);
     c.game!.onEnd!(_win());
@@ -62,7 +62,7 @@ void main() {
     expect(c.game, isNull);
   });
 
-  test('ядра: списание, «Ещё раз» возвращает, другой бой — новый снимок', () {
+  test('ядра: списание, «Ещё раз» возвращает, другой бой — новый снимок', () async {
     c.newCampaign();
     final level = data.levels.list.firstWhere((l) => l.chapter >= 2);
     // открыть бой: выиграны все предыдущие, звёзд хватает
@@ -76,20 +76,21 @@ void main() {
     }
     expect(c.profile.isUnlocked(level), isTrue);
     c.profile.ammo['bomb'] = 3;
-    c.startBattle(level);
+    await c.startBattle(level);
     expect(c.ammoAtStart!.ammo['bomb'], 3);
     c.game!.onAmmoSpent!('bomb');
     expect(c.profile.ammo['bomb'], 2);
     c.restart();
+    await pumpEventQueue();
     expect(c.profile.ammo['bomb'], 3);
     c.game!.onAmmoSpent!('bomb');
     final other = data.levels.get('training')!;
-    c.startBattle(other);
+    await c.startBattle(other);
     expect(c.ammoAtStart!.id, 'training');
     expect(c.ammoAtStart!.ammo['bomb'], 2);
   });
 
-  test('onBack по таблице', () {
+  test('onBack по таблице', () async {
     expect(c.onBack(), isFalse);
     c.newCampaign();
     expect(c.screen, AppScreen.map);
@@ -105,7 +106,7 @@ void main() {
     c.briefing('training');
     c.onBack();
     expect(c.screen, AppScreen.map);
-    c.start('training');
+    await c.start('training');
     c.onBack();
     expect(c.screen, AppScreen.pause);
     c.onBack();
@@ -124,9 +125,9 @@ void main() {
     expect(c.screen, AppScreen.menu);
   });
 
-  test('сохранение читается заново', () {
+  test('сохранение читается заново', () async {
     c.newCampaign();
-    c.start('training');
+    await c.start('training');
     c.game!.onEnd!(_win());
     c.toggle('hints');
     final p2 = Profile(data, storage)..load();

@@ -7,6 +7,7 @@ import 'package:core/core.dart';
 import 'package:flutter/material.dart';
 
 import 'controls.dart';
+import 'hint_targets.dart';
 import 'hud_state.dart';
 
 const _alarm = Color(0xFFFF6B5E);
@@ -16,12 +17,21 @@ class BattleHud extends StatelessWidget {
   final Game Function() game;
   final ValueNotifier<HudState> hud;
   final VoidCallback onPause;
+
+  /// Ключи элементов для подсветки подсказками; без них подсветки нет.
+  final HintTargets? targets;
   const BattleHud({
     super.key,
     required this.game,
     required this.hud,
     required this.onPause,
+    this.targets,
   });
+
+  /// Элемент панели, на который может указывать подсказка.
+  Widget _target(String focus, Widget child) => targets == null
+      ? child
+      : KeyedSubtree(key: targets!.key(focus), child: child);
 
   @override
   Widget build(BuildContext context) {
@@ -77,24 +87,27 @@ class BattleHud extends StatelessWidget {
                           if (h.hintText != null) ...[
                             // Места по бокам нет — плашка ниже левой колонки.
                             SizedBox(height: cramped ? 190 : 6),
-                            IgnorePointer(
-                              child: ConstrainedBox(
-                                constraints: BoxConstraints(maxWidth: hintW),
-                                child: _box(
-                                  Column(
-                                    mainAxisSize: MainAxisSize.min,
-                                    children: [
-                                      Text(
-                                        h.hintText!,
-                                        textAlign: TextAlign.center,
-                                        style: _t(),
-                                      ),
-                                      if (h.hintTotal > 0)
+                            Opacity(
+                              opacity: h.hintFade,
+                              child: IgnorePointer(
+                                child: ConstrainedBox(
+                                  constraints: BoxConstraints(maxWidth: hintW),
+                                  child: _box(
+                                    Column(
+                                      mainAxisSize: MainAxisSize.min,
+                                      children: [
                                         Text(
-                                          '${h.hintN} / ${h.hintTotal}',
-                                          style: _t(color: Colors.white70),
+                                          h.hintText!,
+                                          textAlign: TextAlign.center,
+                                          style: _t(),
                                         ),
-                                    ],
+                                        if (h.hintTotal > 0)
+                                          Text(
+                                            '${h.hintN} / ${h.hintTotal}',
+                                            style: _t(color: Colors.white70),
+                                          ),
+                                      ],
+                                    ),
                                   ),
                                 ),
                               ),
@@ -129,6 +142,7 @@ class BattleHud extends StatelessWidget {
                       right: 0,
                       bottom: 0,
                       child: FireButton(
+                        highlightKey: targets?.key('fire'),
                         state: h,
                         onFire: () {
                           final g = game();
@@ -200,72 +214,93 @@ class BattleHud extends StatelessWidget {
               mainAxisSize: MainAxisSize.min,
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text('Угол ${h.angle}°', style: _t(weight: FontWeight.bold)),
-                Text(
-                  'Склад ${h.store} / ${h.capacity} меш.',
-                  style: _t(color: h.lowPowder ? _alarm : Colors.white),
+                _target(
+                  'angle',
+                  Text('Угол ${h.angle}°', style: _t(weight: FontWeight.bold)),
                 ),
-                if (h.resupply != null)
-                  SizedBox(
-                    width: 130,
-                    child: _bar(h.resupply!, Colors.white54),
+                _target(
+                  'store',
+                  Column(
+                    mainAxisSize: MainAxisSize.min,
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        'Склад ${h.store} / ${h.capacity} меш.',
+                        style: _t(color: h.lowPowder ? _alarm : Colors.white),
+                      ),
+                      if (h.resupply != null)
+                        SizedBox(
+                          width: 130,
+                          child: _bar(h.resupply!, Colors.white54),
+                        ),
+                    ],
                   ),
+                ),
               ],
             ),
           ),
         ),
         if (play) ...[
           const SizedBox(height: 4),
-          Row(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              for (var i = 1; i <= h.maxCharge; i++)
-                Padding(
-                  padding: const EdgeInsets.only(right: 4),
-                  child: SizedBox(
-                    width: 48,
-                    height: 48,
-                    child: Material(
-                      color: i <= h.charge
-                          ? const Color(0xE6B3261E)
-                          : kHudPlate,
-                      borderRadius: BorderRadius.circular(8),
-                      child: InkWell(
-                        canRequestFocus: false,
+          _target(
+            'powder',
+            Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                for (var i = 1; i <= h.maxCharge; i++)
+                  Padding(
+                    padding: const EdgeInsets.only(right: 4),
+                    child: SizedBox(
+                      width: 48,
+                      height: 48,
+                      child: Material(
+                        color: i <= h.charge
+                            ? const Color(0xE6B3261E)
+                            : kHudPlate,
                         borderRadius: BorderRadius.circular(8),
-                        onTap: () {
-                          final c = game().cannon;
-                          if (c != null) c.powder = i;
-                        },
-                        child: Center(
-                          child: Text('$i', style: _t(weight: FontWeight.bold)),
+                        child: InkWell(
+                          canRequestFocus: false,
+                          borderRadius: BorderRadius.circular(8),
+                          onTap: () {
+                            final c = game().cannon;
+                            if (c != null) c.powder = i;
+                          },
+                          child: Center(
+                            child: Text(
+                              '$i',
+                              style: _t(weight: FontWeight.bold),
+                            ),
+                          ),
                         ),
                       ),
                     ),
                   ),
-                ),
-            ],
+              ],
+            ),
           ),
           const SizedBox(height: 4),
-          SizedBox(
-            height: 48,
-            child: Material(
-              color: kHudPlate,
-              borderRadius: BorderRadius.circular(8),
-              child: InkWell(
-                canRequestFocus: false,
+          _target(
+            'ball',
+            SizedBox(
+              height: 48,
+              child: Material(
+                color: kHudPlate,
                 borderRadius: BorderRadius.circular(8),
-                onTap: h.canCycle ? () => game().cycleBall() : null,
-                child: Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: 12),
-                  child: Center(
-                    widthFactor: 1,
-                    child: Text(
-                      h.ballCount == null
-                          ? h.ballName
-                          : '${h.ballName} × ${h.ballCount}',
-                      style: _t(
-                        color: h.canCycle ? Colors.white : Colors.white54,
+                child: InkWell(
+                  canRequestFocus: false,
+                  borderRadius: BorderRadius.circular(8),
+                  onTap: h.canCycle ? () => game().cycleBall() : null,
+                  child: Padding(
+                    padding: const EdgeInsets.symmetric(horizontal: 12),
+                    child: Center(
+                      widthFactor: 1,
+                      child: Text(
+                        h.ballCount == null
+                            ? h.ballName
+                            : '${h.ballName} × ${h.ballCount}',
+                        style: _t(
+                          color: h.canCycle ? Colors.white : Colors.white54,
+                        ),
                       ),
                     ),
                   ),
@@ -287,35 +322,66 @@ class BattleHud extends StatelessWidget {
             mainAxisSize: MainAxisSize.min,
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              Text(
-                h.timer == null ? h.status : '${h.status}${h.timer}',
-                style: _t(color: h.timerAlarm ? _alarm : Colors.white),
+              _target(
+                'status',
+                Text(
+                  h.timer == null ? h.status : '${h.status}${h.timer}',
+                  style: _t(color: h.timerAlarm ? _alarm : Colors.white),
+                ),
               ),
               const SizedBox(height: 4),
-              Text(h.cannonRepair ? 'Ремонт' : 'Пушка', style: _t()),
-              _bar(h.cannonHp, h.cannonRepair ? Colors.grey : _gold),
+              _target(
+                'cannonHp',
+                Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    Text(h.cannonRepair ? 'Ремонт' : 'Пушка', style: _t()),
+                    _bar(h.cannonHp, h.cannonRepair ? Colors.grey : _gold),
+                  ],
+                ),
+              ),
               if (h.fortress != null) ...[
                 const SizedBox(height: 4),
-                Text('Крепость', style: _t()),
-                _bar(
-                  h.fortress!,
-                  h.fortressAlarm ? _alarm : _gold,
-                  mark: h.fortressMin,
+                _target(
+                  'fortress',
+                  Column(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: [
+                      Text('Крепость', style: _t()),
+                      _bar(
+                        h.fortress!,
+                        h.fortressAlarm ? _alarm : _gold,
+                        mark: h.fortressMin,
+                      ),
+                    ],
+                  ),
                 ),
               ],
-              for (final a in h.allies) ...[
-                const SizedBox(height: 4),
-                Text(
-                  a.alive ? a.name : '${a.name} — на дне',
-                  style: _t(color: a.alarm ? _alarm : Colors.white),
+              if (h.allies.isNotEmpty)
+                _target(
+                  'allies',
+                  Column(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: [
+                      for (final a in h.allies) ...[
+                        const SizedBox(height: 4),
+                        Text(
+                          a.alive ? a.name : '${a.name} — на дне',
+                          style: _t(color: a.alarm ? _alarm : Colors.white),
+                        ),
+                        _bar(a.frac, a.alarm ? _alarm : _gold),
+                      ],
+                    ],
+                  ),
                 ),
-                _bar(a.frac, a.alarm ? _alarm : _gold),
-              ],
               if (h.gunsTotal > 0) ...[
                 const SizedBox(height: 4),
-                Text(
-                  '${h.gunsLabel} ${h.gunsAlive} / ${h.gunsTotal}',
-                  style: _t(),
+                _target(
+                  'fortGuns',
+                  Text(
+                    '${h.gunsLabel} ${h.gunsAlive} / ${h.gunsTotal}',
+                    style: _t(),
+                  ),
                 ),
               ],
             ],

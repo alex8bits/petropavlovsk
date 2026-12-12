@@ -1,6 +1,7 @@
 /// Экран боя: цикл с фиксированным шагом, пауза, жизненный цикл, итоги (`startBattle`, `frame` в `js/app.js`).
 library;
 
+import 'dart:async';
 import 'dart:math' as math;
 
 import 'package:core/core.dart';
@@ -11,27 +12,47 @@ import 'package:flutter/services.dart';
 import '../app_controller.dart';
 import 'controls.dart';
 import 'hud.dart';
+import 'hint_targets.dart';
 import 'hud_state.dart';
 import 'perf.dart';
-import 'scene_painter.dart';
+import '../render/battle_renderer.dart';
+import '../render/scene_art.dart';
+import 'camera.dart';
 
 /// Перерисовка по требованию цикла.
 class _Repaint extends ChangeNotifier {
   void notify() => notifyListeners();
 }
 
-/// [ScenePainter] с замером времени рисования.
+/// [BattleRenderer] с замером времени рисования.
 class _TimedPainter extends CustomPainter {
-  _TimedPainter(this.inner, this.perf, Listenable repaint)
-    : super(repaint: repaint);
+  _TimedPainter(
+    this.renderer,
+    this.game,
+    this.art,
+    this.clock,
+    this.perf,
+    Listenable repaint,
+  ) : super(repaint: repaint);
 
-  final ScenePainter inner;
+  final BattleRenderer renderer;
+  final Game Function() game;
+  final SceneArt Function() art;
+  final RenderClock clock;
   final PerfMeter perf;
 
   @override
   void paint(Canvas canvas, Size size) {
     final sw = Stopwatch()..start();
-    inner.paint(canvas, size);
+    final g = game();
+    renderer.paint(
+      canvas,
+      size,
+      g,
+      BattleCamera.forGame(size, g.cfg),
+      art(),
+      clock,
+    );
     perf.paintTime(sw.elapsed);
   }
 
@@ -74,6 +95,9 @@ class BattleScreenState extends State<BattleScreen>
   late final AppLifecycleListener _lifecycle;
   final _repaint = _Repaint();
   final _perf = PerfMeter();
+  final _renderer = BattleRenderer();
+  final _clock = RenderClock();
+  final _targets = HintTargets();
   final ValueNotifier<String> _perfText = ValueNotifier('');
   late final ValueNotifier<HudState> hud;
   final FocusNode _focus = FocusNode(debugLabel: 'battle');
@@ -81,6 +105,7 @@ class BattleScreenState extends State<BattleScreen>
   Duration _last = Duration.zero;
   double _acc = 0;
   AppScreen _prevScreen = AppScreen.battle;
+  bool _timingsAdded = false;
 
   @override
   void initState() {
@@ -89,6 +114,10 @@ class BattleScreenState extends State<BattleScreen>
     _prevScreen = _c.screen;
     _c.addListener(_onController);
     _ticker = createTicker(_onTick)..start();
+    if (_c.showPerf) {
+      SchedulerBinding.instance.addTimingsCallback(_perf.frameTimings);
+      _timingsAdded = true;
+    }
     _lifecycle = AppLifecycleListener(
       onInactive: _pause,
       onHide: _pause,
@@ -97,7 +126,43 @@ class BattleScreenState extends State<BattleScreen>
   }
 
   @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    final size = MediaQuery.sizeOf(context);
+    final dpr = MediaQuery.devicePixelRatioOf(context);
+    _c.lastViewport = size;
+    _c.lastDpr = dpr;
+    final level = _c.battleLevel;
+    final g = _c.game;
+    if (level == null || g == null) return;
+    // Поворот экрана: рисуем старым кэшем, новый готовится в фоне.
+    if (!_c.art.matches(
+      cfg: g.cfg,
+      levelId: level.id,
+      cam: BattleCamera.forGame(size, g.cfg),
+      dpr: dpr,
+    )) {
+      unawaited(
+        _c.prepareArt(level, size, dpr).catchError((Object e, StackTrace st) {
+          FlutterError.reportError(
+            FlutterErrorDetails(
+              exception: e,
+              stack: st,
+              library: 'battle_screen',
+              context: ErrorDescription('while preparing battle art'),
+            ),
+          );
+        }),
+      );
+    }
+  }
+
+  @override
   void dispose() {
+    // По факту добавления, а не по showPerf: флаг мог смениться, а remove без add — ошибка.
+    if (_timingsAdded) {
+      SchedulerBinding.instance.removeTimingsCallback(_perf.frameTimings);
+    }
     _c.removeListener(_onController);
     _ticker.dispose();
     _lifecycle.dispose();
@@ -126,6 +191,7 @@ class BattleScreenState extends State<BattleScreen>
     _perf.stepTime(sw.elapsed);
     _perf.frame(delta);
     hud.value = HudState.from(game);
+    _clock.t = elapsed.inMicroseconds / 1e6;
     _repaint.notify();
     if (_c.showPerf && _perf.ready) {
       _perfText.value = _perf.summary(game.physics.world.bodies.length);
@@ -205,49 +271,60 @@ class BattleScreenState extends State<BattleScreen>
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-        backgroundColor: Colors.black,
-        body: Focus(
-          autofocus: true,
-          focusNode: _focus,
-          onKeyEvent: _onKey,
-          child: Stack(
-            children: [
-              Positioned.fill(
-                child: CustomPaint(
-                  painter: _TimedPainter(
-                    ScenePainter(() => game, _repaint),
-                    _perf,
-                    _repaint,
-                  ),
+      backgroundColor: Colors.black,
+      body: Focus(
+        autofocus: true,
+        focusNode: _focus,
+        onKeyEvent: _onKey,
+        child: Stack(
+          children: [
+            Positioned.fill(
+              child: CustomPaint(
+                painter: _TimedPainter(
+                  _renderer,
+                  () => game,
+                  () => _c.art,
+                  _clock,
+                  _perf,
+                  _repaint,
                 ),
               ),
-              Positioned.fill(child: buildHud(context)),
-              if (_c.showPerf)
-                Positioned(
-                  left: 0,
-                  right: 0,
-                  bottom: 4,
-                  child: IgnorePointer(
-                    child: ValueListenableBuilder<String>(
-                      valueListenable: _perfText,
-                      builder: (_, t, __) => Text(
-                        t,
-                        textAlign: TextAlign.center,
-                        style: const TextStyle(
-                          fontFamily: 'monospace',
-                          fontSize: 10,
-                          color: Colors.white,
-                          shadows: [Shadow(blurRadius: 2)],
-                        ),
+            ),
+            Positioned.fill(child: buildHud(context)),
+            Positioned.fill(
+              child: HintHighlight(
+                game: () => game,
+                hud: hud,
+                targets: _targets,
+                repaint: _repaint,
+              ),
+            ),
+            if (_c.showPerf)
+              Positioned(
+                left: 0,
+                right: 0,
+                bottom: 4,
+                child: IgnorePointer(
+                  child: ValueListenableBuilder<String>(
+                    valueListenable: _perfText,
+                    builder: (_, t, __) => Text(
+                      t,
+                      textAlign: TextAlign.center,
+                      style: const TextStyle(
+                        fontFamily: 'monospace',
+                        fontSize: 10,
+                        color: Colors.white,
+                        shadows: [Shadow(blurRadius: 2)],
                       ),
                     ),
                   ),
                 ),
-              if (_c.screen == AppScreen.battle)
-                Positioned.fill(child: _endBanner()),
-            ],
-          ),
+              ),
+            if (_c.screen == AppScreen.battle)
+              Positioned.fill(child: _endBanner()),
+          ],
         ),
+      ),
     );
   }
 
@@ -260,6 +337,7 @@ class BattleScreenState extends State<BattleScreen>
           child: BattleHud(
             game: () => game,
             hud: hud,
+            targets: _targets,
             onPause: () {
               _pause();
               _focus.requestFocus();

@@ -73,7 +73,9 @@ class _LauncherScreenState extends State<LauncherScreen> {
                             ).profileMap(),
                             hints: _hints,
                             showPerf: _showPerf,
-                          ),
+                          ).catchError((Object e, StackTrace st) =>
+                              FlutterError.reportError(FlutterErrorDetails(
+                                  exception: e, stack: st))),
                           child: Text('${l.n}. ${l.title}'),
                         ),
                       ),

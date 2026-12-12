@@ -60,6 +60,10 @@ class HudState {
   final List<AllyBar> allies;
   final String? hintText;
   final int hintN, hintTotal;
+
+  /// Ключ элемента, который обводит подсказка (`focus` шага), и её плавное появление (0…1, шаг 0,05).
+  final String? hintFocus;
+  final double hintFade;
   final String state, message;
 
   const HudState({
@@ -90,6 +94,8 @@ class HudState {
     required this.hintText,
     required this.hintN,
     required this.hintTotal,
+    this.hintFocus,
+    this.hintFade = 1,
     required this.state,
     required this.message,
   });
@@ -181,6 +187,8 @@ class HudState {
       hintText: hint?.text,
       hintN: hint?.n ?? 0,
       hintTotal: hint?.total ?? 0,
+      hintFocus: hint?.focus,
+      hintFade: hint == null ? 1.0 : (hint.fade * 20).round() / 20,
       state: g.state,
       message: g.message,
     );
@@ -216,6 +224,8 @@ class HudState {
       other.hintText == hintText &&
       other.hintN == hintN &&
       other.hintTotal == hintTotal &&
+      other.hintFocus == hintFocus &&
+      other.hintFade == hintFade &&
       other.state == state &&
       other.message == message;
 
@@ -248,6 +258,8 @@ class HudState {
     hintText,
     hintN,
     hintTotal,
+    hintFocus,
+    hintFade,
     state,
     message,
   ]);

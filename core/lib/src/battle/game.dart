@@ -315,6 +315,7 @@ class Game implements ContactListener {
       if (s.alive) updateShipDamage(s);
       if (s.alive && s.wheel != null) steamerEffects(s, dt);
       waterEffects(s, dt);
+      pourEffects(s);
       updateFire(s, dt);
       final sub = physics.applyBuoyancyPoints(s.hull, s.points, s.cellH, mul);
       updateFlooding(s, dt);

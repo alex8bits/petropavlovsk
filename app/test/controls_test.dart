@@ -9,14 +9,14 @@ import 'package:petropavlovsk/battle/hud_state.dart';
 import 'package:petropavlovsk/data/asset_data.dart';
 import 'package:petropavlovsk/launcher_screen.dart';
 
-AppController debugController(GameData data, String id, BattleOptions o) {
+Future<AppController> debugController(GameData data, String id, BattleOptions o) async {
   final storage = MemoryStorage();
   final c = AppController(
     data: data,
     profile: Profile(data, storage)..load(),
     settings: Settings(storage)..load(),
   );
-  c.startDebugBattle(data.levels.get(id)!, o.profileMap(), hints: o.hints, showPerf: o.showPerf);
+  await c.startDebugBattle(data.levels.get(id)!, o.profileMap(), hints: o.hints, showPerf: o.showPerf);
   return c;
 }
 
@@ -80,7 +80,7 @@ void main() {
     await tester.pumpWidget(
       MaterialApp(
         home: BattleScreen(
-          controller: debugController(data, 'training', options),
+          controller: (await tester.runAsync(() => debugController(data, 'training', options)))!,
         ),
       ),
     );
@@ -184,7 +184,7 @@ void main() {
     await tester.pumpWidget(
       MaterialApp(
         home: BattleScreen(
-          controller: debugController(data, 'aurora-defence', options),
+          controller: (await tester.runAsync(() => debugController(data, 'aurora-defence', options)))!,
         ),
       ),
     );

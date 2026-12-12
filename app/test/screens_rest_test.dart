@@ -171,7 +171,7 @@ void main() {
   testWidgets('кнопки паузы и итогов вызывают контроллер', (tester) async {
     setSize(tester, const Size(844, 390));
     final c = makeTestController(data);
-    c.start('training');
+    await tester.runAsync(() => c.start('training'));
     c.pause();
     await tester.pumpWidget(_host(ListenableBuilder(listenable: c, builder: (_, __) => PauseScreen(c))));
     await tester.tap(find.text('НАСТРОЙКИ'));
@@ -190,7 +190,7 @@ void main() {
     final c = makeTestController(data);
     await tester.pumpWidget(MaterialApp(home: AppShell(c)));
     c.newCampaign();
-    c.start('training');
+    await tester.runAsync(() => c.start('training'));
     await tester.pump();
     for (var i = 0; i < 10; i++) {
       await tester.pump(const Duration(milliseconds: 16));

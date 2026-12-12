@@ -179,6 +179,58 @@ extension GameShip on Game {
     );
   }
 
+  // render.js: drawShip (:510-516, :538-547) — всплески над пробоиной и струи через борт (только частицы).
+  // В вебе — из Render.drawShip, раз за кадр; здесь — раз за шаг 1/60.
+  void pourEffects(Ship s) {
+    if (!particles.enabled || !s.alive || s.removed) return;
+    double r() => fx.nextDouble();
+    // Пробоина под водой бурлит: пузыри на поверхности над ней, тем чаще, чем сильнее льёт
+    for (final h in s.leaks) {
+      if (!(h.flow > 0) || r() > math.min(0.9, 8 * h.flow / s.holdArea)) continue;
+      final w = s.hull.worldPoint(Vector2(h.x, h.y));
+      final bx = w.x + (r() - 0.5) * 0.5;
+      particles.spawn(
+        Particle(
+          type: 'pour',
+          x: bx,
+          y: physics.waterY(bx) + 0.02,
+          vx: (r() - 0.5) * 0.6,
+          vy: 0.6 + r() * 0.8,
+          g: -6,
+          size: 0.05 + r() * 0.05,
+          life: 0.35,
+          max: 0.35,
+          color: [225, 240, 250],
+        ),
+      );
+    }
+    // Струи через борт: только пока кромка чуть ниже поверхности моря (переливается)
+    if (s.inflow > 0.02 && s.water < s.holdArea * 0.999) {
+      final half = s.halfWidthAt(s.hh);
+      for (var k = 0; k < 2; k++) {
+        final lx = (r() * 2 - 1) * half;
+        final wp = s.hull.worldPoint(Vector2(lx, s.hh));
+        final surf = physics.waterY(wp.x), depth = surf - wp.y;
+        if (depth > 0 && depth < 0.15) {
+          particles.spawn(
+            Particle(
+              type: 'pour',
+              x: wp.x,
+              y: surf + 0.02,
+              vx: r() - 0.5,
+              vy: -1,
+              g: -9.8,
+              size: 0.07,
+              life: 0.25,
+              max: 0.25,
+              color: [200, 230, 255],
+            ),
+          );
+        }
+      }
+    }
+  }
+
   // main.js: waterEffects — корабль в воде (только частицы): пенный след за кормой и брызги у носа на ходу,
   // взбитая вода у колеса, пузыри и пена над тонущим. «Нос» — по направлению движения
   void waterEffects(Ship s, double dt) {
