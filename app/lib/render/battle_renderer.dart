@@ -12,6 +12,7 @@ import 'bake/noise.dart' show seedOf;
 import 'fort_art.dart';
 import 'ground_art.dart';
 import 'particle_art.dart';
+import 'render_debug.dart';
 import 'scene_art.dart';
 import 'ship_art.dart';
 import 'sky_art.dart';
@@ -42,22 +43,30 @@ class BattleRenderer {
     SceneArt art,
     RenderClock clock,
   ) {
-    _drawSky(canvas, size, game, cam);
-    _drawClouds(canvas, game, cam, art);
-    _drawFarShore(canvas, game, cam);
-    _drawGround(canvas, game, cam, art);
-    _drawFlagpole(canvas, game, cam, art);
-    _drawBricks(canvas, game, cam, art);
-    _drawRampart(canvas, game, cam, art);
-    _drawPlayerCannon(canvas, game, cam, art);
-    _drawFortGuns(canvas, game, cam, art);
-    _drawShips(canvas, game, cam, art, clock);
-    _drawBalls(canvas, game, cam, art, clock);
-    _drawFireGlow(canvas, game, cam);
-    _drawParticles(canvas, game, cam, art, front: false);
-    _drawWaterMasked(canvas, size, game, cam, art);
-    _drawParticles(canvas, game, cam, art, front: true);
-    _drawFog(canvas, size, game, cam);
+    const d = RenderDebug.off;
+    const tm = RenderDebug.time;
+    if (!d('sky')) tm('sky', () => _drawSky(canvas, size, game, cam));
+    if (!d('clouds')) tm('clouds', () => _drawClouds(canvas, game, cam, art));
+    if (!d('far')) tm('far', () => _drawFarShore(canvas, game, cam));
+    if (!d('ground')) tm('ground', () => _drawGround(canvas, game, cam, art));
+    if (!d('fort')) {
+      tm('fort', () {
+        _drawFlagpole(canvas, game, cam, art);
+        _drawBricks(canvas, game, cam, art);
+        _drawRampart(canvas, game, cam, art);
+        _drawPlayerCannon(canvas, game, cam, art);
+        _drawFortGuns(canvas, game, cam, art);
+      });
+    }
+    if (!d('ships')) tm('ships', () => _drawShips(canvas, game, cam, art, clock));
+    tm('balls', () => _drawBalls(canvas, game, cam, art, clock));
+    if (!d('particles')) {
+      tm('glow', () => _drawFireGlow(canvas, game, cam));
+      tm('partB', () => _drawParticles(canvas, game, cam, art, front: false));
+    }
+    if (!d('water')) tm('water', () => _drawWaterMasked(canvas, size, game, cam, art));
+    if (!d('particles')) tm('partF', () => _drawParticles(canvas, game, cam, art, front: true));
+    tm('fog', () => _drawFog(canvas, size, game, cam));
   }
 
   // render.js: drawSky
@@ -183,7 +192,7 @@ class BattleRenderer {
   ) {
     final clip = groundClipPath(cam, art);
     canvas.save();
-    if (clip != null) canvas.clipPath(clip);
+    if (clip != null && !RenderDebug.off('wclip')) canvas.clipPath(clip);
     water.dpr = art.dpr;
     water.drawWater(canvas, cam, game, SharedArt.current);
     canvas.restore();

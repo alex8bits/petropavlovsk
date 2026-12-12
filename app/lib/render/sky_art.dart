@@ -7,6 +7,7 @@ import 'package:core/core.dart';
 
 import '../battle/camera.dart';
 import 'bake/sky_bake.dart';
+import 'render_debug.dart';
 import 'scene_art.dart';
 
 /// Рисунок неба. Один экземпляр на рендерер: `Paint` и градиенты живут между кадрами,
@@ -31,6 +32,10 @@ class SkyArt {
         const [ui.Color(0xFF5B8FC7), ui.Color(0xFFCFE3F0)],
       );
       _skyKey = key;
+    }
+    if (RenderDebug.name == 'flatsky') {
+      canvas.drawColor(const ui.Color(0xFF8FB8DC), ui.BlendMode.src);
+      return;
     }
     canvas.drawRect(ui.Offset.zero & size, _sky);
   }
@@ -73,6 +78,7 @@ class SkyArt {
           (layer.y1 - layer.y0) * s,
         );
         final src = ui.Rect.fromLTWH(0, 0, layer.img.width.toDouble(), layer.img.height.toDouble());
+        _band.filterQuality = RenderDebug.fq(ui.FilterQuality.high);
         canvas.drawImageRect(layer.img, src, dst, _band);
       }
     }

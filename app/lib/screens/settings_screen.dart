@@ -86,7 +86,7 @@ class SettingsScreen extends StatelessWidget {
               runSpacing: 10,
               children: [
                 IronButton(label: UiText.done, kind: IronButtonKind.primary, onTap: c.back),
-                if (kDebugMode) IronButton(label: 'Служебное', onTap: c.openDebug),
+                if (!kReleaseMode) IronButton(label: 'Служебное', onTap: c.openDebug),
               ],
             ),
           ],

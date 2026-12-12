@@ -16,6 +16,7 @@ import 'hint_targets.dart';
 import 'hud_state.dart';
 import 'perf.dart';
 import '../render/battle_renderer.dart';
+import '../render/render_debug.dart';
 import '../render/scene_art.dart';
 import 'camera.dart';
 
@@ -113,6 +114,7 @@ class BattleScreenState extends State<BattleScreen>
     hud = ValueNotifier(HudState.from(game));
     _prevScreen = _c.screen;
     _c.addListener(_onController);
+    RenderDebug.reset(perf: _c.showPerf);
     _ticker = createTicker(_onTick)..start();
     if (_c.showPerf) {
       SchedulerBinding.instance.addTimingsCallback(_perf.frameTimings);
@@ -173,6 +175,11 @@ class BattleScreenState extends State<BattleScreen>
     super.dispose();
   }
 
+  bool _frozenDrawn = false;
+
+  /// Время часов до последней остановки на паузе: после неё `elapsed` Ticker снова с нуля.
+  Duration _tickBase = Duration.zero;
+
   void _onTick(Duration elapsed) {
     // Контроллер мог уже остановить бой (итоги → «Эпилог»/«На карту»), а экран боя ещё не снят.
     if (_c.game == null) return;
@@ -191,8 +198,17 @@ class BattleScreenState extends State<BattleScreen>
     _perf.stepTime(sw.elapsed);
     _perf.frame(delta);
     hud.value = HudState.from(game);
-    _clock.t = elapsed.inMicroseconds / 1e6;
+    _clock.t = (_tickBase + elapsed).inMicroseconds / 1e6;
+    // На паузе кадр не меняется: перерисовать один раз и остановить часы — иначе Flutter каждый кадр
+    // заново растрирует всю сцену под плитой паузы. Запускает их снова _onController.
+    final frozen = game.paused;
+    if (frozen && _frozenDrawn) {
+      _tickBase += elapsed; // часы рисунка продолжатся с того же места
+      _ticker.stop();
+      return;
+    }
     _repaint.notify();
+    _frozenDrawn = frozen;
     if (_c.showPerf && _perf.ready) {
       _perfText.value = _perf.summary(game.physics.world.bodies.length);
     }
@@ -200,6 +216,13 @@ class BattleScreenState extends State<BattleScreen>
 
   /// Возврат на экран боя (из паузы любой кнопкой) — вернуть фокус клавиатуре.
   void _onController() {
+    // Пауза снята — часы снова идут (с нуля: прошедшее на паузе время не догоняется)
+    final g = _c.game;
+    if (g != null && !g.paused && !_ticker.isActive) {
+      _last = Duration.zero;
+      _frozenDrawn = false;
+      _ticker.start();
+    }
     final now = _c.screen;
     final back = now == AppScreen.battle && _prevScreen != AppScreen.battle;
     _prevScreen = now;
@@ -304,11 +327,13 @@ class BattleScreenState extends State<BattleScreen>
                 left: 0,
                 right: 0,
                 bottom: 4,
-                child: IgnorePointer(
+                child: GestureDetector(
+                  // Служебное: касание по строке — следующий режим выключения слоёв (RenderDebug)
+                  onTap: RenderDebug.next,
                   child: ValueListenableBuilder<String>(
                     valueListenable: _perfText,
                     builder: (_, t, __) => Text(
-                      t,
+                      '$t  [${RenderDebug.name}]\n${RenderDebug.top(8)}',
                       textAlign: TextAlign.center,
                       style: const TextStyle(
                         fontFamily: 'monospace',

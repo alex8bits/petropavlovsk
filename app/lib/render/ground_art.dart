@@ -11,6 +11,7 @@ import 'package:core/core.dart';
 import '../battle/camera.dart';
 import 'bake/ground_bake.dart';
 import 'bake/noise.dart' as nz;
+import 'render_debug.dart';
 import 'scene_art.dart';
 
 /// Собранная земля: картинка [img] в [pxPerM] физических пикселях на метр и данные запекания.
@@ -155,6 +156,7 @@ final ui.Paint _groundPaint = ui.Paint()..filterQuality = ui.FilterQuality.high;
 /// `GroundArt.draw`: картинка земли в координатах камеры (из физических пикселей — в логические).
 void drawGround(ui.Canvas canvas, BattleCamera cam, GroundArtImage art) {
   final B = art.bake.B, k = cam.scale / art.pxPerM;
+  _groundPaint.filterQuality = RenderDebug.fq(ui.FilterQuality.high);
   canvas.drawImageRect(
     art.img,
     ui.Rect.fromLTWH(0, 0, art.img.width.toDouble(), art.img.height.toDouble()),

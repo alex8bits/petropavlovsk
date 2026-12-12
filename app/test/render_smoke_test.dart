@@ -32,7 +32,8 @@ void main() {
         renderer.paint(Canvas(PictureRecorder()), size, game, cam, art, clock);
       }
     }
-  });
+    // 36 заготовок земли (12 боёв × 3 размера): ~26 с, под нагрузкой полного прогона — дольше 30 с
+  }, timeout: const Timeout(Duration(minutes: 2)));
 
   test('корабль с пробоиной и водой в трюме и мёртвый корабль рисуются без исключений', () async {
     final data = await loadGameDataFromAssets();

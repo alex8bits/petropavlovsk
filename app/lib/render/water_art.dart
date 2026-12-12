@@ -13,6 +13,7 @@ import '../battle/camera.dart';
 import 'bake/caustics_bake.dart';
 import 'bake/noise.dart' as nz;
 import 'bake/sky_bake.dart' show sun;
+import 'render_debug.dart';
 import 'scene_art.dart';
 
 /// Камень или водоросль на дне (`Render.seabedItems`).
@@ -282,49 +283,21 @@ class WaterArt {
 
     canvas.save();
     canvas.clipPath(body);
-    _drawWaterDepth(canvas, a, b, t, fog);
-
-    // Полоса под поверхностью от o0 до o1 м вглубь; цвет — горизонтальный градиент по склону
-    ui.Path band(double o0, double o1) {
-      final p = _band..reset();
-      p.moveTo(px[0], cam.sy(ys[0] - o0));
-      for (int i = 1; i < n; i++) {
-        p.lineTo(px[i], cam.sy(ys[i] - o0));
-      }
-      for (int i = n - 1; i >= 0; i--) {
-        p.lineTo(px[i], cam.sy(ys[i] - o1));
-      }
-      p.close();
-      return p;
-    }
-
-    void bySlope(int r, int g, int bl, double Function(double k) fa) {
-      final span = px[n - 1] - px[0] == 0 ? 1.0 : px[n - 1] - px[0];
-      final colors = <ui.Color>[], stops = <double>[];
-      for (int i = 0; i < n; i += 2) {
-        stops.add(_clamp((px[i] - px[0]) / span, 0, 1));
-        colors.add(ui.Color.fromRGBO(r, g, bl, _clamp(fa(sl[i]), 0, 1)));
-      }
-      if (colors.length < 2) {
-        colors.add(colors.last);
-        stops.add(1);
-      }
-      _bandPaint.shader = ui.Gradient.linear(ui.Offset(px[0], 0), ui.Offset(px[n - 1], 0), colors, stops);
-    }
+    if (!RenderDebug.off('wdepth')) RenderDebug.time('wdepth', () => _drawWaterDepth(canvas, a, b, t, fog));
 
     // Светлая кромка у склонов к солнцу, тень у обратных: вложенные полосы — мягкий спад вглубь
-    bySlope(150, 214, 234, (k) => (0.08 - k * 0.75) / 5);
-    for (double d = 0.12; d <= 0.75; d += 0.15) {
-      canvas.drawPath(band(-0.05, d), _bandPaint);
+    if (!RenderDebug.off('wbands')) {
+      // Индексы вершин — Uint16: при очень длинной воде (> 6500 точек) — прежний способ
+      if (RenderDebug.name == 'oldbands' || _lightDepths.length * n * 2 > 65535) {
+        _bandsByPaths(canvas, px, ys, sl, n);
+      } else {
+        _bandsByVertices(canvas, px, ys, sl, n, 150, 214, 234, (k) => (0.08 - k * 0.75) / 5, _lightDepths);
+        _bandsByVertices(canvas, px, ys, sl, n, 8, 36, 64, (k) => k * 0.12, _darkDepths);
+      }
     }
-    bySlope(8, 36, 64, (k) => k * 0.12);
-    for (double d = 0.1; d <= 0.55; d += 0.15) {
-      canvas.drawPath(band(-0.05, d), _bandPaint);
-    }
-    _bandPaint.shader = null;
 
     // Солнечные блики под солнцем (x ≈ 38), в тумане гаснут
-    if (fog < 1) {
+    if (fog < 1 && !RenderDebug.off('wfoam')) {
       for (int i = 0; i < 70; i++) {
         final x = sun.x - 10 + i * 0.3;
         if (x < a || x > b) continue;
@@ -352,7 +325,8 @@ class WaterArt {
     final tb = (t * 2).floor(), rb = math.max(0.8, 0.025 * cam.scale * dpr) / dpr;
     final extra = particles.rings.isNotEmpty || bows.isNotEmpty;
     final aRound = (a * 10 + 0.5).floor();
-    for (int i = 0; i < n - 1; i++) {
+    final nf = RenderDebug.off('wfoam') ? 0 : n - 1;
+    for (int i = 0; i < nf; i++) {
       final x = xs[i], c = (wy[i] - L) / 0.3;
       // Гребни кругов от падений и бурун у носа тоже в пене
       final rh = extra ? waterExtra(x, t, particles) : 0.0;
@@ -387,6 +361,102 @@ class WaterArt {
     }
     _edge.strokeWidth = _lw(0.025);
     canvas.drawPath(line, _edge);
+  }
+
+  /// Нижние края вложенных полос (м вглубь) — те же циклы, что в вебе: `for (d = 0.12; d <= 0.75; d += 0.15)`.
+  static final List<double> _lightDepths = _depths(0.12, 0.75);
+  static final List<double> _darkDepths = _depths(0.1, 0.55);
+  static List<double> _depths(double from, double to) => [for (double d = from; d <= to; d += 0.15) d];
+
+  Float32List _vPos = Float32List(0);
+  Int32List _vCol = Int32List(0);
+  Uint16List _vIdx = Uint16List(0);
+  final ui.Paint _vPaint = ui.Paint();
+
+  /// Вложенные полосы одного цвета одним вызовом: k полос с долей a поверх друг друга — это
+  /// 1 − (1 − a)^k, поэтому каждый ряд между краями полос рисуется один раз с итоговой долей.
+  /// Цвет по склону — в вершинах (как горизонтальный градиент веба, но без перекрытий).
+  void _bandsByVertices(ui.Canvas canvas, Float64List px, Float64List ys, Float64List sl, int n, int r, int g,
+      int bl, double Function(double k) fa, List<double> depths) {
+    final cam = _cam, rows = depths.length, nv = rows * n * 2;
+    if (nv > 65535 || n < 2) return;
+    if (_vPos.length < nv * 2) _vPos = Float32List(nv * 2);
+    if (_vCol.length < nv) _vCol = Int32List(nv);
+    if (_vIdx.length < rows * (n - 1) * 6) _vIdx = Uint16List(rows * (n - 1) * 6);
+    final rgb = (r << 16) | (g << 8) | bl;
+    int v = 0, ix = 0;
+    for (int row = 0; row < rows; row++) {
+      final top = row == 0 ? -0.05 : depths[row - 1], bot = depths[row], k = rows - row;
+      for (int i = 0; i < n; i++) {
+        final a = _clamp(fa(sl[i]), 0, 1);
+        final c = ((1 - math.pow(1 - a, k)) * 255).round() << 24 | rgb;
+        final x = px[i];
+        _vPos[v * 2] = x;
+        _vPos[v * 2 + 1] = cam.sy(ys[i] - top);
+        _vCol[v] = c;
+        _vPos[v * 2 + 2] = x;
+        _vPos[v * 2 + 3] = cam.sy(ys[i] - bot);
+        _vCol[v + 1] = c;
+        if (i < n - 1) {
+          _vIdx[ix++] = v;
+          _vIdx[ix++] = v + 1;
+          _vIdx[ix++] = v + 2;
+          _vIdx[ix++] = v + 1;
+          _vIdx[ix++] = v + 3;
+          _vIdx[ix++] = v + 2;
+        }
+        v += 2;
+      }
+    }
+    final vert = ui.Vertices.raw(
+      ui.VertexMode.triangles,
+      Float32List.sublistView(_vPos, 0, nv * 2),
+      colors: Int32List.sublistView(_vCol, 0, nv),
+      indices: Uint16List.sublistView(_vIdx, 0, ix),
+    );
+    canvas.drawVertices(vert, ui.BlendMode.dst, _vPaint);
+    vert.dispose();
+  }
+
+  /// Прежний способ (как в вебе): каждая полоса — путь с горизонтальным градиентом. Для сравнения (`oldbands`).
+  void _bandsByPaths(ui.Canvas canvas, Float64List px, Float64List ys, Float64List sl, int n) {
+    final cam = _cam;
+    ui.Path band(double o0, double o1) {
+      final p = _band..reset();
+      p.moveTo(px[0], cam.sy(ys[0] - o0));
+      for (int i = 1; i < n; i++) {
+        p.lineTo(px[i], cam.sy(ys[i] - o0));
+      }
+      for (int i = n - 1; i >= 0; i--) {
+        p.lineTo(px[i], cam.sy(ys[i] - o1));
+      }
+      p.close();
+      return p;
+    }
+
+    void bySlope(int r, int g, int bl, double Function(double k) fa) {
+      final span = px[n - 1] - px[0] == 0 ? 1.0 : px[n - 1] - px[0];
+      final colors = <ui.Color>[], stops = <double>[];
+      for (int i = 0; i < n; i += 2) {
+        stops.add(_clamp((px[i] - px[0]) / span, 0, 1));
+        colors.add(ui.Color.fromRGBO(r, g, bl, _clamp(fa(sl[i]), 0, 1)));
+      }
+      if (colors.length < 2) {
+        colors.add(colors.last);
+        stops.add(1);
+      }
+      _bandPaint.shader = ui.Gradient.linear(ui.Offset(px[0], 0), ui.Offset(px[n - 1], 0), colors, stops);
+    }
+
+    bySlope(150, 214, 234, (k) => (0.08 - k * 0.75) / 5);
+    for (final d in _lightDepths) {
+      canvas.drawPath(band(-0.05, d), _bandPaint);
+    }
+    bySlope(8, 36, 64, (k) => k * 0.12);
+    for (final d in _darkDepths) {
+      canvas.drawPath(band(-0.05, d), _bandPaint);
+    }
+    _bandPaint.shader = null;
   }
 
   /// `Render.drawWaterDepth`: дно, лучи из солнца и каустики; внутри обрезки по воде.
@@ -433,6 +503,7 @@ class WaterArt {
     }
     if (fog >= 1) return;
     // Лучи расходятся веером от солнца: края клина лежат на прямых из солнца. Медленно гуляют и мерцают
+    if (RenderDebug.off('wrays')) return _drawCaustics(canvas, a, b, t, fog);
     final k = 1 - fog, sx = sun.x, sy = sun.y, top = L + 0.5, len = 4.5, bot = L - len;
     double down(double x) => x + (x - sx) / (sy - top) * (top - bot); // где прямая из солнца через (x, top) выходит на глубину bot
     final ry0 = cam.sy(top), ry1 = cam.sy(bot);
@@ -456,8 +527,14 @@ class WaterArt {
       canvas.drawPath(p, _ray);
     }
     _ray.shader = null;
-    // Каустики: две ленты плывут навстречу друг другу, складываются светом
-    if (_caustics.length < 2) return;
+    _drawCaustics(canvas, a, b, t, fog);
+  }
+
+  /// Каустики: две ленты плывут навстречу друг другу, складываются светом.
+  void _drawCaustics(ui.Canvas canvas, double a, double b, double t, double fog) {
+    if (_caustics.length < 2 || RenderDebug.off('wcaus')) return;
+    final cam = _cam, s = cam.scale, L = _cfg.water.level, k = 1 - fog;
+    _caus.filterQuality = RenderDebug.fq(ui.FilterQuality.high);
     const lc = causticsLen;
     _caus.color = ui.Color.fromRGBO(255, 255, 255, _clamp(0.2 * k, 0, 1));
     const speeds = [0.18, -0.12];
