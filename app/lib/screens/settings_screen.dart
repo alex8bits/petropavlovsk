@@ -6,14 +6,6 @@ import 'package:flutter/widgets.dart';
 import '../app_controller.dart';
 import '../ui/iron/iron.dart';
 
-/// Строки об авторских правах шрифтов (первая строка `OFL.txt` каждого) и лицензия.
-const _fonts = <(String, String)>[
-  ('Old Standard TT', 'Copyright 2011 The Old Standard Project Authors (amkryukov@gmail.com)'),
-  ('PT Serif', 'Copyright (c) 2010, ParaType Ltd. (http://www.paratype.com/public)'),
-  ('Playfair Display SC', 'Copyright 2017 The Playfair Display Project Authors (https://github.com/clauseggers/Playfair-Display)'),
-];
-const _fontLicense = 'SIL Open Font License 1.1';
-
 class SettingsScreen extends StatelessWidget {
   const SettingsScreen(this.c, {super.key});
   final AppController c;
@@ -74,11 +66,8 @@ class SettingsScreen extends StatelessWidget {
             Text(UiText.soundsTitle.toUpperCase(), style: IronTheme.h3),
             const SizedBox(height: 6),
             Text(UiText.credits, style: credit),
-            const SizedBox(height: 14),
-            const Text('ШРИФТЫ', style: IronTheme.h3),
-            const SizedBox(height: 6),
-            for (final f in _fonts) Text('${f.$1}: ${f.$2}', style: credit),
-            Text(_fontLicense, style: credit),
+            const SizedBox(height: 10),
+            Center(child: IronButton(label: 'Лицензии', onTap: c.openLicenses)),
             SizedBox(height: compact ? 12 : 20),
             Wrap(
               alignment: WrapAlignment.center,

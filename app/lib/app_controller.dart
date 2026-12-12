@@ -11,7 +11,7 @@ import 'audio/audio_service.dart';
 import 'battle/camera.dart';
 import 'render/scene_art.dart';
 
-enum AppScreen { menu, confirmNew, map, briefing, workshop, settings, pause, results, epilogue, battle, debug }
+enum AppScreen { menu, confirmNew, map, briefing, workshop, settings, licenses, pause, results, epilogue, battle, debug }
 
 class AppController extends ChangeNotifier {
   AppController({required this.data, required this.profile, required this.settings, this.audio});
@@ -157,6 +157,8 @@ class AppController extends ChangeNotifier {
     settingsBack = back;
     _go(AppScreen.settings);
   }
+
+  void openLicenses() => _go(AppScreen.licenses);
 
   void toggle(String key) {
     settings.set(key, !(settings.data[key] == true));
@@ -321,6 +323,8 @@ class AppController extends ChangeNotifier {
         map();
       case AppScreen.settings:
         back();
+      case AppScreen.licenses:
+        openSettings(back: settingsBack);
       case AppScreen.confirmNew || AppScreen.map:
         menu();
       case AppScreen.results:

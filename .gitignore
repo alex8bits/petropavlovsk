@@ -9,3 +9,4 @@ app/android/key.properties
 *.keystore
 .flutter-plugins*
 app/.metadata
+release/

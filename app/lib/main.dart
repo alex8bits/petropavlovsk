@@ -1,5 +1,6 @@
 import 'package:core/core.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/foundation.dart' show LicenseEntryWithLineBreaks, LicenseRegistry;
 import 'package:flutter/services.dart';
 
 import 'data/asset_data.dart';
@@ -15,6 +16,15 @@ Future<void> main() async {
     DeviceOrientation.landscapeRight,
   ]);
   await SystemChrome.setEnabledSystemUIMode(SystemUiMode.immersiveSticky);
+  LicenseRegistry.addLicense(() async* {
+    for (final (name, path) in const [
+      ('Old Standard TT', 'assets/fonts/oldstandardtt/OFL.txt'),
+      ('PT Serif', 'assets/fonts/ptserif/OFL.txt'),
+      ('Playfair Display SC', 'assets/fonts/playfairdisplaysc/OFL.txt'),
+    ]) {
+      yield LicenseEntryWithLineBreaks([name], await rootBundle.loadString(path));
+    }
+  });
   final data = await loadGameDataFromAssets();
   final storage = await PrefsStorage.create(onError: (e) => debugPrint('Не удалось записать: $e'));
   final profile = Profile(data, storage, onWarn: debugPrint)..load();

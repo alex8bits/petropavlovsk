@@ -12,6 +12,7 @@ import 'screens/backdrop.dart';
 import 'screens/briefing_screen.dart';
 import 'screens/confirm_new_screen.dart';
 import 'screens/epilogue_screen.dart';
+import 'screens/licenses_screen.dart';
 import 'screens/map_screen.dart';
 import 'screens/menu_screen.dart';
 import 'screens/pause_screen.dart';
@@ -68,6 +69,7 @@ class AppShell extends StatelessWidget {
         AppScreen.briefing => BriefingScreen(c),
         AppScreen.workshop => WorkshopScreen(c),
         AppScreen.settings => SettingsScreen(c),
+        AppScreen.licenses => LicensesScreen(c),
         AppScreen.pause => PauseScreen(c),
         AppScreen.results => ResultsScreen(c),
         AppScreen.epilogue => EpilogueScreen(c),

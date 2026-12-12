@@ -22,6 +22,12 @@ cd app && flutter run         # запуск на Android
 # из корня веб-репо (E:\web\projects\game), после правки данных или баланса:
 node tools/export-data.js        # → core/assets/data
 node tools/export-reference.js   # → core/test/reference
+
+# выпускная сборка (этап 7): обфусцированный общий APK, подписанный ключом из app/android/key.properties,
+# APK и символы — в release/ (в git не попадает); подробно — docs/release.md
+tool/build_release.ps1
+# из корня Flutter-репо: docs/icon-concepts/1-v2.png → иконки Android, заставка и docs/store/icon-512.png
+powershell -NoProfile -ExecutionPolicy Bypass -File tool/export_icons.ps1
 ```
 
 Версию веба, с которой сделана выгрузка, показывает `core/assets/data/meta.json` (`webCommit`).
