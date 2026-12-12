@@ -3,6 +3,7 @@ import 'dart:math' as math;
 import 'package:flutter/widgets.dart';
 
 import 'iron_theme.dart';
+import 'ui_sound.dart';
 
 /// Стальной медальон с номером боя; [next] — красная эмаль.
 class Medal extends StatelessWidget {
@@ -193,7 +194,10 @@ class IronSwitch extends StatelessWidget {
       toggled: value,
       child: GestureDetector(
         behavior: HitTestBehavior.opaque,
-        onTap: () => onChanged(!value),
+        onTap: () {
+          UiSound.click();
+          onChanged(!value);
+        },
         child: SizedBox(
           width: 62,
           height: 48,
@@ -269,7 +273,10 @@ class SegToggle extends StatelessWidget {
           for (var i = 0; i < options.length; i++)
             GestureDetector(
               behavior: HitTestBehavior.opaque,
-              onTap: () => onSelect(i),
+              onTap: () {
+                UiSound.click();
+                onSelect(i);
+              },
               child: ConstrainedBox(
                 constraints: const BoxConstraints(minHeight: 48),
                 child: Center(

@@ -7,17 +7,21 @@ import 'dart:ui' show Size;
 
 import 'package:flutter/foundation.dart';
 
+import 'audio/audio_service.dart';
 import 'battle/camera.dart';
 import 'render/scene_art.dart';
 
 enum AppScreen { menu, confirmNew, map, briefing, workshop, settings, pause, results, epilogue, battle, debug }
 
 class AppController extends ChangeNotifier {
-  AppController({required this.data, required this.profile, required this.settings});
+  AppController({required this.data, required this.profile, required this.settings, this.audio});
 
   final GameData data;
   final Profile profile;
   final Settings settings;
+
+  /// Звук; в тестах null.
+  final AudioService? audio;
 
   AppScreen screen = AppScreen.menu;
 
@@ -156,11 +160,13 @@ class AppController extends ChangeNotifier {
 
   void toggle(String key) {
     settings.set(key, !(settings.data[key] == true));
+    audio?.applySettings(settings);
     notifyListeners();
   }
 
   void setVolume(double v) {
     settings.set('volume', v);
+    audio?.applySettings(settings);
     notifyListeners();
   }
 
@@ -247,7 +253,9 @@ class AppController extends ChangeNotifier {
       ammoAtStart = (id: level.id, ammo: {...profile.ammo});
     }
     _stopGame();
-    final g = Game(data, events: const NoEvents());
+    final ev = audio?.newBattleEvents();
+    final g = Game(data, events: ev ?? const NoEvents());
+    ev?.game = g;
     g.start(level, profile.data, hints: hintsFor(level));
     g.onAmmoSpent = profile.spendAmmo;
     g.onEnd = (r) {
@@ -278,7 +286,9 @@ class AppController extends ChangeNotifier {
     }
     if (nav != _nav) return;
     _stopGame();
-    final g = Game(data, events: const NoEvents());
+    final ev = audio?.newBattleEvents();
+    final g = Game(data, events: ev ?? const NoEvents());
+    ev?.game = g;
     g.start(level, profileMap, hints: hints);
     g.onEnd = (r) {
       results = ResultsParams.preview(data, profile, level, r);

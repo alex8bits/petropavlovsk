@@ -2,6 +2,7 @@ import 'package:flutter/widgets.dart';
 
 import 'iron_theme.dart';
 import 'iron_widgets.dart';
+import 'ui_sound.dart';
 
 enum IronButtonKind { normal, primary, danger }
 
@@ -170,7 +171,12 @@ class _PlateTapState extends State<_PlateTap> {
         onTapDown: widget.enabled ? (_) => _set(true) : null,
         onTapUp: widget.enabled ? (_) => _set(false) : null,
         onTapCancel: widget.enabled ? () => _set(false) : null,
-        onTap: widget.enabled ? widget.onTap : null,
+        onTap: widget.enabled
+            ? () {
+                UiSound.click();
+                widget.onTap?.call();
+              }
+            : null,
         child: ConstrainedBox(
           constraints: const BoxConstraints(minHeight: 48),
           child: plate,

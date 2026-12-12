@@ -217,3 +217,33 @@ cd app && flutter test
   (флаги `--ids`, `--size`, `--dpr`, `--steps`, `--seed`);
 - снимки порта в PNG — `flutter test test/snapshots_test.dart test/snapshots_map_test.dart --dart-define=SNAPSHOTS=true
   [--dart-define=SNAPSHOT_DIR=...]` (без флага пропускаются; бой снимает `snapshotBattle` в `test/support/snapshot.dart`).
+
+## Звук (этап 6)
+
+Звук боя и интерфейса — перенос `js/audio.js` на `flutter_soloud`. Ядро звук не знает: события приходят из `Game`
+через интерфейс `GameEvents`, бот и тесты ядра создают `Game` с `NoEvents` и звука не слышат.
+
+Каталог `app/lib/audio/`:
+
+- `sound_manifest.dart` — разбор `assets/sounds/manifest.json` (события, варианты, громкости, эхо, прибой);
+- `audio_backend.dart` — интерфейс движка (загрузка, проигрывание с громкостью, панорамой и скоростью, петля,
+  пауза всех голосов, общая громкость);
+- `game_sound.dart` — `GameSound` (логика `Sound.play`: выбор варианта, разброс высоты и громкости, мин. интервалы,
+  порог тихих ударов), `BattleSounds` (фильтр паузы, переход событий `GameEvents`);
+- `ambient.dart` — прибой (петли, громкость от волнения);
+- `soloud_backend.dart` — реализация `AudioBackend` на `flutter_soloud`;
+- `audio_service.dart` — `AudioService`, один на приложение: запуск движка и загрузка звуков в фоне (без звука игра
+  идёт как прежде), настройки звука и громкости, прибой по таймеру, пауза всех голосов при сворачивании,
+  `BattleSounds` для нового боя (`AppController`). Щелчок кнопок экранов — `UiSound` в `app/lib/ui/iron/`.
+
+`flutter_soloud` собирает C++-часть SoLoud из исходников под каждую цель, в том числе под Windows для `flutter test`
+в `app` — нужен компилятор C++ (Visual Studio Build Tools с «Desktop development with C++»).
+
+Ассеты `app/assets/sounds/` (OGG и `manifest.json`) — выгрузка из веба, руками не править:
+`node tools/export-sfx.js` в корне веб-репо (`E:\web\projects\game`; флаги `--out`, `--only`, `--seed`, `--hashes`).
+Скрипт рисует звуки в headless Edge/Chrome тем же кодом `Sound`, режет записи и кодирует OGG переносным ffmpeg
+(`tools/.cache/ffmpeg`, проверка SHA-256; путь можно задать переменной `FFMPEG`). Перезапускать после правки
+`js/audio.js` или `sounds/`. Константы панорамы и прибоя выписаны в инструменте вручную — при правке игры сверять.
+
+Тесты: `app/test/audio/` — на подделке `AudioBackend`; сверка манифеста — каждое событие `GameEvents` и `click`
+есть в манифесте, все файлы лежат в ассетах.

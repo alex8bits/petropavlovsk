@@ -5,6 +5,7 @@ import 'package:flutter/services.dart';
 import 'data/asset_data.dart';
 import 'app_controller.dart';
 import 'app_shell.dart';
+import 'audio/audio_service.dart';
 import 'storage/prefs_storage.dart';
 
 Future<void> main() async {
@@ -18,7 +19,10 @@ Future<void> main() async {
   final storage = await PrefsStorage.create(onError: (e) => debugPrint('Не удалось записать: $e'));
   final profile = Profile(data, storage, onWarn: debugPrint)..load();
   final settings = Settings(storage)..load();
-  runApp(PetropavlovskApp(AppController(data: data, profile: profile, settings: settings)));
+  final audio = AudioService();
+  final controller = AppController(data: data, profile: profile, settings: settings, audio: audio);
+  runApp(PetropavlovskApp(controller));
+  audio.start(data: data, settings: settings, game: () => controller.game);
 }
 
 class PetropavlovskApp extends StatelessWidget {
