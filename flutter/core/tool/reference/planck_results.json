@@ -1,0 +1,177 @@
+{
+ "engine": "planck-1.0.0",
+ "date": "2026-12-08T12:01:41.693Z",
+ "scenarios": {
+  "S1": {
+   "runs": [
+    {
+     "jointsTotal": 163,
+     "jointsBroken": 0,
+     "bricksDestroyed": 0,
+     "integrity": 1,
+     "maxBrickDrift": 0.009847055694278361
+    }
+   ],
+   "mean": {
+    "jointsTotal": 163,
+    "jointsBroken": 0,
+    "bricksDestroyed": 0,
+    "integrity": 1,
+    "maxBrickDrift": 0.009847055694278361
+   }
+  },
+  "S2": {
+   "runs": [
+    {
+     "jointsTotal": 163,
+     "jointsBroken": 41,
+     "bricksDestroyed": 6,
+     "integrity": 0.8939393939393939,
+     "maxBrickDrift": 2.613277266206044
+    },
+    {
+     "jointsTotal": 163,
+     "jointsBroken": 40,
+     "bricksDestroyed": 5,
+     "integrity": 0.8939393939393939,
+     "maxBrickDrift": 2.035389038297249
+    },
+    {
+     "jointsTotal": 163,
+     "jointsBroken": 42,
+     "bricksDestroyed": 6,
+     "integrity": 0.8787878787878788,
+     "maxBrickDrift": 2.03307873537664
+    },
+    {
+     "jointsTotal": 163,
+     "jointsBroken": 37,
+     "bricksDestroyed": 6,
+     "integrity": 0.8939393939393939,
+     "maxBrickDrift": 1.4019407282741436
+    },
+    {
+     "jointsTotal": 163,
+     "jointsBroken": 39,
+     "bricksDestroyed": 6,
+     "integrity": 0.8939393939393939,
+     "maxBrickDrift": 2.1728992459067324
+    },
+    {
+     "jointsTotal": 163,
+     "jointsBroken": 43,
+     "bricksDestroyed": 7,
+     "integrity": 0.8636363636363636,
+     "maxBrickDrift": 2.2112971745175005
+    },
+    {
+     "jointsTotal": 163,
+     "jointsBroken": 35,
+     "bricksDestroyed": 5,
+     "integrity": 0.9090909090909091,
+     "maxBrickDrift": 1.608038806396787
+    },
+    {
+     "jointsTotal": 163,
+     "jointsBroken": 41,
+     "bricksDestroyed": 5,
+     "integrity": 0.8939393939393939,
+     "maxBrickDrift": 1.9117690460773964
+    },
+    {
+     "jointsTotal": 163,
+     "jointsBroken": 38,
+     "bricksDestroyed": 6,
+     "integrity": 0.9090909090909091,
+     "maxBrickDrift": 0.10103913183215252
+    },
+    {
+     "jointsTotal": 163,
+     "jointsBroken": 44,
+     "bricksDestroyed": 7,
+     "integrity": 0.8636363636363636,
+     "maxBrickDrift": 2.6287805601637926
+    }
+   ],
+   "mean": {
+    "jointsTotal": 163,
+    "jointsBroken": 40,
+    "bricksDestroyed": 5.9,
+    "integrity": 0.8893939393939393,
+    "maxBrickDrift": 1.8717509733048439
+   }
+  },
+  "S3": {
+   "runs": [
+    {
+     "hullYMean": 2.828550529061678,
+     "rollRmsDeg": 5.6987253058300755,
+     "rollMaxDeg": 10.71717354125885,
+     "rollRms1": 5.74398120967468,
+     "rollRms2": 5.653208786709764,
+     "mastJointsBroken": 0
+    }
+   ],
+   "mean": {
+    "hullYMean": 2.828550529061678,
+    "rollRmsDeg": 5.6987253058300755,
+    "rollMaxDeg": 10.71717354125885,
+    "rollRms1": 5.74398120967468,
+    "rollRms2": 5.653208786709764,
+    "mastJointsBroken": 0
+   }
+  },
+  "S3b": {
+   "runs": [
+    {
+     "hullYMean": 2.266469512119745,
+     "rollRmsDeg": 12.481873920225611,
+     "rollMaxDeg": 22.7838318849516,
+     "afloat": 1,
+     "mastJointsBroken": 0
+    }
+   ],
+   "mean": {
+    "hullYMean": 2.266469512119745,
+    "rollRmsDeg": 12.481873920225611,
+    "rollMaxDeg": 22.7838318849516,
+    "afloat": 1,
+    "mastJointsBroken": 0
+   }
+  },
+  "S4": {
+   "runs": [
+    {
+     "passed": 1,
+     "vMinRatio": 0.8725865540469093
+    }
+   ],
+   "mean": {
+    "passed": 1,
+    "vMinRatio": 0.8725865540469093
+   }
+  },
+  "S5": {
+   "runs": [
+    {
+     "bodiesMax": 265,
+     "joints": 364,
+     "stepMsMean": 4.799113181818175,
+     "stepMsP95": 7.423600000001898,
+     "forcesMs": 1.485496848484838,
+     "worldMs": 3.141506848484874,
+     "jointsMs": 0.16863836363633186
+    }
+   ],
+   "mean": {
+    "bodiesMax": 265,
+    "joints": 364,
+    "stepMsMean": 4.799113181818175,
+    "stepMsP95": 7.423600000001898,
+    "forcesMs": 1.485496848484838,
+    "worldMs": 3.141506848484874,
+    "jointsMs": 0.16863836363633186
+   }
+  }
+ }
+}

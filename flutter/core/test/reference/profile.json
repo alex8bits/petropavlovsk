@@ -1,0 +1,8559 @@
+{
+ "ops": [
+  {
+   "op": "totalStars",
+   "args": {},
+   "ret": 0,
+   "data": {
+    "version": 3,
+    "treasury": 0,
+    "levels": {},
+    "upgrades": {},
+    "ammo": {},
+    "fortSpot": "wall"
+   }
+  },
+  {
+   "op": "hasProgress",
+   "args": {},
+   "ret": false,
+   "data": {
+    "version": 3,
+    "treasury": 0,
+    "levels": {},
+    "upgrades": {},
+    "ammo": {},
+    "fortSpot": "wall"
+   }
+  },
+  {
+   "op": "campaignDone",
+   "args": {},
+   "ret": false,
+   "data": {
+    "version": 3,
+    "treasury": 0,
+    "levels": {},
+    "upgrades": {},
+    "ammo": {},
+    "fortSpot": "wall"
+   }
+  },
+  {
+   "op": "isUnlocked",
+   "args": {
+    "level": "training"
+   },
+   "ret": true,
+   "data": {
+    "version": 3,
+    "treasury": 0,
+    "levels": {},
+    "upgrades": {},
+    "ammo": {},
+    "fortSpot": "wall"
+   }
+  },
+  {
+   "op": "isUnlocked",
+   "args": {
+    "level": "steamer"
+   },
+   "ret": false,
+   "data": {
+    "version": 3,
+    "treasury": 0,
+    "levels": {},
+    "upgrades": {},
+    "ammo": {},
+    "fortSpot": "wall"
+   }
+  },
+  {
+   "op": "isUnlocked",
+   "args": {
+    "level": "squadron-enters"
+   },
+   "ret": false,
+   "data": {
+    "version": 3,
+    "treasury": 0,
+    "levels": {},
+    "upgrades": {},
+    "ammo": {},
+    "fortSpot": "wall"
+   }
+  },
+  {
+   "op": "isUnlocked",
+   "args": {
+    "level": "signal-holds"
+   },
+   "ret": false,
+   "data": {
+    "version": 3,
+    "treasury": 0,
+    "levels": {},
+    "upgrades": {},
+    "ammo": {},
+    "fortSpot": "wall"
+   }
+  },
+  {
+   "op": "isUnlocked",
+   "args": {
+    "level": "krasny-yar"
+   },
+   "ret": false,
+   "data": {
+    "version": 3,
+    "treasury": 0,
+    "levels": {},
+    "upgrades": {},
+    "ammo": {},
+    "fortSpot": "wall"
+   }
+  },
+  {
+   "op": "isUnlocked",
+   "args": {
+    "level": "isthmus-feint"
+   },
+   "ret": false,
+   "data": {
+    "version": 3,
+    "treasury": 0,
+    "levels": {},
+    "upgrades": {},
+    "ammo": {},
+    "fortSpot": "wall"
+   }
+  },
+  {
+   "op": "isUnlocked",
+   "args": {
+    "level": "aurora-defence"
+   },
+   "ret": false,
+   "data": {
+    "version": 3,
+    "treasury": 0,
+    "levels": {},
+    "upgrades": {},
+    "ammo": {},
+    "fortSpot": "wall"
+   }
+  },
+  {
+   "op": "isUnlocked",
+   "args": {
+    "level": "koshka-stands"
+   },
+   "ret": false,
+   "data": {
+    "version": 3,
+    "treasury": 0,
+    "levels": {},
+    "upgrades": {},
+    "ammo": {},
+    "fortSpot": "wall"
+   }
+  },
+  {
+   "op": "isUnlocked",
+   "args": {
+    "level": "second-feint"
+   },
+   "ret": false,
+   "data": {
+    "version": 3,
+    "treasury": 0,
+    "levels": {},
+    "upgrades": {},
+    "ammo": {},
+    "fortSpot": "wall"
+   }
+  },
+  {
+   "op": "isUnlocked",
+   "args": {
+    "level": "fog-krasny-yar"
+   },
+   "ret": false,
+   "data": {
+    "version": 3,
+    "treasury": 0,
+    "levels": {},
+    "upgrades": {},
+    "ammo": {},
+    "fortSpot": "wall"
+   }
+  },
+  {
+   "op": "isUnlocked",
+   "args": {
+    "level": "battery-7"
+   },
+   "ret": false,
+   "data": {
+    "version": 3,
+    "treasury": 0,
+    "levels": {},
+    "upgrades": {},
+    "ammo": {},
+    "fortSpot": "wall"
+   }
+  },
+  {
+   "op": "isUnlocked",
+   "args": {
+    "level": "deadly-battery"
+   },
+   "ret": false,
+   "data": {
+    "version": 3,
+    "treasury": 0,
+    "levels": {},
+    "upgrades": {},
+    "ammo": {},
+    "fortSpot": "wall"
+   }
+  },
+  {
+   "op": "starsMissing",
+   "args": {
+    "level": "training"
+   },
+   "ret": 0,
+   "data": {
+    "version": 3,
+    "treasury": 0,
+    "levels": {},
+    "upgrades": {},
+    "ammo": {},
+    "fortSpot": "wall"
+   }
+  },
+  {
+   "op": "starsMissing",
+   "args": {
+    "level": "steamer"
+   },
+   "ret": 0,
+   "data": {
+    "version": 3,
+    "treasury": 0,
+    "levels": {},
+    "upgrades": {},
+    "ammo": {},
+    "fortSpot": "wall"
+   }
+  },
+  {
+   "op": "starsMissing",
+   "args": {
+    "level": "squadron-enters"
+   },
+   "ret": 2,
+   "data": {
+    "version": 3,
+    "treasury": 0,
+    "levels": {},
+    "upgrades": {},
+    "ammo": {},
+    "fortSpot": "wall"
+   }
+  },
+  {
+   "op": "starsMissing",
+   "args": {
+    "level": "signal-holds"
+   },
+   "ret": 4,
+   "data": {
+    "version": 3,
+    "treasury": 0,
+    "levels": {},
+    "upgrades": {},
+    "ammo": {},
+    "fortSpot": "wall"
+   }
+  },
+  {
+   "op": "starsMissing",
+   "args": {
+    "level": "krasny-yar"
+   },
+   "ret": 0,
+   "data": {
+    "version": 3,
+    "treasury": 0,
+    "levels": {},
+    "upgrades": {},
+    "ammo": {},
+    "fortSpot": "wall"
+   }
+  },
+  {
+   "op": "starsMissing",
+   "args": {
+    "level": "isthmus-feint"
+   },
+   "ret": 0,
+   "data": {
+    "version": 3,
+    "treasury": 0,
+    "levels": {},
+    "upgrades": {},
+    "ammo": {},
+    "fortSpot": "wall"
+   }
+  },
+  {
+   "op": "starsMissing",
+   "args": {
+    "level": "aurora-defence"
+   },
+   "ret": 0,
+   "data": {
+    "version": 3,
+    "treasury": 0,
+    "levels": {},
+    "upgrades": {},
+    "ammo": {},
+    "fortSpot": "wall"
+   }
+  },
+  {
+   "op": "starsMissing",
+   "args": {
+    "level": "koshka-stands"
+   },
+   "ret": 0,
+   "data": {
+    "version": 3,
+    "treasury": 0,
+    "levels": {},
+    "upgrades": {},
+    "ammo": {},
+    "fortSpot": "wall"
+   }
+  },
+  {
+   "op": "starsMissing",
+   "args": {
+    "level": "second-feint"
+   },
+   "ret": 10,
+   "data": {
+    "version": 3,
+    "treasury": 0,
+    "levels": {},
+    "upgrades": {},
+    "ammo": {},
+    "fortSpot": "wall"
+   }
+  },
+  {
+   "op": "starsMissing",
+   "args": {
+    "level": "fog-krasny-yar"
+   },
+   "ret": 0,
+   "data": {
+    "version": 3,
+    "treasury": 0,
+    "levels": {},
+    "upgrades": {},
+    "ammo": {},
+    "fortSpot": "wall"
+   }
+  },
+  {
+   "op": "starsMissing",
+   "args": {
+    "level": "battery-7"
+   },
+   "ret": 0,
+   "data": {
+    "version": 3,
+    "treasury": 0,
+    "levels": {},
+    "upgrades": {},
+    "ammo": {},
+    "fortSpot": "wall"
+   }
+  },
+  {
+   "op": "starsMissing",
+   "args": {
+    "level": "deadly-battery"
+   },
+   "ret": 0,
+   "data": {
+    "version": 3,
+    "treasury": 0,
+    "levels": {},
+    "upgrades": {},
+    "ammo": {},
+    "fortSpot": "wall"
+   }
+  },
+  {
+   "op": "upgradeStatus",
+   "args": {
+    "key": "accuracy"
+   },
+   "ret": {
+    "lvl": 0,
+    "max": 5,
+    "price": 80,
+    "stars": 0,
+    "ok": false,
+    "reason": "не хватает казны"
+   },
+   "data": {
+    "version": 3,
+    "treasury": 0,
+    "levels": {},
+    "upgrades": {},
+    "ammo": {},
+    "fortSpot": "wall"
+   }
+  },
+  {
+   "op": "upgradeStatus",
+   "args": {
+    "key": "repair"
+   },
+   "ret": {
+    "lvl": 0,
+    "max": 5,
+    "price": 50,
+    "stars": 0,
+    "ok": false,
+    "reason": "не хватает казны"
+   },
+   "data": {
+    "version": 3,
+    "treasury": 0,
+    "levels": {},
+    "upgrades": {},
+    "ammo": {},
+    "fortSpot": "wall"
+   }
+  },
+  {
+   "op": "upgradeStatus",
+   "args": {
+    "key": "capacity"
+   },
+   "ret": {
+    "lvl": 0,
+    "max": 5,
+    "price": 60,
+    "stars": 0,
+    "ok": false,
+    "reason": "не хватает казны"
+   },
+   "data": {
+    "version": 3,
+    "treasury": 0,
+    "levels": {},
+    "upgrades": {},
+    "ammo": {},
+    "fortSpot": "wall"
+   }
+  },
+  {
+   "op": "upgradeStatus",
+   "args": {
+    "key": "resupply"
+   },
+   "ret": {
+    "lvl": 0,
+    "max": 5,
+    "price": 70,
+    "stars": 0,
+    "ok": false,
+    "reason": "не хватает казны"
+   },
+   "data": {
+    "version": 3,
+    "treasury": 0,
+    "levels": {},
+    "upgrades": {},
+    "ammo": {},
+    "fortSpot": "wall"
+   }
+  },
+  {
+   "op": "upgradeStatus",
+   "args": {
+    "key": "supportCount"
+   },
+   "ret": {
+    "lvl": 0,
+    "max": 2,
+    "price": 150,
+    "stars": 0,
+    "ok": false,
+    "reason": "не хватает казны"
+   },
+   "data": {
+    "version": 3,
+    "treasury": 0,
+    "levels": {},
+    "upgrades": {},
+    "ammo": {},
+    "fortSpot": "wall"
+   }
+  },
+  {
+   "op": "upgradeStatus",
+   "args": {
+    "key": "supportRange"
+   },
+   "ret": {
+    "lvl": 0,
+    "max": 5,
+    "price": 50,
+    "stars": 0,
+    "ok": false,
+    "reason": "сначала — пушки поддержки"
+   },
+   "data": {
+    "version": 3,
+    "treasury": 0,
+    "levels": {},
+    "upgrades": {},
+    "ammo": {},
+    "fortSpot": "wall"
+   }
+  },
+  {
+   "op": "upgradeStatus",
+   "args": {
+    "key": "supportReload"
+   },
+   "ret": {
+    "lvl": 0,
+    "max": 5,
+    "price": 60,
+    "stars": 0,
+    "ok": false,
+    "reason": "сначала — пушки поддержки"
+   },
+   "data": {
+    "version": 3,
+    "treasury": 0,
+    "levels": {},
+    "upgrades": {},
+    "ammo": {},
+    "fortSpot": "wall"
+   }
+  },
+  {
+   "op": "upgradeStatus",
+   "args": {
+    "key": "masonry"
+   },
+   "ret": {
+    "lvl": 0,
+    "max": 5,
+    "price": 60,
+    "stars": 0,
+    "ok": false,
+    "reason": "не хватает казны"
+   },
+   "data": {
+    "version": 3,
+    "treasury": 0,
+    "levels": {},
+    "upgrades": {},
+    "ammo": {},
+    "fortSpot": "wall"
+   }
+  },
+  {
+   "op": "upgradeStatus",
+   "args": {
+    "key": "rampart"
+   },
+   "ret": {
+    "lvl": 0,
+    "max": 3,
+    "price": 120,
+    "stars": 0,
+    "ok": false,
+    "reason": "не хватает казны"
+   },
+   "data": {
+    "version": 3,
+    "treasury": 0,
+    "levels": {},
+    "upgrades": {},
+    "ammo": {},
+    "fortSpot": "wall"
+   }
+  },
+  {
+   "op": "ammoStatus",
+   "args": {
+    "type": "bomb"
+   },
+   "ret": {
+    "have": 0,
+    "max": 12,
+    "price": 15,
+    "ok": false,
+    "reason": "откроется в главе 2"
+   },
+   "data": {
+    "version": 3,
+    "treasury": 0,
+    "levels": {},
+    "upgrades": {},
+    "ammo": {},
+    "fortSpot": "wall"
+   }
+  },
+  {
+   "op": "ammoStatus",
+   "args": {
+    "type": "heavy"
+   },
+   "ret": {
+    "have": 0,
+    "max": 12,
+    "price": 13,
+    "ok": false,
+    "reason": "откроется в главе 3"
+   },
+   "data": {
+    "version": 3,
+    "treasury": 0,
+    "levels": {},
+    "upgrades": {},
+    "ammo": {},
+    "fortSpot": "wall"
+   }
+  },
+  {
+   "op": "ammoStatus",
+   "args": {
+    "type": "hot"
+   },
+   "ret": {
+    "have": 0,
+    "max": 12,
+    "price": 17,
+    "ok": false,
+    "reason": "откроется в главе 4"
+   },
+   "data": {
+    "version": 3,
+    "treasury": 0,
+    "levels": {},
+    "upgrades": {},
+    "ammo": {},
+    "fortSpot": "wall"
+   }
+  },
+  {
+   "op": "recordResult",
+   "args": {
+    "level": "training",
+    "res": {
+     "win": false,
+     "stars": [
+      false,
+      false,
+      false
+     ],
+     "powderSpent": 20,
+     "sunkTypes": {
+      "target": 2
+     },
+     "routedTypes": {}
+    }
+   },
+   "ret": {
+    "record": {
+     "stars": [
+      false,
+      false,
+      false
+     ],
+     "won": false,
+     "plays": 1,
+     "bestPowder": null
+    },
+    "reward": {
+     "ships": 20,
+     "stars": 0,
+     "newStars": 0,
+     "total": 20
+    }
+   },
+   "data": {
+    "version": 3,
+    "treasury": 20,
+    "levels": {
+     "training": {
+      "stars": [
+       false,
+       false,
+       false
+      ],
+      "won": false,
+      "plays": 1,
+      "bestPowder": null
+     }
+    },
+    "upgrades": {},
+    "ammo": {},
+    "fortSpot": "wall"
+   }
+  },
+  {
+   "op": "isUnlocked",
+   "args": {
+    "level": "training"
+   },
+   "ret": true,
+   "data": {
+    "version": 3,
+    "treasury": 20,
+    "levels": {
+     "training": {
+      "stars": [
+       false,
+       false,
+       false
+      ],
+      "won": false,
+      "plays": 1,
+      "bestPowder": null
+     }
+    },
+    "upgrades": {},
+    "ammo": {},
+    "fortSpot": "wall"
+   }
+  },
+  {
+   "op": "isUnlocked",
+   "args": {
+    "level": "steamer"
+   },
+   "ret": false,
+   "data": {
+    "version": 3,
+    "treasury": 20,
+    "levels": {
+     "training": {
+      "stars": [
+       false,
+       false,
+       false
+      ],
+      "won": false,
+      "plays": 1,
+      "bestPowder": null
+     }
+    },
+    "upgrades": {},
+    "ammo": {},
+    "fortSpot": "wall"
+   }
+  },
+  {
+   "op": "isUnlocked",
+   "args": {
+    "level": "squadron-enters"
+   },
+   "ret": false,
+   "data": {
+    "version": 3,
+    "treasury": 20,
+    "levels": {
+     "training": {
+      "stars": [
+       false,
+       false,
+       false
+      ],
+      "won": false,
+      "plays": 1,
+      "bestPowder": null
+     }
+    },
+    "upgrades": {},
+    "ammo": {},
+    "fortSpot": "wall"
+   }
+  },
+  {
+   "op": "isUnlocked",
+   "args": {
+    "level": "signal-holds"
+   },
+   "ret": false,
+   "data": {
+    "version": 3,
+    "treasury": 20,
+    "levels": {
+     "training": {
+      "stars": [
+       false,
+       false,
+       false
+      ],
+      "won": false,
+      "plays": 1,
+      "bestPowder": null
+     }
+    },
+    "upgrades": {},
+    "ammo": {},
+    "fortSpot": "wall"
+   }
+  },
+  {
+   "op": "isUnlocked",
+   "args": {
+    "level": "krasny-yar"
+   },
+   "ret": false,
+   "data": {
+    "version": 3,
+    "treasury": 20,
+    "levels": {
+     "training": {
+      "stars": [
+       false,
+       false,
+       false
+      ],
+      "won": false,
+      "plays": 1,
+      "bestPowder": null
+     }
+    },
+    "upgrades": {},
+    "ammo": {},
+    "fortSpot": "wall"
+   }
+  },
+  {
+   "op": "isUnlocked",
+   "args": {
+    "level": "isthmus-feint"
+   },
+   "ret": false,
+   "data": {
+    "version": 3,
+    "treasury": 20,
+    "levels": {
+     "training": {
+      "stars": [
+       false,
+       false,
+       false
+      ],
+      "won": false,
+      "plays": 1,
+      "bestPowder": null
+     }
+    },
+    "upgrades": {},
+    "ammo": {},
+    "fortSpot": "wall"
+   }
+  },
+  {
+   "op": "isUnlocked",
+   "args": {
+    "level": "aurora-defence"
+   },
+   "ret": false,
+   "data": {
+    "version": 3,
+    "treasury": 20,
+    "levels": {
+     "training": {
+      "stars": [
+       false,
+       false,
+       false
+      ],
+      "won": false,
+      "plays": 1,
+      "bestPowder": null
+     }
+    },
+    "upgrades": {},
+    "ammo": {},
+    "fortSpot": "wall"
+   }
+  },
+  {
+   "op": "isUnlocked",
+   "args": {
+    "level": "koshka-stands"
+   },
+   "ret": false,
+   "data": {
+    "version": 3,
+    "treasury": 20,
+    "levels": {
+     "training": {
+      "stars": [
+       false,
+       false,
+       false
+      ],
+      "won": false,
+      "plays": 1,
+      "bestPowder": null
+     }
+    },
+    "upgrades": {},
+    "ammo": {},
+    "fortSpot": "wall"
+   }
+  },
+  {
+   "op": "isUnlocked",
+   "args": {
+    "level": "second-feint"
+   },
+   "ret": false,
+   "data": {
+    "version": 3,
+    "treasury": 20,
+    "levels": {
+     "training": {
+      "stars": [
+       false,
+       false,
+       false
+      ],
+      "won": false,
+      "plays": 1,
+      "bestPowder": null
+     }
+    },
+    "upgrades": {},
+    "ammo": {},
+    "fortSpot": "wall"
+   }
+  },
+  {
+   "op": "isUnlocked",
+   "args": {
+    "level": "fog-krasny-yar"
+   },
+   "ret": false,
+   "data": {
+    "version": 3,
+    "treasury": 20,
+    "levels": {
+     "training": {
+      "stars": [
+       false,
+       false,
+       false
+      ],
+      "won": false,
+      "plays": 1,
+      "bestPowder": null
+     }
+    },
+    "upgrades": {},
+    "ammo": {},
+    "fortSpot": "wall"
+   }
+  },
+  {
+   "op": "isUnlocked",
+   "args": {
+    "level": "battery-7"
+   },
+   "ret": false,
+   "data": {
+    "version": 3,
+    "treasury": 20,
+    "levels": {
+     "training": {
+      "stars": [
+       false,
+       false,
+       false
+      ],
+      "won": false,
+      "plays": 1,
+      "bestPowder": null
+     }
+    },
+    "upgrades": {},
+    "ammo": {},
+    "fortSpot": "wall"
+   }
+  },
+  {
+   "op": "isUnlocked",
+   "args": {
+    "level": "deadly-battery"
+   },
+   "ret": false,
+   "data": {
+    "version": 3,
+    "treasury": 20,
+    "levels": {
+     "training": {
+      "stars": [
+       false,
+       false,
+       false
+      ],
+      "won": false,
+      "plays": 1,
+      "bestPowder": null
+     }
+    },
+    "upgrades": {},
+    "ammo": {},
+    "fortSpot": "wall"
+   }
+  },
+  {
+   "op": "starsMissing",
+   "args": {
+    "level": "training"
+   },
+   "ret": 0,
+   "data": {
+    "version": 3,
+    "treasury": 20,
+    "levels": {
+     "training": {
+      "stars": [
+       false,
+       false,
+       false
+      ],
+      "won": false,
+      "plays": 1,
+      "bestPowder": null
+     }
+    },
+    "upgrades": {},
+    "ammo": {},
+    "fortSpot": "wall"
+   }
+  },
+  {
+   "op": "starsMissing",
+   "args": {
+    "level": "steamer"
+   },
+   "ret": 0,
+   "data": {
+    "version": 3,
+    "treasury": 20,
+    "levels": {
+     "training": {
+      "stars": [
+       false,
+       false,
+       false
+      ],
+      "won": false,
+      "plays": 1,
+      "bestPowder": null
+     }
+    },
+    "upgrades": {},
+    "ammo": {},
+    "fortSpot": "wall"
+   }
+  },
+  {
+   "op": "starsMissing",
+   "args": {
+    "level": "squadron-enters"
+   },
+   "ret": 2,
+   "data": {
+    "version": 3,
+    "treasury": 20,
+    "levels": {
+     "training": {
+      "stars": [
+       false,
+       false,
+       false
+      ],
+      "won": false,
+      "plays": 1,
+      "bestPowder": null
+     }
+    },
+    "upgrades": {},
+    "ammo": {},
+    "fortSpot": "wall"
+   }
+  },
+  {
+   "op": "starsMissing",
+   "args": {
+    "level": "signal-holds"
+   },
+   "ret": 4,
+   "data": {
+    "version": 3,
+    "treasury": 20,
+    "levels": {
+     "training": {
+      "stars": [
+       false,
+       false,
+       false
+      ],
+      "won": false,
+      "plays": 1,
+      "bestPowder": null
+     }
+    },
+    "upgrades": {},
+    "ammo": {},
+    "fortSpot": "wall"
+   }
+  },
+  {
+   "op": "starsMissing",
+   "args": {
+    "level": "krasny-yar"
+   },
+   "ret": 0,
+   "data": {
+    "version": 3,
+    "treasury": 20,
+    "levels": {
+     "training": {
+      "stars": [
+       false,
+       false,
+       false
+      ],
+      "won": false,
+      "plays": 1,
+      "bestPowder": null
+     }
+    },
+    "upgrades": {},
+    "ammo": {},
+    "fortSpot": "wall"
+   }
+  },
+  {
+   "op": "starsMissing",
+   "args": {
+    "level": "isthmus-feint"
+   },
+   "ret": 0,
+   "data": {
+    "version": 3,
+    "treasury": 20,
+    "levels": {
+     "training": {
+      "stars": [
+       false,
+       false,
+       false
+      ],
+      "won": false,
+      "plays": 1,
+      "bestPowder": null
+     }
+    },
+    "upgrades": {},
+    "ammo": {},
+    "fortSpot": "wall"
+   }
+  },
+  {
+   "op": "starsMissing",
+   "args": {
+    "level": "aurora-defence"
+   },
+   "ret": 0,
+   "data": {
+    "version": 3,
+    "treasury": 20,
+    "levels": {
+     "training": {
+      "stars": [
+       false,
+       false,
+       false
+      ],
+      "won": false,
+      "plays": 1,
+      "bestPowder": null
+     }
+    },
+    "upgrades": {},
+    "ammo": {},
+    "fortSpot": "wall"
+   }
+  },
+  {
+   "op": "starsMissing",
+   "args": {
+    "level": "koshka-stands"
+   },
+   "ret": 0,
+   "data": {
+    "version": 3,
+    "treasury": 20,
+    "levels": {
+     "training": {
+      "stars": [
+       false,
+       false,
+       false
+      ],
+      "won": false,
+      "plays": 1,
+      "bestPowder": null
+     }
+    },
+    "upgrades": {},
+    "ammo": {},
+    "fortSpot": "wall"
+   }
+  },
+  {
+   "op": "starsMissing",
+   "args": {
+    "level": "second-feint"
+   },
+   "ret": 10,
+   "data": {
+    "version": 3,
+    "treasury": 20,
+    "levels": {
+     "training": {
+      "stars": [
+       false,
+       false,
+       false
+      ],
+      "won": false,
+      "plays": 1,
+      "bestPowder": null
+     }
+    },
+    "upgrades": {},
+    "ammo": {},
+    "fortSpot": "wall"
+   }
+  },
+  {
+   "op": "starsMissing",
+   "args": {
+    "level": "fog-krasny-yar"
+   },
+   "ret": 0,
+   "data": {
+    "version": 3,
+    "treasury": 20,
+    "levels": {
+     "training": {
+      "stars": [
+       false,
+       false,
+       false
+      ],
+      "won": false,
+      "plays": 1,
+      "bestPowder": null
+     }
+    },
+    "upgrades": {},
+    "ammo": {},
+    "fortSpot": "wall"
+   }
+  },
+  {
+   "op": "starsMissing",
+   "args": {
+    "level": "battery-7"
+   },
+   "ret": 0,
+   "data": {
+    "version": 3,
+    "treasury": 20,
+    "levels": {
+     "training": {
+      "stars": [
+       false,
+       false,
+       false
+      ],
+      "won": false,
+      "plays": 1,
+      "bestPowder": null
+     }
+    },
+    "upgrades": {},
+    "ammo": {},
+    "fortSpot": "wall"
+   }
+  },
+  {
+   "op": "starsMissing",
+   "args": {
+    "level": "deadly-battery"
+   },
+   "ret": 0,
+   "data": {
+    "version": 3,
+    "treasury": 20,
+    "levels": {
+     "training": {
+      "stars": [
+       false,
+       false,
+       false
+      ],
+      "won": false,
+      "plays": 1,
+      "bestPowder": null
+     }
+    },
+    "upgrades": {},
+    "ammo": {},
+    "fortSpot": "wall"
+   }
+  },
+  {
+   "op": "totalStars",
+   "args": {},
+   "ret": 0,
+   "data": {
+    "version": 3,
+    "treasury": 20,
+    "levels": {
+     "training": {
+      "stars": [
+       false,
+       false,
+       false
+      ],
+      "won": false,
+      "plays": 1,
+      "bestPowder": null
+     }
+    },
+    "upgrades": {},
+    "ammo": {},
+    "fortSpot": "wall"
+   }
+  },
+  {
+   "op": "recordResult",
+   "args": {
+    "level": "training",
+    "res": {
+     "win": true,
+     "stars": [
+      true,
+      true,
+      false
+     ],
+     "powderSpent": 60,
+     "sunkTypes": {},
+     "routedTypes": {}
+    }
+   },
+   "ret": {
+    "record": {
+     "stars": [
+      true,
+      true,
+      false
+     ],
+     "won": true,
+     "plays": 2,
+     "bestPowder": 60
+    },
+    "reward": {
+     "ships": 0,
+     "stars": 180,
+     "newStars": 2,
+     "total": 180
+    }
+   },
+   "data": {
+    "version": 3,
+    "treasury": 200,
+    "levels": {
+     "training": {
+      "stars": [
+       true,
+       true,
+       false
+      ],
+      "won": true,
+      "plays": 2,
+      "bestPowder": 60
+     }
+    },
+    "upgrades": {},
+    "ammo": {},
+    "fortSpot": "wall"
+   }
+  },
+  {
+   "op": "isUnlocked",
+   "args": {
+    "level": "training"
+   },
+   "ret": true,
+   "data": {
+    "version": 3,
+    "treasury": 200,
+    "levels": {
+     "training": {
+      "stars": [
+       true,
+       true,
+       false
+      ],
+      "won": true,
+      "plays": 2,
+      "bestPowder": 60
+     }
+    },
+    "upgrades": {},
+    "ammo": {},
+    "fortSpot": "wall"
+   }
+  },
+  {
+   "op": "isUnlocked",
+   "args": {
+    "level": "steamer"
+   },
+   "ret": true,
+   "data": {
+    "version": 3,
+    "treasury": 200,
+    "levels": {
+     "training": {
+      "stars": [
+       true,
+       true,
+       false
+      ],
+      "won": true,
+      "plays": 2,
+      "bestPowder": 60
+     }
+    },
+    "upgrades": {},
+    "ammo": {},
+    "fortSpot": "wall"
+   }
+  },
+  {
+   "op": "isUnlocked",
+   "args": {
+    "level": "squadron-enters"
+   },
+   "ret": false,
+   "data": {
+    "version": 3,
+    "treasury": 200,
+    "levels": {
+     "training": {
+      "stars": [
+       true,
+       true,
+       false
+      ],
+      "won": true,
+      "plays": 2,
+      "bestPowder": 60
+     }
+    },
+    "upgrades": {},
+    "ammo": {},
+    "fortSpot": "wall"
+   }
+  },
+  {
+   "op": "isUnlocked",
+   "args": {
+    "level": "signal-holds"
+   },
+   "ret": false,
+   "data": {
+    "version": 3,
+    "treasury": 200,
+    "levels": {
+     "training": {
+      "stars": [
+       true,
+       true,
+       false
+      ],
+      "won": true,
+      "plays": 2,
+      "bestPowder": 60
+     }
+    },
+    "upgrades": {},
+    "ammo": {},
+    "fortSpot": "wall"
+   }
+  },
+  {
+   "op": "isUnlocked",
+   "args": {
+    "level": "krasny-yar"
+   },
+   "ret": false,
+   "data": {
+    "version": 3,
+    "treasury": 200,
+    "levels": {
+     "training": {
+      "stars": [
+       true,
+       true,
+       false
+      ],
+      "won": true,
+      "plays": 2,
+      "bestPowder": 60
+     }
+    },
+    "upgrades": {},
+    "ammo": {},
+    "fortSpot": "wall"
+   }
+  },
+  {
+   "op": "isUnlocked",
+   "args": {
+    "level": "isthmus-feint"
+   },
+   "ret": false,
+   "data": {
+    "version": 3,
+    "treasury": 200,
+    "levels": {
+     "training": {
+      "stars": [
+       true,
+       true,
+       false
+      ],
+      "won": true,
+      "plays": 2,
+      "bestPowder": 60
+     }
+    },
+    "upgrades": {},
+    "ammo": {},
+    "fortSpot": "wall"
+   }
+  },
+  {
+   "op": "isUnlocked",
+   "args": {
+    "level": "aurora-defence"
+   },
+   "ret": false,
+   "data": {
+    "version": 3,
+    "treasury": 200,
+    "levels": {
+     "training": {
+      "stars": [
+       true,
+       true,
+       false
+      ],
+      "won": true,
+      "plays": 2,
+      "bestPowder": 60
+     }
+    },
+    "upgrades": {},
+    "ammo": {},
+    "fortSpot": "wall"
+   }
+  },
+  {
+   "op": "isUnlocked",
+   "args": {
+    "level": "koshka-stands"
+   },
+   "ret": false,
+   "data": {
+    "version": 3,
+    "treasury": 200,
+    "levels": {
+     "training": {
+      "stars": [
+       true,
+       true,
+       false
+      ],
+      "won": true,
+      "plays": 2,
+      "bestPowder": 60
+     }
+    },
+    "upgrades": {},
+    "ammo": {},
+    "fortSpot": "wall"
+   }
+  },
+  {
+   "op": "isUnlocked",
+   "args": {
+    "level": "second-feint"
+   },
+   "ret": false,
+   "data": {
+    "version": 3,
+    "treasury": 200,
+    "levels": {
+     "training": {
+      "stars": [
+       true,
+       true,
+       false
+      ],
+      "won": true,
+      "plays": 2,
+      "bestPowder": 60
+     }
+    },
+    "upgrades": {},
+    "ammo": {},
+    "fortSpot": "wall"
+   }
+  },
+  {
+   "op": "isUnlocked",
+   "args": {
+    "level": "fog-krasny-yar"
+   },
+   "ret": false,
+   "data": {
+    "version": 3,
+    "treasury": 200,
+    "levels": {
+     "training": {
+      "stars": [
+       true,
+       true,
+       false
+      ],
+      "won": true,
+      "plays": 2,
+      "bestPowder": 60
+     }
+    },
+    "upgrades": {},
+    "ammo": {},
+    "fortSpot": "wall"
+   }
+  },
+  {
+   "op": "isUnlocked",
+   "args": {
+    "level": "battery-7"
+   },
+   "ret": false,
+   "data": {
+    "version": 3,
+    "treasury": 200,
+    "levels": {
+     "training": {
+      "stars": [
+       true,
+       true,
+       false
+      ],
+      "won": true,
+      "plays": 2,
+      "bestPowder": 60
+     }
+    },
+    "upgrades": {},
+    "ammo": {},
+    "fortSpot": "wall"
+   }
+  },
+  {
+   "op": "isUnlocked",
+   "args": {
+    "level": "deadly-battery"
+   },
+   "ret": false,
+   "data": {
+    "version": 3,
+    "treasury": 200,
+    "levels": {
+     "training": {
+      "stars": [
+       true,
+       true,
+       false
+      ],
+      "won": true,
+      "plays": 2,
+      "bestPowder": 60
+     }
+    },
+    "upgrades": {},
+    "ammo": {},
+    "fortSpot": "wall"
+   }
+  },
+  {
+   "op": "starsMissing",
+   "args": {
+    "level": "training"
+   },
+   "ret": 0,
+   "data": {
+    "version": 3,
+    "treasury": 200,
+    "levels": {
+     "training": {
+      "stars": [
+       true,
+       true,
+       false
+      ],
+      "won": true,
+      "plays": 2,
+      "bestPowder": 60
+     }
+    },
+    "upgrades": {},
+    "ammo": {},
+    "fortSpot": "wall"
+   }
+  },
+  {
+   "op": "starsMissing",
+   "args": {
+    "level": "steamer"
+   },
+   "ret": 0,
+   "data": {
+    "version": 3,
+    "treasury": 200,
+    "levels": {
+     "training": {
+      "stars": [
+       true,
+       true,
+       false
+      ],
+      "won": true,
+      "plays": 2,
+      "bestPowder": 60
+     }
+    },
+    "upgrades": {},
+    "ammo": {},
+    "fortSpot": "wall"
+   }
+  },
+  {
+   "op": "starsMissing",
+   "args": {
+    "level": "squadron-enters"
+   },
+   "ret": 0,
+   "data": {
+    "version": 3,
+    "treasury": 200,
+    "levels": {
+     "training": {
+      "stars": [
+       true,
+       true,
+       false
+      ],
+      "won": true,
+      "plays": 2,
+      "bestPowder": 60
+     }
+    },
+    "upgrades": {},
+    "ammo": {},
+    "fortSpot": "wall"
+   }
+  },
+  {
+   "op": "starsMissing",
+   "args": {
+    "level": "signal-holds"
+   },
+   "ret": 2,
+   "data": {
+    "version": 3,
+    "treasury": 200,
+    "levels": {
+     "training": {
+      "stars": [
+       true,
+       true,
+       false
+      ],
+      "won": true,
+      "plays": 2,
+      "bestPowder": 60
+     }
+    },
+    "upgrades": {},
+    "ammo": {},
+    "fortSpot": "wall"
+   }
+  },
+  {
+   "op": "starsMissing",
+   "args": {
+    "level": "krasny-yar"
+   },
+   "ret": 0,
+   "data": {
+    "version": 3,
+    "treasury": 200,
+    "levels": {
+     "training": {
+      "stars": [
+       true,
+       true,
+       false
+      ],
+      "won": true,
+      "plays": 2,
+      "bestPowder": 60
+     }
+    },
+    "upgrades": {},
+    "ammo": {},
+    "fortSpot": "wall"
+   }
+  },
+  {
+   "op": "starsMissing",
+   "args": {
+    "level": "isthmus-feint"
+   },
+   "ret": 0,
+   "data": {
+    "version": 3,
+    "treasury": 200,
+    "levels": {
+     "training": {
+      "stars": [
+       true,
+       true,
+       false
+      ],
+      "won": true,
+      "plays": 2,
+      "bestPowder": 60
+     }
+    },
+    "upgrades": {},
+    "ammo": {},
+    "fortSpot": "wall"
+   }
+  },
+  {
+   "op": "starsMissing",
+   "args": {
+    "level": "aurora-defence"
+   },
+   "ret": 0,
+   "data": {
+    "version": 3,
+    "treasury": 200,
+    "levels": {
+     "training": {
+      "stars": [
+       true,
+       true,
+       false
+      ],
+      "won": true,
+      "plays": 2,
+      "bestPowder": 60
+     }
+    },
+    "upgrades": {},
+    "ammo": {},
+    "fortSpot": "wall"
+   }
+  },
+  {
+   "op": "starsMissing",
+   "args": {
+    "level": "koshka-stands"
+   },
+   "ret": 0,
+   "data": {
+    "version": 3,
+    "treasury": 200,
+    "levels": {
+     "training": {
+      "stars": [
+       true,
+       true,
+       false
+      ],
+      "won": true,
+      "plays": 2,
+      "bestPowder": 60
+     }
+    },
+    "upgrades": {},
+    "ammo": {},
+    "fortSpot": "wall"
+   }
+  },
+  {
+   "op": "starsMissing",
+   "args": {
+    "level": "second-feint"
+   },
+   "ret": 8,
+   "data": {
+    "version": 3,
+    "treasury": 200,
+    "levels": {
+     "training": {
+      "stars": [
+       true,
+       true,
+       false
+      ],
+      "won": true,
+      "plays": 2,
+      "bestPowder": 60
+     }
+    },
+    "upgrades": {},
+    "ammo": {},
+    "fortSpot": "wall"
+   }
+  },
+  {
+   "op": "starsMissing",
+   "args": {
+    "level": "fog-krasny-yar"
+   },
+   "ret": 0,
+   "data": {
+    "version": 3,
+    "treasury": 200,
+    "levels": {
+     "training": {
+      "stars": [
+       true,
+       true,
+       false
+      ],
+      "won": true,
+      "plays": 2,
+      "bestPowder": 60
+     }
+    },
+    "upgrades": {},
+    "ammo": {},
+    "fortSpot": "wall"
+   }
+  },
+  {
+   "op": "starsMissing",
+   "args": {
+    "level": "battery-7"
+   },
+   "ret": 0,
+   "data": {
+    "version": 3,
+    "treasury": 200,
+    "levels": {
+     "training": {
+      "stars": [
+       true,
+       true,
+       false
+      ],
+      "won": true,
+      "plays": 2,
+      "bestPowder": 60
+     }
+    },
+    "upgrades": {},
+    "ammo": {},
+    "fortSpot": "wall"
+   }
+  },
+  {
+   "op": "starsMissing",
+   "args": {
+    "level": "deadly-battery"
+   },
+   "ret": 0,
+   "data": {
+    "version": 3,
+    "treasury": 200,
+    "levels": {
+     "training": {
+      "stars": [
+       true,
+       true,
+       false
+      ],
+      "won": true,
+      "plays": 2,
+      "bestPowder": 60
+     }
+    },
+    "upgrades": {},
+    "ammo": {},
+    "fortSpot": "wall"
+   }
+  },
+  {
+   "op": "totalStars",
+   "args": {},
+   "ret": 2,
+   "data": {
+    "version": 3,
+    "treasury": 200,
+    "levels": {
+     "training": {
+      "stars": [
+       true,
+       true,
+       false
+      ],
+      "won": true,
+      "plays": 2,
+      "bestPowder": 60
+     }
+    },
+    "upgrades": {},
+    "ammo": {},
+    "fortSpot": "wall"
+   }
+  },
+  {
+   "op": "recordResult",
+   "args": {
+    "level": "training",
+    "res": {
+     "win": true,
+     "stars": [
+      true,
+      true,
+      true
+     ],
+     "powderSpent": 45,
+     "sunkTypes": {},
+     "routedTypes": {}
+    }
+   },
+   "ret": {
+    "record": {
+     "stars": [
+      true,
+      true,
+      true
+     ],
+     "won": true,
+     "plays": 3,
+     "bestPowder": 45
+    },
+    "reward": {
+     "ships": 0,
+     "stars": 90,
+     "newStars": 1,
+     "total": 90
+    }
+   },
+   "data": {
+    "version": 3,
+    "treasury": 290,
+    "levels": {
+     "training": {
+      "stars": [
+       true,
+       true,
+       true
+      ],
+      "won": true,
+      "plays": 3,
+      "bestPowder": 45
+     }
+    },
+    "upgrades": {},
+    "ammo": {},
+    "fortSpot": "wall"
+   }
+  },
+  {
+   "op": "isUnlocked",
+   "args": {
+    "level": "training"
+   },
+   "ret": true,
+   "data": {
+    "version": 3,
+    "treasury": 290,
+    "levels": {
+     "training": {
+      "stars": [
+       true,
+       true,
+       true
+      ],
+      "won": true,
+      "plays": 3,
+      "bestPowder": 45
+     }
+    },
+    "upgrades": {},
+    "ammo": {},
+    "fortSpot": "wall"
+   }
+  },
+  {
+   "op": "isUnlocked",
+   "args": {
+    "level": "steamer"
+   },
+   "ret": true,
+   "data": {
+    "version": 3,
+    "treasury": 290,
+    "levels": {
+     "training": {
+      "stars": [
+       true,
+       true,
+       true
+      ],
+      "won": true,
+      "plays": 3,
+      "bestPowder": 45
+     }
+    },
+    "upgrades": {},
+    "ammo": {},
+    "fortSpot": "wall"
+   }
+  },
+  {
+   "op": "isUnlocked",
+   "args": {
+    "level": "squadron-enters"
+   },
+   "ret": false,
+   "data": {
+    "version": 3,
+    "treasury": 290,
+    "levels": {
+     "training": {
+      "stars": [
+       true,
+       true,
+       true
+      ],
+      "won": true,
+      "plays": 3,
+      "bestPowder": 45
+     }
+    },
+    "upgrades": {},
+    "ammo": {},
+    "fortSpot": "wall"
+   }
+  },
+  {
+   "op": "isUnlocked",
+   "args": {
+    "level": "signal-holds"
+   },
+   "ret": false,
+   "data": {
+    "version": 3,
+    "treasury": 290,
+    "levels": {
+     "training": {
+      "stars": [
+       true,
+       true,
+       true
+      ],
+      "won": true,
+      "plays": 3,
+      "bestPowder": 45
+     }
+    },
+    "upgrades": {},
+    "ammo": {},
+    "fortSpot": "wall"
+   }
+  },
+  {
+   "op": "isUnlocked",
+   "args": {
+    "level": "krasny-yar"
+   },
+   "ret": false,
+   "data": {
+    "version": 3,
+    "treasury": 290,
+    "levels": {
+     "training": {
+      "stars": [
+       true,
+       true,
+       true
+      ],
+      "won": true,
+      "plays": 3,
+      "bestPowder": 45
+     }
+    },
+    "upgrades": {},
+    "ammo": {},
+    "fortSpot": "wall"
+   }
+  },
+  {
+   "op": "isUnlocked",
+   "args": {
+    "level": "isthmus-feint"
+   },
+   "ret": false,
+   "data": {
+    "version": 3,
+    "treasury": 290,
+    "levels": {
+     "training": {
+      "stars": [
+       true,
+       true,
+       true
+      ],
+      "won": true,
+      "plays": 3,
+      "bestPowder": 45
+     }
+    },
+    "upgrades": {},
+    "ammo": {},
+    "fortSpot": "wall"
+   }
+  },
+  {
+   "op": "isUnlocked",
+   "args": {
+    "level": "aurora-defence"
+   },
+   "ret": false,
+   "data": {
+    "version": 3,
+    "treasury": 290,
+    "levels": {
+     "training": {
+      "stars": [
+       true,
+       true,
+       true
+      ],
+      "won": true,
+      "plays": 3,
+      "bestPowder": 45
+     }
+    },
+    "upgrades": {},
+    "ammo": {},
+    "fortSpot": "wall"
+   }
+  },
+  {
+   "op": "isUnlocked",
+   "args": {
+    "level": "koshka-stands"
+   },
+   "ret": false,
+   "data": {
+    "version": 3,
+    "treasury": 290,
+    "levels": {
+     "training": {
+      "stars": [
+       true,
+       true,
+       true
+      ],
+      "won": true,
+      "plays": 3,
+      "bestPowder": 45
+     }
+    },
+    "upgrades": {},
+    "ammo": {},
+    "fortSpot": "wall"
+   }
+  },
+  {
+   "op": "isUnlocked",
+   "args": {
+    "level": "second-feint"
+   },
+   "ret": false,
+   "data": {
+    "version": 3,
+    "treasury": 290,
+    "levels": {
+     "training": {
+      "stars": [
+       true,
+       true,
+       true
+      ],
+      "won": true,
+      "plays": 3,
+      "bestPowder": 45
+     }
+    },
+    "upgrades": {},
+    "ammo": {},
+    "fortSpot": "wall"
+   }
+  },
+  {
+   "op": "isUnlocked",
+   "args": {
+    "level": "fog-krasny-yar"
+   },
+   "ret": false,
+   "data": {
+    "version": 3,
+    "treasury": 290,
+    "levels": {
+     "training": {
+      "stars": [
+       true,
+       true,
+       true
+      ],
+      "won": true,
+      "plays": 3,
+      "bestPowder": 45
+     }
+    },
+    "upgrades": {},
+    "ammo": {},
+    "fortSpot": "wall"
+   }
+  },
+  {
+   "op": "isUnlocked",
+   "args": {
+    "level": "battery-7"
+   },
+   "ret": false,
+   "data": {
+    "version": 3,
+    "treasury": 290,
+    "levels": {
+     "training": {
+      "stars": [
+       true,
+       true,
+       true
+      ],
+      "won": true,
+      "plays": 3,
+      "bestPowder": 45
+     }
+    },
+    "upgrades": {},
+    "ammo": {},
+    "fortSpot": "wall"
+   }
+  },
+  {
+   "op": "isUnlocked",
+   "args": {
+    "level": "deadly-battery"
+   },
+   "ret": false,
+   "data": {
+    "version": 3,
+    "treasury": 290,
+    "levels": {
+     "training": {
+      "stars": [
+       true,
+       true,
+       true
+      ],
+      "won": true,
+      "plays": 3,
+      "bestPowder": 45
+     }
+    },
+    "upgrades": {},
+    "ammo": {},
+    "fortSpot": "wall"
+   }
+  },
+  {
+   "op": "starsMissing",
+   "args": {
+    "level": "training"
+   },
+   "ret": 0,
+   "data": {
+    "version": 3,
+    "treasury": 290,
+    "levels": {
+     "training": {
+      "stars": [
+       true,
+       true,
+       true
+      ],
+      "won": true,
+      "plays": 3,
+      "bestPowder": 45
+     }
+    },
+    "upgrades": {},
+    "ammo": {},
+    "fortSpot": "wall"
+   }
+  },
+  {
+   "op": "starsMissing",
+   "args": {
+    "level": "steamer"
+   },
+   "ret": 0,
+   "data": {
+    "version": 3,
+    "treasury": 290,
+    "levels": {
+     "training": {
+      "stars": [
+       true,
+       true,
+       true
+      ],
+      "won": true,
+      "plays": 3,
+      "bestPowder": 45
+     }
+    },
+    "upgrades": {},
+    "ammo": {},
+    "fortSpot": "wall"
+   }
+  },
+  {
+   "op": "starsMissing",
+   "args": {
+    "level": "squadron-enters"
+   },
+   "ret": 0,
+   "data": {
+    "version": 3,
+    "treasury": 290,
+    "levels": {
+     "training": {
+      "stars": [
+       true,
+       true,
+       true
+      ],
+      "won": true,
+      "plays": 3,
+      "bestPowder": 45
+     }
+    },
+    "upgrades": {},
+    "ammo": {},
+    "fortSpot": "wall"
+   }
+  },
+  {
+   "op": "starsMissing",
+   "args": {
+    "level": "signal-holds"
+   },
+   "ret": 1,
+   "data": {
+    "version": 3,
+    "treasury": 290,
+    "levels": {
+     "training": {
+      "stars": [
+       true,
+       true,
+       true
+      ],
+      "won": true,
+      "plays": 3,
+      "bestPowder": 45
+     }
+    },
+    "upgrades": {},
+    "ammo": {},
+    "fortSpot": "wall"
+   }
+  },
+  {
+   "op": "starsMissing",
+   "args": {
+    "level": "krasny-yar"
+   },
+   "ret": 0,
+   "data": {
+    "version": 3,
+    "treasury": 290,
+    "levels": {
+     "training": {
+      "stars": [
+       true,
+       true,
+       true
+      ],
+      "won": true,
+      "plays": 3,
+      "bestPowder": 45
+     }
+    },
+    "upgrades": {},
+    "ammo": {},
+    "fortSpot": "wall"
+   }
+  },
+  {
+   "op": "starsMissing",
+   "args": {
+    "level": "isthmus-feint"
+   },
+   "ret": 0,
+   "data": {
+    "version": 3,
+    "treasury": 290,
+    "levels": {
+     "training": {
+      "stars": [
+       true,
+       true,
+       true
+      ],
+      "won": true,
+      "plays": 3,
+      "bestPowder": 45
+     }
+    },
+    "upgrades": {},
+    "ammo": {},
+    "fortSpot": "wall"
+   }
+  },
+  {
+   "op": "starsMissing",
+   "args": {
+    "level": "aurora-defence"
+   },
+   "ret": 0,
+   "data": {
+    "version": 3,
+    "treasury": 290,
+    "levels": {
+     "training": {
+      "stars": [
+       true,
+       true,
+       true
+      ],
+      "won": true,
+      "plays": 3,
+      "bestPowder": 45
+     }
+    },
+    "upgrades": {},
+    "ammo": {},
+    "fortSpot": "wall"
+   }
+  },
+  {
+   "op": "starsMissing",
+   "args": {
+    "level": "koshka-stands"
+   },
+   "ret": 0,
+   "data": {
+    "version": 3,
+    "treasury": 290,
+    "levels": {
+     "training": {
+      "stars": [
+       true,
+       true,
+       true
+      ],
+      "won": true,
+      "plays": 3,
+      "bestPowder": 45
+     }
+    },
+    "upgrades": {},
+    "ammo": {},
+    "fortSpot": "wall"
+   }
+  },
+  {
+   "op": "starsMissing",
+   "args": {
+    "level": "second-feint"
+   },
+   "ret": 7,
+   "data": {
+    "version": 3,
+    "treasury": 290,
+    "levels": {
+     "training": {
+      "stars": [
+       true,
+       true,
+       true
+      ],
+      "won": true,
+      "plays": 3,
+      "bestPowder": 45
+     }
+    },
+    "upgrades": {},
+    "ammo": {},
+    "fortSpot": "wall"
+   }
+  },
+  {
+   "op": "starsMissing",
+   "args": {
+    "level": "fog-krasny-yar"
+   },
+   "ret": 0,
+   "data": {
+    "version": 3,
+    "treasury": 290,
+    "levels": {
+     "training": {
+      "stars": [
+       true,
+       true,
+       true
+      ],
+      "won": true,
+      "plays": 3,
+      "bestPowder": 45
+     }
+    },
+    "upgrades": {},
+    "ammo": {},
+    "fortSpot": "wall"
+   }
+  },
+  {
+   "op": "starsMissing",
+   "args": {
+    "level": "battery-7"
+   },
+   "ret": 0,
+   "data": {
+    "version": 3,
+    "treasury": 290,
+    "levels": {
+     "training": {
+      "stars": [
+       true,
+       true,
+       true
+      ],
+      "won": true,
+      "plays": 3,
+      "bestPowder": 45
+     }
+    },
+    "upgrades": {},
+    "ammo": {},
+    "fortSpot": "wall"
+   }
+  },
+  {
+   "op": "starsMissing",
+   "args": {
+    "level": "deadly-battery"
+   },
+   "ret": 0,
+   "data": {
+    "version": 3,
+    "treasury": 290,
+    "levels": {
+     "training": {
+      "stars": [
+       true,
+       true,
+       true
+      ],
+      "won": true,
+      "plays": 3,
+      "bestPowder": 45
+     }
+    },
+    "upgrades": {},
+    "ammo": {},
+    "fortSpot": "wall"
+   }
+  },
+  {
+   "op": "totalStars",
+   "args": {},
+   "ret": 3,
+   "data": {
+    "version": 3,
+    "treasury": 290,
+    "levels": {
+     "training": {
+      "stars": [
+       true,
+       true,
+       true
+      ],
+      "won": true,
+      "plays": 3,
+      "bestPowder": 45
+     }
+    },
+    "upgrades": {},
+    "ammo": {},
+    "fortSpot": "wall"
+   }
+  },
+  {
+   "op": "recordResult",
+   "args": {
+    "level": "steamer",
+    "res": {
+     "win": true,
+     "stars": [
+      true,
+      false,
+      false
+     ],
+     "powderSpent": 70,
+     "sunkTypes": {},
+     "routedTypes": {
+      "steamer": 1
+     }
+    }
+   },
+   "ret": {
+    "record": {
+     "stars": [
+      true,
+      false,
+      false
+     ],
+     "won": true,
+     "plays": 1,
+     "bestPowder": 70
+    },
+    "reward": {
+     "ships": 70,
+     "stars": 90,
+     "newStars": 1,
+     "total": 160
+    }
+   },
+   "data": {
+    "version": 3,
+    "treasury": 450,
+    "levels": {
+     "training": {
+      "stars": [
+       true,
+       true,
+       true
+      ],
+      "won": true,
+      "plays": 3,
+      "bestPowder": 45
+     },
+     "steamer": {
+      "stars": [
+       true,
+       false,
+       false
+      ],
+      "won": true,
+      "plays": 1,
+      "bestPowder": 70
+     }
+    },
+    "upgrades": {},
+    "ammo": {},
+    "fortSpot": "wall"
+   }
+  },
+  {
+   "op": "isUnlocked",
+   "args": {
+    "level": "training"
+   },
+   "ret": true,
+   "data": {
+    "version": 3,
+    "treasury": 450,
+    "levels": {
+     "training": {
+      "stars": [
+       true,
+       true,
+       true
+      ],
+      "won": true,
+      "plays": 3,
+      "bestPowder": 45
+     },
+     "steamer": {
+      "stars": [
+       true,
+       false,
+       false
+      ],
+      "won": true,
+      "plays": 1,
+      "bestPowder": 70
+     }
+    },
+    "upgrades": {},
+    "ammo": {},
+    "fortSpot": "wall"
+   }
+  },
+  {
+   "op": "isUnlocked",
+   "args": {
+    "level": "steamer"
+   },
+   "ret": true,
+   "data": {
+    "version": 3,
+    "treasury": 450,
+    "levels": {
+     "training": {
+      "stars": [
+       true,
+       true,
+       true
+      ],
+      "won": true,
+      "plays": 3,
+      "bestPowder": 45
+     },
+     "steamer": {
+      "stars": [
+       true,
+       false,
+       false
+      ],
+      "won": true,
+      "plays": 1,
+      "bestPowder": 70
+     }
+    },
+    "upgrades": {},
+    "ammo": {},
+    "fortSpot": "wall"
+   }
+  },
+  {
+   "op": "isUnlocked",
+   "args": {
+    "level": "squadron-enters"
+   },
+   "ret": true,
+   "data": {
+    "version": 3,
+    "treasury": 450,
+    "levels": {
+     "training": {
+      "stars": [
+       true,
+       true,
+       true
+      ],
+      "won": true,
+      "plays": 3,
+      "bestPowder": 45
+     },
+     "steamer": {
+      "stars": [
+       true,
+       false,
+       false
+      ],
+      "won": true,
+      "plays": 1,
+      "bestPowder": 70
+     }
+    },
+    "upgrades": {},
+    "ammo": {},
+    "fortSpot": "wall"
+   }
+  },
+  {
+   "op": "isUnlocked",
+   "args": {
+    "level": "signal-holds"
+   },
+   "ret": false,
+   "data": {
+    "version": 3,
+    "treasury": 450,
+    "levels": {
+     "training": {
+      "stars": [
+       true,
+       true,
+       true
+      ],
+      "won": true,
+      "plays": 3,
+      "bestPowder": 45
+     },
+     "steamer": {
+      "stars": [
+       true,
+       false,
+       false
+      ],
+      "won": true,
+      "plays": 1,
+      "bestPowder": 70
+     }
+    },
+    "upgrades": {},
+    "ammo": {},
+    "fortSpot": "wall"
+   }
+  },
+  {
+   "op": "isUnlocked",
+   "args": {
+    "level": "krasny-yar"
+   },
+   "ret": false,
+   "data": {
+    "version": 3,
+    "treasury": 450,
+    "levels": {
+     "training": {
+      "stars": [
+       true,
+       true,
+       true
+      ],
+      "won": true,
+      "plays": 3,
+      "bestPowder": 45
+     },
+     "steamer": {
+      "stars": [
+       true,
+       false,
+       false
+      ],
+      "won": true,
+      "plays": 1,
+      "bestPowder": 70
+     }
+    },
+    "upgrades": {},
+    "ammo": {},
+    "fortSpot": "wall"
+   }
+  },
+  {
+   "op": "isUnlocked",
+   "args": {
+    "level": "isthmus-feint"
+   },
+   "ret": false,
+   "data": {
+    "version": 3,
+    "treasury": 450,
+    "levels": {
+     "training": {
+      "stars": [
+       true,
+       true,
+       true
+      ],
+      "won": true,
+      "plays": 3,
+      "bestPowder": 45
+     },
+     "steamer": {
+      "stars": [
+       true,
+       false,
+       false
+      ],
+      "won": true,
+      "plays": 1,
+      "bestPowder": 70
+     }
+    },
+    "upgrades": {},
+    "ammo": {},
+    "fortSpot": "wall"
+   }
+  },
+  {
+   "op": "isUnlocked",
+   "args": {
+    "level": "aurora-defence"
+   },
+   "ret": false,
+   "data": {
+    "version": 3,
+    "treasury": 450,
+    "levels": {
+     "training": {
+      "stars": [
+       true,
+       true,
+       true
+      ],
+      "won": true,
+      "plays": 3,
+      "bestPowder": 45
+     },
+     "steamer": {
+      "stars": [
+       true,
+       false,
+       false
+      ],
+      "won": true,
+      "plays": 1,
+      "bestPowder": 70
+     }
+    },
+    "upgrades": {},
+    "ammo": {},
+    "fortSpot": "wall"
+   }
+  },
+  {
+   "op": "isUnlocked",
+   "args": {
+    "level": "koshka-stands"
+   },
+   "ret": false,
+   "data": {
+    "version": 3,
+    "treasury": 450,
+    "levels": {
+     "training": {
+      "stars": [
+       true,
+       true,
+       true
+      ],
+      "won": true,
+      "plays": 3,
+      "bestPowder": 45
+     },
+     "steamer": {
+      "stars": [
+       true,
+       false,
+       false
+      ],
+      "won": true,
+      "plays": 1,
+      "bestPowder": 70
+     }
+    },
+    "upgrades": {},
+    "ammo": {},
+    "fortSpot": "wall"
+   }
+  },
+  {
+   "op": "isUnlocked",
+   "args": {
+    "level": "second-feint"
+   },
+   "ret": false,
+   "data": {
+    "version": 3,
+    "treasury": 450,
+    "levels": {
+     "training": {
+      "stars": [
+       true,
+       true,
+       true
+      ],
+      "won": true,
+      "plays": 3,
+      "bestPowder": 45
+     },
+     "steamer": {
+      "stars": [
+       true,
+       false,
+       false
+      ],
+      "won": true,
+      "plays": 1,
+      "bestPowder": 70
+     }
+    },
+    "upgrades": {},
+    "ammo": {},
+    "fortSpot": "wall"
+   }
+  },
+  {
+   "op": "isUnlocked",
+   "args": {
+    "level": "fog-krasny-yar"
+   },
+   "ret": false,
+   "data": {
+    "version": 3,
+    "treasury": 450,
+    "levels": {
+     "training": {
+      "stars": [
+       true,
+       true,
+       true
+      ],
+      "won": true,
+      "plays": 3,
+      "bestPowder": 45
+     },
+     "steamer": {
+      "stars": [
+       true,
+       false,
+       false
+      ],
+      "won": true,
+      "plays": 1,
+      "bestPowder": 70
+     }
+    },
+    "upgrades": {},
+    "ammo": {},
+    "fortSpot": "wall"
+   }
+  },
+  {
+   "op": "isUnlocked",
+   "args": {
+    "level": "battery-7"
+   },
+   "ret": false,
+   "data": {
+    "version": 3,
+    "treasury": 450,
+    "levels": {
+     "training": {
+      "stars": [
+       true,
+       true,
+       true
+      ],
+      "won": true,
+      "plays": 3,
+      "bestPowder": 45
+     },
+     "steamer": {
+      "stars": [
+       true,
+       false,
+       false
+      ],
+      "won": true,
+      "plays": 1,
+      "bestPowder": 70
+     }
+    },
+    "upgrades": {},
+    "ammo": {},
+    "fortSpot": "wall"
+   }
+  },
+  {
+   "op": "isUnlocked",
+   "args": {
+    "level": "deadly-battery"
+   },
+   "ret": false,
+   "data": {
+    "version": 3,
+    "treasury": 450,
+    "levels": {
+     "training": {
+      "stars": [
+       true,
+       true,
+       true
+      ],
+      "won": true,
+      "plays": 3,
+      "bestPowder": 45
+     },
+     "steamer": {
+      "stars": [
+       true,
+       false,
+       false
+      ],
+      "won": true,
+      "plays": 1,
+      "bestPowder": 70
+     }
+    },
+    "upgrades": {},
+    "ammo": {},
+    "fortSpot": "wall"
+   }
+  },
+  {
+   "op": "starsMissing",
+   "args": {
+    "level": "training"
+   },
+   "ret": 0,
+   "data": {
+    "version": 3,
+    "treasury": 450,
+    "levels": {
+     "training": {
+      "stars": [
+       true,
+       true,
+       true
+      ],
+      "won": true,
+      "plays": 3,
+      "bestPowder": 45
+     },
+     "steamer": {
+      "stars": [
+       true,
+       false,
+       false
+      ],
+      "won": true,
+      "plays": 1,
+      "bestPowder": 70
+     }
+    },
+    "upgrades": {},
+    "ammo": {},
+    "fortSpot": "wall"
+   }
+  },
+  {
+   "op": "starsMissing",
+   "args": {
+    "level": "steamer"
+   },
+   "ret": 0,
+   "data": {
+    "version": 3,
+    "treasury": 450,
+    "levels": {
+     "training": {
+      "stars": [
+       true,
+       true,
+       true
+      ],
+      "won": true,
+      "plays": 3,
+      "bestPowder": 45
+     },
+     "steamer": {
+      "stars": [
+       true,
+       false,
+       false
+      ],
+      "won": true,
+      "plays": 1,
+      "bestPowder": 70
+     }
+    },
+    "upgrades": {},
+    "ammo": {},
+    "fortSpot": "wall"
+   }
+  },
+  {
+   "op": "starsMissing",
+   "args": {
+    "level": "squadron-enters"
+   },
+   "ret": 0,
+   "data": {
+    "version": 3,
+    "treasury": 450,
+    "levels": {
+     "training": {
+      "stars": [
+       true,
+       true,
+       true
+      ],
+      "won": true,
+      "plays": 3,
+      "bestPowder": 45
+     },
+     "steamer": {
+      "stars": [
+       true,
+       false,
+       false
+      ],
+      "won": true,
+      "plays": 1,
+      "bestPowder": 70
+     }
+    },
+    "upgrades": {},
+    "ammo": {},
+    "fortSpot": "wall"
+   }
+  },
+  {
+   "op": "starsMissing",
+   "args": {
+    "level": "signal-holds"
+   },
+   "ret": 0,
+   "data": {
+    "version": 3,
+    "treasury": 450,
+    "levels": {
+     "training": {
+      "stars": [
+       true,
+       true,
+       true
+      ],
+      "won": true,
+      "plays": 3,
+      "bestPowder": 45
+     },
+     "steamer": {
+      "stars": [
+       true,
+       false,
+       false
+      ],
+      "won": true,
+      "plays": 1,
+      "bestPowder": 70
+     }
+    },
+    "upgrades": {},
+    "ammo": {},
+    "fortSpot": "wall"
+   }
+  },
+  {
+   "op": "starsMissing",
+   "args": {
+    "level": "krasny-yar"
+   },
+   "ret": 0,
+   "data": {
+    "version": 3,
+    "treasury": 450,
+    "levels": {
+     "training": {
+      "stars": [
+       true,
+       true,
+       true
+      ],
+      "won": true,
+      "plays": 3,
+      "bestPowder": 45
+     },
+     "steamer": {
+      "stars": [
+       true,
+       false,
+       false
+      ],
+      "won": true,
+      "plays": 1,
+      "bestPowder": 70
+     }
+    },
+    "upgrades": {},
+    "ammo": {},
+    "fortSpot": "wall"
+   }
+  },
+  {
+   "op": "starsMissing",
+   "args": {
+    "level": "isthmus-feint"
+   },
+   "ret": 0,
+   "data": {
+    "version": 3,
+    "treasury": 450,
+    "levels": {
+     "training": {
+      "stars": [
+       true,
+       true,
+       true
+      ],
+      "won": true,
+      "plays": 3,
+      "bestPowder": 45
+     },
+     "steamer": {
+      "stars": [
+       true,
+       false,
+       false
+      ],
+      "won": true,
+      "plays": 1,
+      "bestPowder": 70
+     }
+    },
+    "upgrades": {},
+    "ammo": {},
+    "fortSpot": "wall"
+   }
+  },
+  {
+   "op": "starsMissing",
+   "args": {
+    "level": "aurora-defence"
+   },
+   "ret": 0,
+   "data": {
+    "version": 3,
+    "treasury": 450,
+    "levels": {
+     "training": {
+      "stars": [
+       true,
+       true,
+       true
+      ],
+      "won": true,
+      "plays": 3,
+      "bestPowder": 45
+     },
+     "steamer": {
+      "stars": [
+       true,
+       false,
+       false
+      ],
+      "won": true,
+      "plays": 1,
+      "bestPowder": 70
+     }
+    },
+    "upgrades": {},
+    "ammo": {},
+    "fortSpot": "wall"
+   }
+  },
+  {
+   "op": "starsMissing",
+   "args": {
+    "level": "koshka-stands"
+   },
+   "ret": 0,
+   "data": {
+    "version": 3,
+    "treasury": 450,
+    "levels": {
+     "training": {
+      "stars": [
+       true,
+       true,
+       true
+      ],
+      "won": true,
+      "plays": 3,
+      "bestPowder": 45
+     },
+     "steamer": {
+      "stars": [
+       true,
+       false,
+       false
+      ],
+      "won": true,
+      "plays": 1,
+      "bestPowder": 70
+     }
+    },
+    "upgrades": {},
+    "ammo": {},
+    "fortSpot": "wall"
+   }
+  },
+  {
+   "op": "starsMissing",
+   "args": {
+    "level": "second-feint"
+   },
+   "ret": 6,
+   "data": {
+    "version": 3,
+    "treasury": 450,
+    "levels": {
+     "training": {
+      "stars": [
+       true,
+       true,
+       true
+      ],
+      "won": true,
+      "plays": 3,
+      "bestPowder": 45
+     },
+     "steamer": {
+      "stars": [
+       true,
+       false,
+       false
+      ],
+      "won": true,
+      "plays": 1,
+      "bestPowder": 70
+     }
+    },
+    "upgrades": {},
+    "ammo": {},
+    "fortSpot": "wall"
+   }
+  },
+  {
+   "op": "starsMissing",
+   "args": {
+    "level": "fog-krasny-yar"
+   },
+   "ret": 0,
+   "data": {
+    "version": 3,
+    "treasury": 450,
+    "levels": {
+     "training": {
+      "stars": [
+       true,
+       true,
+       true
+      ],
+      "won": true,
+      "plays": 3,
+      "bestPowder": 45
+     },
+     "steamer": {
+      "stars": [
+       true,
+       false,
+       false
+      ],
+      "won": true,
+      "plays": 1,
+      "bestPowder": 70
+     }
+    },
+    "upgrades": {},
+    "ammo": {},
+    "fortSpot": "wall"
+   }
+  },
+  {
+   "op": "starsMissing",
+   "args": {
+    "level": "battery-7"
+   },
+   "ret": 0,
+   "data": {
+    "version": 3,
+    "treasury": 450,
+    "levels": {
+     "training": {
+      "stars": [
+       true,
+       true,
+       true
+      ],
+      "won": true,
+      "plays": 3,
+      "bestPowder": 45
+     },
+     "steamer": {
+      "stars": [
+       true,
+       false,
+       false
+      ],
+      "won": true,
+      "plays": 1,
+      "bestPowder": 70
+     }
+    },
+    "upgrades": {},
+    "ammo": {},
+    "fortSpot": "wall"
+   }
+  },
+  {
+   "op": "starsMissing",
+   "args": {
+    "level": "deadly-battery"
+   },
+   "ret": 0,
+   "data": {
+    "version": 3,
+    "treasury": 450,
+    "levels": {
+     "training": {
+      "stars": [
+       true,
+       true,
+       true
+      ],
+      "won": true,
+      "plays": 3,
+      "bestPowder": 45
+     },
+     "steamer": {
+      "stars": [
+       true,
+       false,
+       false
+      ],
+      "won": true,
+      "plays": 1,
+      "bestPowder": 70
+     }
+    },
+    "upgrades": {},
+    "ammo": {},
+    "fortSpot": "wall"
+   }
+  },
+  {
+   "op": "totalStars",
+   "args": {},
+   "ret": 4,
+   "data": {
+    "version": 3,
+    "treasury": 450,
+    "levels": {
+     "training": {
+      "stars": [
+       true,
+       true,
+       true
+      ],
+      "won": true,
+      "plays": 3,
+      "bestPowder": 45
+     },
+     "steamer": {
+      "stars": [
+       true,
+       false,
+       false
+      ],
+      "won": true,
+      "plays": 1,
+      "bestPowder": 70
+     }
+    },
+    "upgrades": {},
+    "ammo": {},
+    "fortSpot": "wall"
+   }
+  },
+  {
+   "op": "recordResult",
+   "args": {
+    "level": "squadron-enters",
+    "res": {
+     "win": true,
+     "stars": [
+      true,
+      true,
+      true
+     ],
+     "powderSpent": 80,
+     "sunkTypes": {
+      "sloop": 2,
+      "frigate": 1
+     },
+     "routedTypes": {
+      "steamer": 1
+     }
+    }
+   },
+   "ret": {
+    "record": {
+     "stars": [
+      true,
+      true,
+      true
+     ],
+     "won": true,
+     "plays": 1,
+     "bestPowder": 80
+    },
+    "reward": {
+     "ships": 280,
+     "stars": 270,
+     "newStars": 3,
+     "total": 550
+    }
+   },
+   "data": {
+    "version": 3,
+    "treasury": 1000,
+    "levels": {
+     "training": {
+      "stars": [
+       true,
+       true,
+       true
+      ],
+      "won": true,
+      "plays": 3,
+      "bestPowder": 45
+     },
+     "steamer": {
+      "stars": [
+       true,
+       false,
+       false
+      ],
+      "won": true,
+      "plays": 1,
+      "bestPowder": 70
+     },
+     "squadron-enters": {
+      "stars": [
+       true,
+       true,
+       true
+      ],
+      "won": true,
+      "plays": 1,
+      "bestPowder": 80
+     }
+    },
+    "upgrades": {},
+    "ammo": {},
+    "fortSpot": "wall"
+   }
+  },
+  {
+   "op": "isUnlocked",
+   "args": {
+    "level": "training"
+   },
+   "ret": true,
+   "data": {
+    "version": 3,
+    "treasury": 1000,
+    "levels": {
+     "training": {
+      "stars": [
+       true,
+       true,
+       true
+      ],
+      "won": true,
+      "plays": 3,
+      "bestPowder": 45
+     },
+     "steamer": {
+      "stars": [
+       true,
+       false,
+       false
+      ],
+      "won": true,
+      "plays": 1,
+      "bestPowder": 70
+     },
+     "squadron-enters": {
+      "stars": [
+       true,
+       true,
+       true
+      ],
+      "won": true,
+      "plays": 1,
+      "bestPowder": 80
+     }
+    },
+    "upgrades": {},
+    "ammo": {},
+    "fortSpot": "wall"
+   }
+  },
+  {
+   "op": "isUnlocked",
+   "args": {
+    "level": "steamer"
+   },
+   "ret": true,
+   "data": {
+    "version": 3,
+    "treasury": 1000,
+    "levels": {
+     "training": {
+      "stars": [
+       true,
+       true,
+       true
+      ],
+      "won": true,
+      "plays": 3,
+      "bestPowder": 45
+     },
+     "steamer": {
+      "stars": [
+       true,
+       false,
+       false
+      ],
+      "won": true,
+      "plays": 1,
+      "bestPowder": 70
+     },
+     "squadron-enters": {
+      "stars": [
+       true,
+       true,
+       true
+      ],
+      "won": true,
+      "plays": 1,
+      "bestPowder": 80
+     }
+    },
+    "upgrades": {},
+    "ammo": {},
+    "fortSpot": "wall"
+   }
+  },
+  {
+   "op": "isUnlocked",
+   "args": {
+    "level": "squadron-enters"
+   },
+   "ret": true,
+   "data": {
+    "version": 3,
+    "treasury": 1000,
+    "levels": {
+     "training": {
+      "stars": [
+       true,
+       true,
+       true
+      ],
+      "won": true,
+      "plays": 3,
+      "bestPowder": 45
+     },
+     "steamer": {
+      "stars": [
+       true,
+       false,
+       false
+      ],
+      "won": true,
+      "plays": 1,
+      "bestPowder": 70
+     },
+     "squadron-enters": {
+      "stars": [
+       true,
+       true,
+       true
+      ],
+      "won": true,
+      "plays": 1,
+      "bestPowder": 80
+     }
+    },
+    "upgrades": {},
+    "ammo": {},
+    "fortSpot": "wall"
+   }
+  },
+  {
+   "op": "isUnlocked",
+   "args": {
+    "level": "signal-holds"
+   },
+   "ret": true,
+   "data": {
+    "version": 3,
+    "treasury": 1000,
+    "levels": {
+     "training": {
+      "stars": [
+       true,
+       true,
+       true
+      ],
+      "won": true,
+      "plays": 3,
+      "bestPowder": 45
+     },
+     "steamer": {
+      "stars": [
+       true,
+       false,
+       false
+      ],
+      "won": true,
+      "plays": 1,
+      "bestPowder": 70
+     },
+     "squadron-enters": {
+      "stars": [
+       true,
+       true,
+       true
+      ],
+      "won": true,
+      "plays": 1,
+      "bestPowder": 80
+     }
+    },
+    "upgrades": {},
+    "ammo": {},
+    "fortSpot": "wall"
+   }
+  },
+  {
+   "op": "isUnlocked",
+   "args": {
+    "level": "krasny-yar"
+   },
+   "ret": false,
+   "data": {
+    "version": 3,
+    "treasury": 1000,
+    "levels": {
+     "training": {
+      "stars": [
+       true,
+       true,
+       true
+      ],
+      "won": true,
+      "plays": 3,
+      "bestPowder": 45
+     },
+     "steamer": {
+      "stars": [
+       true,
+       false,
+       false
+      ],
+      "won": true,
+      "plays": 1,
+      "bestPowder": 70
+     },
+     "squadron-enters": {
+      "stars": [
+       true,
+       true,
+       true
+      ],
+      "won": true,
+      "plays": 1,
+      "bestPowder": 80
+     }
+    },
+    "upgrades": {},
+    "ammo": {},
+    "fortSpot": "wall"
+   }
+  },
+  {
+   "op": "isUnlocked",
+   "args": {
+    "level": "isthmus-feint"
+   },
+   "ret": false,
+   "data": {
+    "version": 3,
+    "treasury": 1000,
+    "levels": {
+     "training": {
+      "stars": [
+       true,
+       true,
+       true
+      ],
+      "won": true,
+      "plays": 3,
+      "bestPowder": 45
+     },
+     "steamer": {
+      "stars": [
+       true,
+       false,
+       false
+      ],
+      "won": true,
+      "plays": 1,
+      "bestPowder": 70
+     },
+     "squadron-enters": {
+      "stars": [
+       true,
+       true,
+       true
+      ],
+      "won": true,
+      "plays": 1,
+      "bestPowder": 80
+     }
+    },
+    "upgrades": {},
+    "ammo": {},
+    "fortSpot": "wall"
+   }
+  },
+  {
+   "op": "isUnlocked",
+   "args": {
+    "level": "aurora-defence"
+   },
+   "ret": false,
+   "data": {
+    "version": 3,
+    "treasury": 1000,
+    "levels": {
+     "training": {
+      "stars": [
+       true,
+       true,
+       true
+      ],
+      "won": true,
+      "plays": 3,
+      "bestPowder": 45
+     },
+     "steamer": {
+      "stars": [
+       true,
+       false,
+       false
+      ],
+      "won": true,
+      "plays": 1,
+      "bestPowder": 70
+     },
+     "squadron-enters": {
+      "stars": [
+       true,
+       true,
+       true
+      ],
+      "won": true,
+      "plays": 1,
+      "bestPowder": 80
+     }
+    },
+    "upgrades": {},
+    "ammo": {},
+    "fortSpot": "wall"
+   }
+  },
+  {
+   "op": "isUnlocked",
+   "args": {
+    "level": "koshka-stands"
+   },
+   "ret": false,
+   "data": {
+    "version": 3,
+    "treasury": 1000,
+    "levels": {
+     "training": {
+      "stars": [
+       true,
+       true,
+       true
+      ],
+      "won": true,
+      "plays": 3,
+      "bestPowder": 45
+     },
+     "steamer": {
+      "stars": [
+       true,
+       false,
+       false
+      ],
+      "won": true,
+      "plays": 1,
+      "bestPowder": 70
+     },
+     "squadron-enters": {
+      "stars": [
+       true,
+       true,
+       true
+      ],
+      "won": true,
+      "plays": 1,
+      "bestPowder": 80
+     }
+    },
+    "upgrades": {},
+    "ammo": {},
+    "fortSpot": "wall"
+   }
+  },
+  {
+   "op": "isUnlocked",
+   "args": {
+    "level": "second-feint"
+   },
+   "ret": false,
+   "data": {
+    "version": 3,
+    "treasury": 1000,
+    "levels": {
+     "training": {
+      "stars": [
+       true,
+       true,
+       true
+      ],
+      "won": true,
+      "plays": 3,
+      "bestPowder": 45
+     },
+     "steamer": {
+      "stars": [
+       true,
+       false,
+       false
+      ],
+      "won": true,
+      "plays": 1,
+      "bestPowder": 70
+     },
+     "squadron-enters": {
+      "stars": [
+       true,
+       true,
+       true
+      ],
+      "won": true,
+      "plays": 1,
+      "bestPowder": 80
+     }
+    },
+    "upgrades": {},
+    "ammo": {},
+    "fortSpot": "wall"
+   }
+  },
+  {
+   "op": "isUnlocked",
+   "args": {
+    "level": "fog-krasny-yar"
+   },
+   "ret": false,
+   "data": {
+    "version": 3,
+    "treasury": 1000,
+    "levels": {
+     "training": {
+      "stars": [
+       true,
+       true,
+       true
+      ],
+      "won": true,
+      "plays": 3,
+      "bestPowder": 45
+     },
+     "steamer": {
+      "stars": [
+       true,
+       false,
+       false
+      ],
+      "won": true,
+      "plays": 1,
+      "bestPowder": 70
+     },
+     "squadron-enters": {
+      "stars": [
+       true,
+       true,
+       true
+      ],
+      "won": true,
+      "plays": 1,
+      "bestPowder": 80
+     }
+    },
+    "upgrades": {},
+    "ammo": {},
+    "fortSpot": "wall"
+   }
+  },
+  {
+   "op": "isUnlocked",
+   "args": {
+    "level": "battery-7"
+   },
+   "ret": false,
+   "data": {
+    "version": 3,
+    "treasury": 1000,
+    "levels": {
+     "training": {
+      "stars": [
+       true,
+       true,
+       true
+      ],
+      "won": true,
+      "plays": 3,
+      "bestPowder": 45
+     },
+     "steamer": {
+      "stars": [
+       true,
+       false,
+       false
+      ],
+      "won": true,
+      "plays": 1,
+      "bestPowder": 70
+     },
+     "squadron-enters": {
+      "stars": [
+       true,
+       true,
+       true
+      ],
+      "won": true,
+      "plays": 1,
+      "bestPowder": 80
+     }
+    },
+    "upgrades": {},
+    "ammo": {},
+    "fortSpot": "wall"
+   }
+  },
+  {
+   "op": "isUnlocked",
+   "args": {
+    "level": "deadly-battery"
+   },
+   "ret": false,
+   "data": {
+    "version": 3,
+    "treasury": 1000,
+    "levels": {
+     "training": {
+      "stars": [
+       true,
+       true,
+       true
+      ],
+      "won": true,
+      "plays": 3,
+      "bestPowder": 45
+     },
+     "steamer": {
+      "stars": [
+       true,
+       false,
+       false
+      ],
+      "won": true,
+      "plays": 1,
+      "bestPowder": 70
+     },
+     "squadron-enters": {
+      "stars": [
+       true,
+       true,
+       true
+      ],
+      "won": true,
+      "plays": 1,
+      "bestPowder": 80
+     }
+    },
+    "upgrades": {},
+    "ammo": {},
+    "fortSpot": "wall"
+   }
+  },
+  {
+   "op": "starsMissing",
+   "args": {
+    "level": "training"
+   },
+   "ret": 0,
+   "data": {
+    "version": 3,
+    "treasury": 1000,
+    "levels": {
+     "training": {
+      "stars": [
+       true,
+       true,
+       true
+      ],
+      "won": true,
+      "plays": 3,
+      "bestPowder": 45
+     },
+     "steamer": {
+      "stars": [
+       true,
+       false,
+       false
+      ],
+      "won": true,
+      "plays": 1,
+      "bestPowder": 70
+     },
+     "squadron-enters": {
+      "stars": [
+       true,
+       true,
+       true
+      ],
+      "won": true,
+      "plays": 1,
+      "bestPowder": 80
+     }
+    },
+    "upgrades": {},
+    "ammo": {},
+    "fortSpot": "wall"
+   }
+  },
+  {
+   "op": "starsMissing",
+   "args": {
+    "level": "steamer"
+   },
+   "ret": 0,
+   "data": {
+    "version": 3,
+    "treasury": 1000,
+    "levels": {
+     "training": {
+      "stars": [
+       true,
+       true,
+       true
+      ],
+      "won": true,
+      "plays": 3,
+      "bestPowder": 45
+     },
+     "steamer": {
+      "stars": [
+       true,
+       false,
+       false
+      ],
+      "won": true,
+      "plays": 1,
+      "bestPowder": 70
+     },
+     "squadron-enters": {
+      "stars": [
+       true,
+       true,
+       true
+      ],
+      "won": true,
+      "plays": 1,
+      "bestPowder": 80
+     }
+    },
+    "upgrades": {},
+    "ammo": {},
+    "fortSpot": "wall"
+   }
+  },
+  {
+   "op": "starsMissing",
+   "args": {
+    "level": "squadron-enters"
+   },
+   "ret": 0,
+   "data": {
+    "version": 3,
+    "treasury": 1000,
+    "levels": {
+     "training": {
+      "stars": [
+       true,
+       true,
+       true
+      ],
+      "won": true,
+      "plays": 3,
+      "bestPowder": 45
+     },
+     "steamer": {
+      "stars": [
+       true,
+       false,
+       false
+      ],
+      "won": true,
+      "plays": 1,
+      "bestPowder": 70
+     },
+     "squadron-enters": {
+      "stars": [
+       true,
+       true,
+       true
+      ],
+      "won": true,
+      "plays": 1,
+      "bestPowder": 80
+     }
+    },
+    "upgrades": {},
+    "ammo": {},
+    "fortSpot": "wall"
+   }
+  },
+  {
+   "op": "starsMissing",
+   "args": {
+    "level": "signal-holds"
+   },
+   "ret": 0,
+   "data": {
+    "version": 3,
+    "treasury": 1000,
+    "levels": {
+     "training": {
+      "stars": [
+       true,
+       true,
+       true
+      ],
+      "won": true,
+      "plays": 3,
+      "bestPowder": 45
+     },
+     "steamer": {
+      "stars": [
+       true,
+       false,
+       false
+      ],
+      "won": true,
+      "plays": 1,
+      "bestPowder": 70
+     },
+     "squadron-enters": {
+      "stars": [
+       true,
+       true,
+       true
+      ],
+      "won": true,
+      "plays": 1,
+      "bestPowder": 80
+     }
+    },
+    "upgrades": {},
+    "ammo": {},
+    "fortSpot": "wall"
+   }
+  },
+  {
+   "op": "starsMissing",
+   "args": {
+    "level": "krasny-yar"
+   },
+   "ret": 0,
+   "data": {
+    "version": 3,
+    "treasury": 1000,
+    "levels": {
+     "training": {
+      "stars": [
+       true,
+       true,
+       true
+      ],
+      "won": true,
+      "plays": 3,
+      "bestPowder": 45
+     },
+     "steamer": {
+      "stars": [
+       true,
+       false,
+       false
+      ],
+      "won": true,
+      "plays": 1,
+      "bestPowder": 70
+     },
+     "squadron-enters": {
+      "stars": [
+       true,
+       true,
+       true
+      ],
+      "won": true,
+      "plays": 1,
+      "bestPowder": 80
+     }
+    },
+    "upgrades": {},
+    "ammo": {},
+    "fortSpot": "wall"
+   }
+  },
+  {
+   "op": "starsMissing",
+   "args": {
+    "level": "isthmus-feint"
+   },
+   "ret": 0,
+   "data": {
+    "version": 3,
+    "treasury": 1000,
+    "levels": {
+     "training": {
+      "stars": [
+       true,
+       true,
+       true
+      ],
+      "won": true,
+      "plays": 3,
+      "bestPowder": 45
+     },
+     "steamer": {
+      "stars": [
+       true,
+       false,
+       false
+      ],
+      "won": true,
+      "plays": 1,
+      "bestPowder": 70
+     },
+     "squadron-enters": {
+      "stars": [
+       true,
+       true,
+       true
+      ],
+      "won": true,
+      "plays": 1,
+      "bestPowder": 80
+     }
+    },
+    "upgrades": {},
+    "ammo": {},
+    "fortSpot": "wall"
+   }
+  },
+  {
+   "op": "starsMissing",
+   "args": {
+    "level": "aurora-defence"
+   },
+   "ret": 0,
+   "data": {
+    "version": 3,
+    "treasury": 1000,
+    "levels": {
+     "training": {
+      "stars": [
+       true,
+       true,
+       true
+      ],
+      "won": true,
+      "plays": 3,
+      "bestPowder": 45
+     },
+     "steamer": {
+      "stars": [
+       true,
+       false,
+       false
+      ],
+      "won": true,
+      "plays": 1,
+      "bestPowder": 70
+     },
+     "squadron-enters": {
+      "stars": [
+       true,
+       true,
+       true
+      ],
+      "won": true,
+      "plays": 1,
+      "bestPowder": 80
+     }
+    },
+    "upgrades": {},
+    "ammo": {},
+    "fortSpot": "wall"
+   }
+  },
+  {
+   "op": "starsMissing",
+   "args": {
+    "level": "koshka-stands"
+   },
+   "ret": 0,
+   "data": {
+    "version": 3,
+    "treasury": 1000,
+    "levels": {
+     "training": {
+      "stars": [
+       true,
+       true,
+       true
+      ],
+      "won": true,
+      "plays": 3,
+      "bestPowder": 45
+     },
+     "steamer": {
+      "stars": [
+       true,
+       false,
+       false
+      ],
+      "won": true,
+      "plays": 1,
+      "bestPowder": 70
+     },
+     "squadron-enters": {
+      "stars": [
+       true,
+       true,
+       true
+      ],
+      "won": true,
+      "plays": 1,
+      "bestPowder": 80
+     }
+    },
+    "upgrades": {},
+    "ammo": {},
+    "fortSpot": "wall"
+   }
+  },
+  {
+   "op": "starsMissing",
+   "args": {
+    "level": "second-feint"
+   },
+   "ret": 3,
+   "data": {
+    "version": 3,
+    "treasury": 1000,
+    "levels": {
+     "training": {
+      "stars": [
+       true,
+       true,
+       true
+      ],
+      "won": true,
+      "plays": 3,
+      "bestPowder": 45
+     },
+     "steamer": {
+      "stars": [
+       true,
+       false,
+       false
+      ],
+      "won": true,
+      "plays": 1,
+      "bestPowder": 70
+     },
+     "squadron-enters": {
+      "stars": [
+       true,
+       true,
+       true
+      ],
+      "won": true,
+      "plays": 1,
+      "bestPowder": 80
+     }
+    },
+    "upgrades": {},
+    "ammo": {},
+    "fortSpot": "wall"
+   }
+  },
+  {
+   "op": "starsMissing",
+   "args": {
+    "level": "fog-krasny-yar"
+   },
+   "ret": 0,
+   "data": {
+    "version": 3,
+    "treasury": 1000,
+    "levels": {
+     "training": {
+      "stars": [
+       true,
+       true,
+       true
+      ],
+      "won": true,
+      "plays": 3,
+      "bestPowder": 45
+     },
+     "steamer": {
+      "stars": [
+       true,
+       false,
+       false
+      ],
+      "won": true,
+      "plays": 1,
+      "bestPowder": 70
+     },
+     "squadron-enters": {
+      "stars": [
+       true,
+       true,
+       true
+      ],
+      "won": true,
+      "plays": 1,
+      "bestPowder": 80
+     }
+    },
+    "upgrades": {},
+    "ammo": {},
+    "fortSpot": "wall"
+   }
+  },
+  {
+   "op": "starsMissing",
+   "args": {
+    "level": "battery-7"
+   },
+   "ret": 0,
+   "data": {
+    "version": 3,
+    "treasury": 1000,
+    "levels": {
+     "training": {
+      "stars": [
+       true,
+       true,
+       true
+      ],
+      "won": true,
+      "plays": 3,
+      "bestPowder": 45
+     },
+     "steamer": {
+      "stars": [
+       true,
+       false,
+       false
+      ],
+      "won": true,
+      "plays": 1,
+      "bestPowder": 70
+     },
+     "squadron-enters": {
+      "stars": [
+       true,
+       true,
+       true
+      ],
+      "won": true,
+      "plays": 1,
+      "bestPowder": 80
+     }
+    },
+    "upgrades": {},
+    "ammo": {},
+    "fortSpot": "wall"
+   }
+  },
+  {
+   "op": "starsMissing",
+   "args": {
+    "level": "deadly-battery"
+   },
+   "ret": 0,
+   "data": {
+    "version": 3,
+    "treasury": 1000,
+    "levels": {
+     "training": {
+      "stars": [
+       true,
+       true,
+       true
+      ],
+      "won": true,
+      "plays": 3,
+      "bestPowder": 45
+     },
+     "steamer": {
+      "stars": [
+       true,
+       false,
+       false
+      ],
+      "won": true,
+      "plays": 1,
+      "bestPowder": 70
+     },
+     "squadron-enters": {
+      "stars": [
+       true,
+       true,
+       true
+      ],
+      "won": true,
+      "plays": 1,
+      "bestPowder": 80
+     }
+    },
+    "upgrades": {},
+    "ammo": {},
+    "fortSpot": "wall"
+   }
+  },
+  {
+   "op": "totalStars",
+   "args": {},
+   "ret": 7,
+   "data": {
+    "version": 3,
+    "treasury": 1000,
+    "levels": {
+     "training": {
+      "stars": [
+       true,
+       true,
+       true
+      ],
+      "won": true,
+      "plays": 3,
+      "bestPowder": 45
+     },
+     "steamer": {
+      "stars": [
+       true,
+       false,
+       false
+      ],
+      "won": true,
+      "plays": 1,
+      "bestPowder": 70
+     },
+     "squadron-enters": {
+      "stars": [
+       true,
+       true,
+       true
+      ],
+      "won": true,
+      "plays": 1,
+      "bestPowder": 80
+     }
+    },
+    "upgrades": {},
+    "ammo": {},
+    "fortSpot": "wall"
+   }
+  },
+  {
+   "op": "recordResult",
+   "args": {
+    "level": "signal-holds",
+    "res": {
+     "win": false,
+     "stars": [
+      false,
+      false,
+      false
+     ],
+     "powderSpent": 90,
+     "sunkTypes": {
+      "frigate": 1,
+      "unknown": 3
+     },
+     "routedTypes": {}
+    }
+   },
+   "ret": {
+    "record": {
+     "stars": [
+      false,
+      false,
+      false
+     ],
+     "won": false,
+     "plays": 1,
+     "bestPowder": null
+    },
+    "reward": {
+     "ships": 90,
+     "stars": 0,
+     "newStars": 0,
+     "total": 90
+    }
+   },
+   "data": {
+    "version": 3,
+    "treasury": 1090,
+    "levels": {
+     "training": {
+      "stars": [
+       true,
+       true,
+       true
+      ],
+      "won": true,
+      "plays": 3,
+      "bestPowder": 45
+     },
+     "steamer": {
+      "stars": [
+       true,
+       false,
+       false
+      ],
+      "won": true,
+      "plays": 1,
+      "bestPowder": 70
+     },
+     "squadron-enters": {
+      "stars": [
+       true,
+       true,
+       true
+      ],
+      "won": true,
+      "plays": 1,
+      "bestPowder": 80
+     },
+     "signal-holds": {
+      "stars": [
+       false,
+       false,
+       false
+      ],
+      "won": false,
+      "plays": 1,
+      "bestPowder": null
+     }
+    },
+    "upgrades": {},
+    "ammo": {},
+    "fortSpot": "wall"
+   }
+  },
+  {
+   "op": "isUnlocked",
+   "args": {
+    "level": "training"
+   },
+   "ret": true,
+   "data": {
+    "version": 3,
+    "treasury": 1090,
+    "levels": {
+     "training": {
+      "stars": [
+       true,
+       true,
+       true
+      ],
+      "won": true,
+      "plays": 3,
+      "bestPowder": 45
+     },
+     "steamer": {
+      "stars": [
+       true,
+       false,
+       false
+      ],
+      "won": true,
+      "plays": 1,
+      "bestPowder": 70
+     },
+     "squadron-enters": {
+      "stars": [
+       true,
+       true,
+       true
+      ],
+      "won": true,
+      "plays": 1,
+      "bestPowder": 80
+     },
+     "signal-holds": {
+      "stars": [
+       false,
+       false,
+       false
+      ],
+      "won": false,
+      "plays": 1,
+      "bestPowder": null
+     }
+    },
+    "upgrades": {},
+    "ammo": {},
+    "fortSpot": "wall"
+   }
+  },
+  {
+   "op": "isUnlocked",
+   "args": {
+    "level": "steamer"
+   },
+   "ret": true,
+   "data": {
+    "version": 3,
+    "treasury": 1090,
+    "levels": {
+     "training": {
+      "stars": [
+       true,
+       true,
+       true
+      ],
+      "won": true,
+      "plays": 3,
+      "bestPowder": 45
+     },
+     "steamer": {
+      "stars": [
+       true,
+       false,
+       false
+      ],
+      "won": true,
+      "plays": 1,
+      "bestPowder": 70
+     },
+     "squadron-enters": {
+      "stars": [
+       true,
+       true,
+       true
+      ],
+      "won": true,
+      "plays": 1,
+      "bestPowder": 80
+     },
+     "signal-holds": {
+      "stars": [
+       false,
+       false,
+       false
+      ],
+      "won": false,
+      "plays": 1,
+      "bestPowder": null
+     }
+    },
+    "upgrades": {},
+    "ammo": {},
+    "fortSpot": "wall"
+   }
+  },
+  {
+   "op": "isUnlocked",
+   "args": {
+    "level": "squadron-enters"
+   },
+   "ret": true,
+   "data": {
+    "version": 3,
+    "treasury": 1090,
+    "levels": {
+     "training": {
+      "stars": [
+       true,
+       true,
+       true
+      ],
+      "won": true,
+      "plays": 3,
+      "bestPowder": 45
+     },
+     "steamer": {
+      "stars": [
+       true,
+       false,
+       false
+      ],
+      "won": true,
+      "plays": 1,
+      "bestPowder": 70
+     },
+     "squadron-enters": {
+      "stars": [
+       true,
+       true,
+       true
+      ],
+      "won": true,
+      "plays": 1,
+      "bestPowder": 80
+     },
+     "signal-holds": {
+      "stars": [
+       false,
+       false,
+       false
+      ],
+      "won": false,
+      "plays": 1,
+      "bestPowder": null
+     }
+    },
+    "upgrades": {},
+    "ammo": {},
+    "fortSpot": "wall"
+   }
+  },
+  {
+   "op": "isUnlocked",
+   "args": {
+    "level": "signal-holds"
+   },
+   "ret": true,
+   "data": {
+    "version": 3,
+    "treasury": 1090,
+    "levels": {
+     "training": {
+      "stars": [
+       true,
+       true,
+       true
+      ],
+      "won": true,
+      "plays": 3,
+      "bestPowder": 45
+     },
+     "steamer": {
+      "stars": [
+       true,
+       false,
+       false
+      ],
+      "won": true,
+      "plays": 1,
+      "bestPowder": 70
+     },
+     "squadron-enters": {
+      "stars": [
+       true,
+       true,
+       true
+      ],
+      "won": true,
+      "plays": 1,
+      "bestPowder": 80
+     },
+     "signal-holds": {
+      "stars": [
+       false,
+       false,
+       false
+      ],
+      "won": false,
+      "plays": 1,
+      "bestPowder": null
+     }
+    },
+    "upgrades": {},
+    "ammo": {},
+    "fortSpot": "wall"
+   }
+  },
+  {
+   "op": "isUnlocked",
+   "args": {
+    "level": "krasny-yar"
+   },
+   "ret": false,
+   "data": {
+    "version": 3,
+    "treasury": 1090,
+    "levels": {
+     "training": {
+      "stars": [
+       true,
+       true,
+       true
+      ],
+      "won": true,
+      "plays": 3,
+      "bestPowder": 45
+     },
+     "steamer": {
+      "stars": [
+       true,
+       false,
+       false
+      ],
+      "won": true,
+      "plays": 1,
+      "bestPowder": 70
+     },
+     "squadron-enters": {
+      "stars": [
+       true,
+       true,
+       true
+      ],
+      "won": true,
+      "plays": 1,
+      "bestPowder": 80
+     },
+     "signal-holds": {
+      "stars": [
+       false,
+       false,
+       false
+      ],
+      "won": false,
+      "plays": 1,
+      "bestPowder": null
+     }
+    },
+    "upgrades": {},
+    "ammo": {},
+    "fortSpot": "wall"
+   }
+  },
+  {
+   "op": "isUnlocked",
+   "args": {
+    "level": "isthmus-feint"
+   },
+   "ret": false,
+   "data": {
+    "version": 3,
+    "treasury": 1090,
+    "levels": {
+     "training": {
+      "stars": [
+       true,
+       true,
+       true
+      ],
+      "won": true,
+      "plays": 3,
+      "bestPowder": 45
+     },
+     "steamer": {
+      "stars": [
+       true,
+       false,
+       false
+      ],
+      "won": true,
+      "plays": 1,
+      "bestPowder": 70
+     },
+     "squadron-enters": {
+      "stars": [
+       true,
+       true,
+       true
+      ],
+      "won": true,
+      "plays": 1,
+      "bestPowder": 80
+     },
+     "signal-holds": {
+      "stars": [
+       false,
+       false,
+       false
+      ],
+      "won": false,
+      "plays": 1,
+      "bestPowder": null
+     }
+    },
+    "upgrades": {},
+    "ammo": {},
+    "fortSpot": "wall"
+   }
+  },
+  {
+   "op": "isUnlocked",
+   "args": {
+    "level": "aurora-defence"
+   },
+   "ret": false,
+   "data": {
+    "version": 3,
+    "treasury": 1090,
+    "levels": {
+     "training": {
+      "stars": [
+       true,
+       true,
+       true
+      ],
+      "won": true,
+      "plays": 3,
+      "bestPowder": 45
+     },
+     "steamer": {
+      "stars": [
+       true,
+       false,
+       false
+      ],
+      "won": true,
+      "plays": 1,
+      "bestPowder": 70
+     },
+     "squadron-enters": {
+      "stars": [
+       true,
+       true,
+       true
+      ],
+      "won": true,
+      "plays": 1,
+      "bestPowder": 80
+     },
+     "signal-holds": {
+      "stars": [
+       false,
+       false,
+       false
+      ],
+      "won": false,
+      "plays": 1,
+      "bestPowder": null
+     }
+    },
+    "upgrades": {},
+    "ammo": {},
+    "fortSpot": "wall"
+   }
+  },
+  {
+   "op": "isUnlocked",
+   "args": {
+    "level": "koshka-stands"
+   },
+   "ret": false,
+   "data": {
+    "version": 3,
+    "treasury": 1090,
+    "levels": {
+     "training": {
+      "stars": [
+       true,
+       true,
+       true
+      ],
+      "won": true,
+      "plays": 3,
+      "bestPowder": 45
+     },
+     "steamer": {
+      "stars": [
+       true,
+       false,
+       false
+      ],
+      "won": true,
+      "plays": 1,
+      "bestPowder": 70
+     },
+     "squadron-enters": {
+      "stars": [
+       true,
+       true,
+       true
+      ],
+      "won": true,
+      "plays": 1,
+      "bestPowder": 80
+     },
+     "signal-holds": {
+      "stars": [
+       false,
+       false,
+       false
+      ],
+      "won": false,
+      "plays": 1,
+      "bestPowder": null
+     }
+    },
+    "upgrades": {},
+    "ammo": {},
+    "fortSpot": "wall"
+   }
+  },
+  {
+   "op": "isUnlocked",
+   "args": {
+    "level": "second-feint"
+   },
+   "ret": false,
+   "data": {
+    "version": 3,
+    "treasury": 1090,
+    "levels": {
+     "training": {
+      "stars": [
+       true,
+       true,
+       true
+      ],
+      "won": true,
+      "plays": 3,
+      "bestPowder": 45
+     },
+     "steamer": {
+      "stars": [
+       true,
+       false,
+       false
+      ],
+      "won": true,
+      "plays": 1,
+      "bestPowder": 70
+     },
+     "squadron-enters": {
+      "stars": [
+       true,
+       true,
+       true
+      ],
+      "won": true,
+      "plays": 1,
+      "bestPowder": 80
+     },
+     "signal-holds": {
+      "stars": [
+       false,
+       false,
+       false
+      ],
+      "won": false,
+      "plays": 1,
+      "bestPowder": null
+     }
+    },
+    "upgrades": {},
+    "ammo": {},
+    "fortSpot": "wall"
+   }
+  },
+  {
+   "op": "isUnlocked",
+   "args": {
+    "level": "fog-krasny-yar"
+   },
+   "ret": false,
+   "data": {
+    "version": 3,
+    "treasury": 1090,
+    "levels": {
+     "training": {
+      "stars": [
+       true,
+       true,
+       true
+      ],
+      "won": true,
+      "plays": 3,
+      "bestPowder": 45
+     },
+     "steamer": {
+      "stars": [
+       true,
+       false,
+       false
+      ],
+      "won": true,
+      "plays": 1,
+      "bestPowder": 70
+     },
+     "squadron-enters": {
+      "stars": [
+       true,
+       true,
+       true
+      ],
+      "won": true,
+      "plays": 1,
+      "bestPowder": 80
+     },
+     "signal-holds": {
+      "stars": [
+       false,
+       false,
+       false
+      ],
+      "won": false,
+      "plays": 1,
+      "bestPowder": null
+     }
+    },
+    "upgrades": {},
+    "ammo": {},
+    "fortSpot": "wall"
+   }
+  },
+  {
+   "op": "isUnlocked",
+   "args": {
+    "level": "battery-7"
+   },
+   "ret": false,
+   "data": {
+    "version": 3,
+    "treasury": 1090,
+    "levels": {
+     "training": {
+      "stars": [
+       true,
+       true,
+       true
+      ],
+      "won": true,
+      "plays": 3,
+      "bestPowder": 45
+     },
+     "steamer": {
+      "stars": [
+       true,
+       false,
+       false
+      ],
+      "won": true,
+      "plays": 1,
+      "bestPowder": 70
+     },
+     "squadron-enters": {
+      "stars": [
+       true,
+       true,
+       true
+      ],
+      "won": true,
+      "plays": 1,
+      "bestPowder": 80
+     },
+     "signal-holds": {
+      "stars": [
+       false,
+       false,
+       false
+      ],
+      "won": false,
+      "plays": 1,
+      "bestPowder": null
+     }
+    },
+    "upgrades": {},
+    "ammo": {},
+    "fortSpot": "wall"
+   }
+  },
+  {
+   "op": "isUnlocked",
+   "args": {
+    "level": "deadly-battery"
+   },
+   "ret": false,
+   "data": {
+    "version": 3,
+    "treasury": 1090,
+    "levels": {
+     "training": {
+      "stars": [
+       true,
+       true,
+       true
+      ],
+      "won": true,
+      "plays": 3,
+      "bestPowder": 45
+     },
+     "steamer": {
+      "stars": [
+       true,
+       false,
+       false
+      ],
+      "won": true,
+      "plays": 1,
+      "bestPowder": 70
+     },
+     "squadron-enters": {
+      "stars": [
+       true,
+       true,
+       true
+      ],
+      "won": true,
+      "plays": 1,
+      "bestPowder": 80
+     },
+     "signal-holds": {
+      "stars": [
+       false,
+       false,
+       false
+      ],
+      "won": false,
+      "plays": 1,
+      "bestPowder": null
+     }
+    },
+    "upgrades": {},
+    "ammo": {},
+    "fortSpot": "wall"
+   }
+  },
+  {
+   "op": "starsMissing",
+   "args": {
+    "level": "training"
+   },
+   "ret": 0,
+   "data": {
+    "version": 3,
+    "treasury": 1090,
+    "levels": {
+     "training": {
+      "stars": [
+       true,
+       true,
+       true
+      ],
+      "won": true,
+      "plays": 3,
+      "bestPowder": 45
+     },
+     "steamer": {
+      "stars": [
+       true,
+       false,
+       false
+      ],
+      "won": true,
+      "plays": 1,
+      "bestPowder": 70
+     },
+     "squadron-enters": {
+      "stars": [
+       true,
+       true,
+       true
+      ],
+      "won": true,
+      "plays": 1,
+      "bestPowder": 80
+     },
+     "signal-holds": {
+      "stars": [
+       false,
+       false,
+       false
+      ],
+      "won": false,
+      "plays": 1,
+      "bestPowder": null
+     }
+    },
+    "upgrades": {},
+    "ammo": {},
+    "fortSpot": "wall"
+   }
+  },
+  {
+   "op": "starsMissing",
+   "args": {
+    "level": "steamer"
+   },
+   "ret": 0,
+   "data": {
+    "version": 3,
+    "treasury": 1090,
+    "levels": {
+     "training": {
+      "stars": [
+       true,
+       true,
+       true
+      ],
+      "won": true,
+      "plays": 3,
+      "bestPowder": 45
+     },
+     "steamer": {
+      "stars": [
+       true,
+       false,
+       false
+      ],
+      "won": true,
+      "plays": 1,
+      "bestPowder": 70
+     },
+     "squadron-enters": {
+      "stars": [
+       true,
+       true,
+       true
+      ],
+      "won": true,
+      "plays": 1,
+      "bestPowder": 80
+     },
+     "signal-holds": {
+      "stars": [
+       false,
+       false,
+       false
+      ],
+      "won": false,
+      "plays": 1,
+      "bestPowder": null
+     }
+    },
+    "upgrades": {},
+    "ammo": {},
+    "fortSpot": "wall"
+   }
+  },
+  {
+   "op": "starsMissing",
+   "args": {
+    "level": "squadron-enters"
+   },
+   "ret": 0,
+   "data": {
+    "version": 3,
+    "treasury": 1090,
+    "levels": {
+     "training": {
+      "stars": [
+       true,
+       true,
+       true
+      ],
+      "won": true,
+      "plays": 3,
+      "bestPowder": 45
+     },
+     "steamer": {
+      "stars": [
+       true,
+       false,
+       false
+      ],
+      "won": true,
+      "plays": 1,
+      "bestPowder": 70
+     },
+     "squadron-enters": {
+      "stars": [
+       true,
+       true,
+       true
+      ],
+      "won": true,
+      "plays": 1,
+      "bestPowder": 80
+     },
+     "signal-holds": {
+      "stars": [
+       false,
+       false,
+       false
+      ],
+      "won": false,
+      "plays": 1,
+      "bestPowder": null
+     }
+    },
+    "upgrades": {},
+    "ammo": {},
+    "fortSpot": "wall"
+   }
+  },
+  {
+   "op": "starsMissing",
+   "args": {
+    "level": "signal-holds"
+   },
+   "ret": 0,
+   "data": {
+    "version": 3,
+    "treasury": 1090,
+    "levels": {
+     "training": {
+      "stars": [
+       true,
+       true,
+       true
+      ],
+      "won": true,
+      "plays": 3,
+      "bestPowder": 45
+     },
+     "steamer": {
+      "stars": [
+       true,
+       false,
+       false
+      ],
+      "won": true,
+      "plays": 1,
+      "bestPowder": 70
+     },
+     "squadron-enters": {
+      "stars": [
+       true,
+       true,
+       true
+      ],
+      "won": true,
+      "plays": 1,
+      "bestPowder": 80
+     },
+     "signal-holds": {
+      "stars": [
+       false,
+       false,
+       false
+      ],
+      "won": false,
+      "plays": 1,
+      "bestPowder": null
+     }
+    },
+    "upgrades": {},
+    "ammo": {},
+    "fortSpot": "wall"
+   }
+  },
+  {
+   "op": "starsMissing",
+   "args": {
+    "level": "krasny-yar"
+   },
+   "ret": 0,
+   "data": {
+    "version": 3,
+    "treasury": 1090,
+    "levels": {
+     "training": {
+      "stars": [
+       true,
+       true,
+       true
+      ],
+      "won": true,
+      "plays": 3,
+      "bestPowder": 45
+     },
+     "steamer": {
+      "stars": [
+       true,
+       false,
+       false
+      ],
+      "won": true,
+      "plays": 1,
+      "bestPowder": 70
+     },
+     "squadron-enters": {
+      "stars": [
+       true,
+       true,
+       true
+      ],
+      "won": true,
+      "plays": 1,
+      "bestPowder": 80
+     },
+     "signal-holds": {
+      "stars": [
+       false,
+       false,
+       false
+      ],
+      "won": false,
+      "plays": 1,
+      "bestPowder": null
+     }
+    },
+    "upgrades": {},
+    "ammo": {},
+    "fortSpot": "wall"
+   }
+  },
+  {
+   "op": "starsMissing",
+   "args": {
+    "level": "isthmus-feint"
+   },
+   "ret": 0,
+   "data": {
+    "version": 3,
+    "treasury": 1090,
+    "levels": {
+     "training": {
+      "stars": [
+       true,
+       true,
+       true
+      ],
+      "won": true,
+      "plays": 3,
+      "bestPowder": 45
+     },
+     "steamer": {
+      "stars": [
+       true,
+       false,
+       false
+      ],
+      "won": true,
+      "plays": 1,
+      "bestPowder": 70
+     },
+     "squadron-enters": {
+      "stars": [
+       true,
+       true,
+       true
+      ],
+      "won": true,
+      "plays": 1,
+      "bestPowder": 80
+     },
+     "signal-holds": {
+      "stars": [
+       false,
+       false,
+       false
+      ],
+      "won": false,
+      "plays": 1,
+      "bestPowder": null
+     }
+    },
+    "upgrades": {},
+    "ammo": {},
+    "fortSpot": "wall"
+   }
+  },
+  {
+   "op": "starsMissing",
+   "args": {
+    "level": "aurora-defence"
+   },
+   "ret": 0,
+   "data": {
+    "version": 3,
+    "treasury": 1090,
+    "levels": {
+     "training": {
+      "stars": [
+       true,
+       true,
+       true
+      ],
+      "won": true,
+      "plays": 3,
+      "bestPowder": 45
+     },
+     "steamer": {
+      "stars": [
+       true,
+       false,
+       false
+      ],
+      "won": true,
+      "plays": 1,
+      "bestPowder": 70
+     },
+     "squadron-enters": {
+      "stars": [
+       true,
+       true,
+       true
+      ],
+      "won": true,
+      "plays": 1,
+      "bestPowder": 80
+     },
+     "signal-holds": {
+      "stars": [
+       false,
+       false,
+       false
+      ],
+      "won": false,
+      "plays": 1,
+      "bestPowder": null
+     }
+    },
+    "upgrades": {},
+    "ammo": {},
+    "fortSpot": "wall"
+   }
+  },
+  {
+   "op": "starsMissing",
+   "args": {
+    "level": "koshka-stands"
+   },
+   "ret": 0,
+   "data": {
+    "version": 3,
+    "treasury": 1090,
+    "levels": {
+     "training": {
+      "stars": [
+       true,
+       true,
+       true
+      ],
+      "won": true,
+      "plays": 3,
+      "bestPowder": 45
+     },
+     "steamer": {
+      "stars": [
+       true,
+       false,
+       false
+      ],
+      "won": true,
+      "plays": 1,
+      "bestPowder": 70
+     },
+     "squadron-enters": {
+      "stars": [
+       true,
+       true,
+       true
+      ],
+      "won": true,
+      "plays": 1,
+      "bestPowder": 80
+     },
+     "signal-holds": {
+      "stars": [
+       false,
+       false,
+       false
+      ],
+      "won": false,
+      "plays": 1,
+      "bestPowder": null
+     }
+    },
+    "upgrades": {},
+    "ammo": {},
+    "fortSpot": "wall"
+   }
+  },
+  {
+   "op": "starsMissing",
+   "args": {
+    "level": "second-feint"
+   },
+   "ret": 3,
+   "data": {
+    "version": 3,
+    "treasury": 1090,
+    "levels": {
+     "training": {
+      "stars": [
+       true,
+       true,
+       true
+      ],
+      "won": true,
+      "plays": 3,
+      "bestPowder": 45
+     },
+     "steamer": {
+      "stars": [
+       true,
+       false,
+       false
+      ],
+      "won": true,
+      "plays": 1,
+      "bestPowder": 70
+     },
+     "squadron-enters": {
+      "stars": [
+       true,
+       true,
+       true
+      ],
+      "won": true,
+      "plays": 1,
+      "bestPowder": 80
+     },
+     "signal-holds": {
+      "stars": [
+       false,
+       false,
+       false
+      ],
+      "won": false,
+      "plays": 1,
+      "bestPowder": null
+     }
+    },
+    "upgrades": {},
+    "ammo": {},
+    "fortSpot": "wall"
+   }
+  },
+  {
+   "op": "starsMissing",
+   "args": {
+    "level": "fog-krasny-yar"
+   },
+   "ret": 0,
+   "data": {
+    "version": 3,
+    "treasury": 1090,
+    "levels": {
+     "training": {
+      "stars": [
+       true,
+       true,
+       true
+      ],
+      "won": true,
+      "plays": 3,
+      "bestPowder": 45
+     },
+     "steamer": {
+      "stars": [
+       true,
+       false,
+       false
+      ],
+      "won": true,
+      "plays": 1,
+      "bestPowder": 70
+     },
+     "squadron-enters": {
+      "stars": [
+       true,
+       true,
+       true
+      ],
+      "won": true,
+      "plays": 1,
+      "bestPowder": 80
+     },
+     "signal-holds": {
+      "stars": [
+       false,
+       false,
+       false
+      ],
+      "won": false,
+      "plays": 1,
+      "bestPowder": null
+     }
+    },
+    "upgrades": {},
+    "ammo": {},
+    "fortSpot": "wall"
+   }
+  },
+  {
+   "op": "starsMissing",
+   "args": {
+    "level": "battery-7"
+   },
+   "ret": 0,
+   "data": {
+    "version": 3,
+    "treasury": 1090,
+    "levels": {
+     "training": {
+      "stars": [
+       true,
+       true,
+       true
+      ],
+      "won": true,
+      "plays": 3,
+      "bestPowder": 45
+     },
+     "steamer": {
+      "stars": [
+       true,
+       false,
+       false
+      ],
+      "won": true,
+      "plays": 1,
+      "bestPowder": 70
+     },
+     "squadron-enters": {
+      "stars": [
+       true,
+       true,
+       true
+      ],
+      "won": true,
+      "plays": 1,
+      "bestPowder": 80
+     },
+     "signal-holds": {
+      "stars": [
+       false,
+       false,
+       false
+      ],
+      "won": false,
+      "plays": 1,
+      "bestPowder": null
+     }
+    },
+    "upgrades": {},
+    "ammo": {},
+    "fortSpot": "wall"
+   }
+  },
+  {
+   "op": "starsMissing",
+   "args": {
+    "level": "deadly-battery"
+   },
+   "ret": 0,
+   "data": {
+    "version": 3,
+    "treasury": 1090,
+    "levels": {
+     "training": {
+      "stars": [
+       true,
+       true,
+       true
+      ],
+      "won": true,
+      "plays": 3,
+      "bestPowder": 45
+     },
+     "steamer": {
+      "stars": [
+       true,
+       false,
+       false
+      ],
+      "won": true,
+      "plays": 1,
+      "bestPowder": 70
+     },
+     "squadron-enters": {
+      "stars": [
+       true,
+       true,
+       true
+      ],
+      "won": true,
+      "plays": 1,
+      "bestPowder": 80
+     },
+     "signal-holds": {
+      "stars": [
+       false,
+       false,
+       false
+      ],
+      "won": false,
+      "plays": 1,
+      "bestPowder": null
+     }
+    },
+    "upgrades": {},
+    "ammo": {},
+    "fortSpot": "wall"
+   }
+  },
+  {
+   "op": "totalStars",
+   "args": {},
+   "ret": 7,
+   "data": {
+    "version": 3,
+    "treasury": 1090,
+    "levels": {
+     "training": {
+      "stars": [
+       true,
+       true,
+       true
+      ],
+      "won": true,
+      "plays": 3,
+      "bestPowder": 45
+     },
+     "steamer": {
+      "stars": [
+       true,
+       false,
+       false
+      ],
+      "won": true,
+      "plays": 1,
+      "bestPowder": 70
+     },
+     "squadron-enters": {
+      "stars": [
+       true,
+       true,
+       true
+      ],
+      "won": true,
+      "plays": 1,
+      "bestPowder": 80
+     },
+     "signal-holds": {
+      "stars": [
+       false,
+       false,
+       false
+      ],
+      "won": false,
+      "plays": 1,
+      "bestPowder": null
+     }
+    },
+    "upgrades": {},
+    "ammo": {},
+    "fortSpot": "wall"
+   }
+  },
+  {
+   "op": "buyUpgrade",
+   "args": {
+    "key": "supportRange"
+   },
+   "ret": false,
+   "data": {
+    "version": 3,
+    "treasury": 1090,
+    "levels": {
+     "training": {
+      "stars": [
+       true,
+       true,
+       true
+      ],
+      "won": true,
+      "plays": 3,
+      "bestPowder": 45
+     },
+     "steamer": {
+      "stars": [
+       true,
+       false,
+       false
+      ],
+      "won": true,
+      "plays": 1,
+      "bestPowder": 70
+     },
+     "squadron-enters": {
+      "stars": [
+       true,
+       true,
+       true
+      ],
+      "won": true,
+      "plays": 1,
+      "bestPowder": 80
+     },
+     "signal-holds": {
+      "stars": [
+       false,
+       false,
+       false
+      ],
+      "won": false,
+      "plays": 1,
+      "bestPowder": null
+     }
+    },
+    "upgrades": {},
+    "ammo": {},
+    "fortSpot": "wall"
+   }
+  },
+  {
+   "op": "buyUpgrade",
+   "args": {
+    "key": "supportCount"
+   },
+   "ret": true,
+   "data": {
+    "version": 3,
+    "treasury": 940,
+    "levels": {
+     "training": {
+      "stars": [
+       true,
+       true,
+       true
+      ],
+      "won": true,
+      "plays": 3,
+      "bestPowder": 45
+     },
+     "steamer": {
+      "stars": [
+       true,
+       false,
+       false
+      ],
+      "won": true,
+      "plays": 1,
+      "bestPowder": 70
+     },
+     "squadron-enters": {
+      "stars": [
+       true,
+       true,
+       true
+      ],
+      "won": true,
+      "plays": 1,
+      "bestPowder": 80
+     },
+     "signal-holds": {
+      "stars": [
+       false,
+       false,
+       false
+      ],
+      "won": false,
+      "plays": 1,
+      "bestPowder": null
+     }
+    },
+    "upgrades": {
+     "supportCount": 1
+    },
+    "ammo": {},
+    "fortSpot": "wall"
+   }
+  },
+  {
+   "op": "buyUpgrade",
+   "args": {
+    "key": "supportRange"
+   },
+   "ret": true,
+   "data": {
+    "version": 3,
+    "treasury": 890,
+    "levels": {
+     "training": {
+      "stars": [
+       true,
+       true,
+       true
+      ],
+      "won": true,
+      "plays": 3,
+      "bestPowder": 45
+     },
+     "steamer": {
+      "stars": [
+       true,
+       false,
+       false
+      ],
+      "won": true,
+      "plays": 1,
+      "bestPowder": 70
+     },
+     "squadron-enters": {
+      "stars": [
+       true,
+       true,
+       true
+      ],
+      "won": true,
+      "plays": 1,
+      "bestPowder": 80
+     },
+     "signal-holds": {
+      "stars": [
+       false,
+       false,
+       false
+      ],
+      "won": false,
+      "plays": 1,
+      "bestPowder": null
+     }
+    },
+    "upgrades": {
+     "supportCount": 1,
+     "supportRange": 1
+    },
+    "ammo": {},
+    "fortSpot": "wall"
+   }
+  },
+  {
+   "op": "buyUpgrade",
+   "args": {
+    "key": "accuracy"
+   },
+   "ret": true,
+   "data": {
+    "version": 3,
+    "treasury": 810,
+    "levels": {
+     "training": {
+      "stars": [
+       true,
+       true,
+       true
+      ],
+      "won": true,
+      "plays": 3,
+      "bestPowder": 45
+     },
+     "steamer": {
+      "stars": [
+       true,
+       false,
+       false
+      ],
+      "won": true,
+      "plays": 1,
+      "bestPowder": 70
+     },
+     "squadron-enters": {
+      "stars": [
+       true,
+       true,
+       true
+      ],
+      "won": true,
+      "plays": 1,
+      "bestPowder": 80
+     },
+     "signal-holds": {
+      "stars": [
+       false,
+       false,
+       false
+      ],
+      "won": false,
+      "plays": 1,
+      "bestPowder": null
+     }
+    },
+    "upgrades": {
+     "supportCount": 1,
+     "supportRange": 1,
+     "accuracy": 1
+    },
+    "ammo": {},
+    "fortSpot": "wall"
+   }
+  },
+  {
+   "op": "buyUpgrade",
+   "args": {
+    "key": "accuracy"
+   },
+   "ret": true,
+   "data": {
+    "version": 3,
+    "treasury": 670,
+    "levels": {
+     "training": {
+      "stars": [
+       true,
+       true,
+       true
+      ],
+      "won": true,
+      "plays": 3,
+      "bestPowder": 45
+     },
+     "steamer": {
+      "stars": [
+       true,
+       false,
+       false
+      ],
+      "won": true,
+      "plays": 1,
+      "bestPowder": 70
+     },
+     "squadron-enters": {
+      "stars": [
+       true,
+       true,
+       true
+      ],
+      "won": true,
+      "plays": 1,
+      "bestPowder": 80
+     },
+     "signal-holds": {
+      "stars": [
+       false,
+       false,
+       false
+      ],
+      "won": false,
+      "plays": 1,
+      "bestPowder": null
+     }
+    },
+    "upgrades": {
+     "supportCount": 1,
+     "supportRange": 1,
+     "accuracy": 2
+    },
+    "ammo": {},
+    "fortSpot": "wall"
+   }
+  },
+  {
+   "op": "buyUpgrade",
+   "args": {
+    "key": "accuracy"
+   },
+   "ret": true,
+   "data": {
+    "version": 3,
+    "treasury": 450,
+    "levels": {
+     "training": {
+      "stars": [
+       true,
+       true,
+       true
+      ],
+      "won": true,
+      "plays": 3,
+      "bestPowder": 45
+     },
+     "steamer": {
+      "stars": [
+       true,
+       false,
+       false
+      ],
+      "won": true,
+      "plays": 1,
+      "bestPowder": 70
+     },
+     "squadron-enters": {
+      "stars": [
+       true,
+       true,
+       true
+      ],
+      "won": true,
+      "plays": 1,
+      "bestPowder": 80
+     },
+     "signal-holds": {
+      "stars": [
+       false,
+       false,
+       false
+      ],
+      "won": false,
+      "plays": 1,
+      "bestPowder": null
+     }
+    },
+    "upgrades": {
+     "supportCount": 1,
+     "supportRange": 1,
+     "accuracy": 3
+    },
+    "ammo": {},
+    "fortSpot": "wall"
+   }
+  },
+  {
+   "op": "upgradeStatus",
+   "args": {
+    "key": "accuracy"
+   },
+   "ret": {
+    "lvl": 3,
+    "max": 5,
+    "price": 320,
+    "stars": 9,
+    "ok": false,
+    "reason": "нужно 9 ★"
+   },
+   "data": {
+    "version": 3,
+    "treasury": 450,
+    "levels": {
+     "training": {
+      "stars": [
+       true,
+       true,
+       true
+      ],
+      "won": true,
+      "plays": 3,
+      "bestPowder": 45
+     },
+     "steamer": {
+      "stars": [
+       true,
+       false,
+       false
+      ],
+      "won": true,
+      "plays": 1,
+      "bestPowder": 70
+     },
+     "squadron-enters": {
+      "stars": [
+       true,
+       true,
+       true
+      ],
+      "won": true,
+      "plays": 1,
+      "bestPowder": 80
+     },
+     "signal-holds": {
+      "stars": [
+       false,
+       false,
+       false
+      ],
+      "won": false,
+      "plays": 1,
+      "bestPowder": null
+     }
+    },
+    "upgrades": {
+     "supportCount": 1,
+     "supportRange": 1,
+     "accuracy": 3
+    },
+    "ammo": {},
+    "fortSpot": "wall"
+   }
+  },
+  {
+   "op": "upgradeStatus",
+   "args": {
+    "key": "repair"
+   },
+   "ret": {
+    "lvl": 0,
+    "max": 5,
+    "price": 50,
+    "stars": 0,
+    "ok": true,
+    "reason": ""
+   },
+   "data": {
+    "version": 3,
+    "treasury": 450,
+    "levels": {
+     "training": {
+      "stars": [
+       true,
+       true,
+       true
+      ],
+      "won": true,
+      "plays": 3,
+      "bestPowder": 45
+     },
+     "steamer": {
+      "stars": [
+       true,
+       false,
+       false
+      ],
+      "won": true,
+      "plays": 1,
+      "bestPowder": 70
+     },
+     "squadron-enters": {
+      "stars": [
+       true,
+       true,
+       true
+      ],
+      "won": true,
+      "plays": 1,
+      "bestPowder": 80
+     },
+     "signal-holds": {
+      "stars": [
+       false,
+       false,
+       false
+      ],
+      "won": false,
+      "plays": 1,
+      "bestPowder": null
+     }
+    },
+    "upgrades": {
+     "supportCount": 1,
+     "supportRange": 1,
+     "accuracy": 3
+    },
+    "ammo": {},
+    "fortSpot": "wall"
+   }
+  },
+  {
+   "op": "upgradeStatus",
+   "args": {
+    "key": "capacity"
+   },
+   "ret": {
+    "lvl": 0,
+    "max": 5,
+    "price": 60,
+    "stars": 0,
+    "ok": true,
+    "reason": ""
+   },
+   "data": {
+    "version": 3,
+    "treasury": 450,
+    "levels": {
+     "training": {
+      "stars": [
+       true,
+       true,
+       true
+      ],
+      "won": true,
+      "plays": 3,
+      "bestPowder": 45
+     },
+     "steamer": {
+      "stars": [
+       true,
+       false,
+       false
+      ],
+      "won": true,
+      "plays": 1,
+      "bestPowder": 70
+     },
+     "squadron-enters": {
+      "stars": [
+       true,
+       true,
+       true
+      ],
+      "won": true,
+      "plays": 1,
+      "bestPowder": 80
+     },
+     "signal-holds": {
+      "stars": [
+       false,
+       false,
+       false
+      ],
+      "won": false,
+      "plays": 1,
+      "bestPowder": null
+     }
+    },
+    "upgrades": {
+     "supportCount": 1,
+     "supportRange": 1,
+     "accuracy": 3
+    },
+    "ammo": {},
+    "fortSpot": "wall"
+   }
+  },
+  {
+   "op": "upgradeStatus",
+   "args": {
+    "key": "resupply"
+   },
+   "ret": {
+    "lvl": 0,
+    "max": 5,
+    "price": 70,
+    "stars": 0,
+    "ok": true,
+    "reason": ""
+   },
+   "data": {
+    "version": 3,
+    "treasury": 450,
+    "levels": {
+     "training": {
+      "stars": [
+       true,
+       true,
+       true
+      ],
+      "won": true,
+      "plays": 3,
+      "bestPowder": 45
+     },
+     "steamer": {
+      "stars": [
+       true,
+       false,
+       false
+      ],
+      "won": true,
+      "plays": 1,
+      "bestPowder": 70
+     },
+     "squadron-enters": {
+      "stars": [
+       true,
+       true,
+       true
+      ],
+      "won": true,
+      "plays": 1,
+      "bestPowder": 80
+     },
+     "signal-holds": {
+      "stars": [
+       false,
+       false,
+       false
+      ],
+      "won": false,
+      "plays": 1,
+      "bestPowder": null
+     }
+    },
+    "upgrades": {
+     "supportCount": 1,
+     "supportRange": 1,
+     "accuracy": 3
+    },
+    "ammo": {},
+    "fortSpot": "wall"
+   }
+  },
+  {
+   "op": "upgradeStatus",
+   "args": {
+    "key": "supportCount"
+   },
+   "ret": {
+    "lvl": 1,
+    "max": 2,
+    "price": 300,
+    "stars": 0,
+    "ok": true,
+    "reason": ""
+   },
+   "data": {
+    "version": 3,
+    "treasury": 450,
+    "levels": {
+     "training": {
+      "stars": [
+       true,
+       true,
+       true
+      ],
+      "won": true,
+      "plays": 3,
+      "bestPowder": 45
+     },
+     "steamer": {
+      "stars": [
+       true,
+       false,
+       false
+      ],
+      "won": true,
+      "plays": 1,
+      "bestPowder": 70
+     },
+     "squadron-enters": {
+      "stars": [
+       true,
+       true,
+       true
+      ],
+      "won": true,
+      "plays": 1,
+      "bestPowder": 80
+     },
+     "signal-holds": {
+      "stars": [
+       false,
+       false,
+       false
+      ],
+      "won": false,
+      "plays": 1,
+      "bestPowder": null
+     }
+    },
+    "upgrades": {
+     "supportCount": 1,
+     "supportRange": 1,
+     "accuracy": 3
+    },
+    "ammo": {},
+    "fortSpot": "wall"
+   }
+  },
+  {
+   "op": "upgradeStatus",
+   "args": {
+    "key": "supportRange"
+   },
+   "ret": {
+    "lvl": 1,
+    "max": 5,
+    "price": 90,
+    "stars": 0,
+    "ok": true,
+    "reason": ""
+   },
+   "data": {
+    "version": 3,
+    "treasury": 450,
+    "levels": {
+     "training": {
+      "stars": [
+       true,
+       true,
+       true
+      ],
+      "won": true,
+      "plays": 3,
+      "bestPowder": 45
+     },
+     "steamer": {
+      "stars": [
+       true,
+       false,
+       false
+      ],
+      "won": true,
+      "plays": 1,
+      "bestPowder": 70
+     },
+     "squadron-enters": {
+      "stars": [
+       true,
+       true,
+       true
+      ],
+      "won": true,
+      "plays": 1,
+      "bestPowder": 80
+     },
+     "signal-holds": {
+      "stars": [
+       false,
+       false,
+       false
+      ],
+      "won": false,
+      "plays": 1,
+      "bestPowder": null
+     }
+    },
+    "upgrades": {
+     "supportCount": 1,
+     "supportRange": 1,
+     "accuracy": 3
+    },
+    "ammo": {},
+    "fortSpot": "wall"
+   }
+  },
+  {
+   "op": "upgradeStatus",
+   "args": {
+    "key": "supportReload"
+   },
+   "ret": {
+    "lvl": 0,
+    "max": 5,
+    "price": 60,
+    "stars": 0,
+    "ok": true,
+    "reason": ""
+   },
+   "data": {
+    "version": 3,
+    "treasury": 450,
+    "levels": {
+     "training": {
+      "stars": [
+       true,
+       true,
+       true
+      ],
+      "won": true,
+      "plays": 3,
+      "bestPowder": 45
+     },
+     "steamer": {
+      "stars": [
+       true,
+       false,
+       false
+      ],
+      "won": true,
+      "plays": 1,
+      "bestPowder": 70
+     },
+     "squadron-enters": {
+      "stars": [
+       true,
+       true,
+       true
+      ],
+      "won": true,
+      "plays": 1,
+      "bestPowder": 80
+     },
+     "signal-holds": {
+      "stars": [
+       false,
+       false,
+       false
+      ],
+      "won": false,
+      "plays": 1,
+      "bestPowder": null
+     }
+    },
+    "upgrades": {
+     "supportCount": 1,
+     "supportRange": 1,
+     "accuracy": 3
+    },
+    "ammo": {},
+    "fortSpot": "wall"
+   }
+  },
+  {
+   "op": "upgradeStatus",
+   "args": {
+    "key": "masonry"
+   },
+   "ret": {
+    "lvl": 0,
+    "max": 5,
+    "price": 60,
+    "stars": 0,
+    "ok": true,
+    "reason": ""
+   },
+   "data": {
+    "version": 3,
+    "treasury": 450,
+    "levels": {
+     "training": {
+      "stars": [
+       true,
+       true,
+       true
+      ],
+      "won": true,
+      "plays": 3,
+      "bestPowder": 45
+     },
+     "steamer": {
+      "stars": [
+       true,
+       false,
+       false
+      ],
+      "won": true,
+      "plays": 1,
+      "bestPowder": 70
+     },
+     "squadron-enters": {
+      "stars": [
+       true,
+       true,
+       true
+      ],
+      "won": true,
+      "plays": 1,
+      "bestPowder": 80
+     },
+     "signal-holds": {
+      "stars": [
+       false,
+       false,
+       false
+      ],
+      "won": false,
+      "plays": 1,
+      "bestPowder": null
+     }
+    },
+    "upgrades": {
+     "supportCount": 1,
+     "supportRange": 1,
+     "accuracy": 3
+    },
+    "ammo": {},
+    "fortSpot": "wall"
+   }
+  },
+  {
+   "op": "upgradeStatus",
+   "args": {
+    "key": "rampart"
+   },
+   "ret": {
+    "lvl": 0,
+    "max": 3,
+    "price": 120,
+    "stars": 0,
+    "ok": true,
+    "reason": ""
+   },
+   "data": {
+    "version": 3,
+    "treasury": 450,
+    "levels": {
+     "training": {
+      "stars": [
+       true,
+       true,
+       true
+      ],
+      "won": true,
+      "plays": 3,
+      "bestPowder": 45
+     },
+     "steamer": {
+      "stars": [
+       true,
+       false,
+       false
+      ],
+      "won": true,
+      "plays": 1,
+      "bestPowder": 70
+     },
+     "squadron-enters": {
+      "stars": [
+       true,
+       true,
+       true
+      ],
+      "won": true,
+      "plays": 1,
+      "bestPowder": 80
+     },
+     "signal-holds": {
+      "stars": [
+       false,
+       false,
+       false
+      ],
+      "won": false,
+      "plays": 1,
+      "bestPowder": null
+     }
+    },
+    "upgrades": {
+     "supportCount": 1,
+     "supportRange": 1,
+     "accuracy": 3
+    },
+    "ammo": {},
+    "fortSpot": "wall"
+   }
+  },
+  {
+   "op": "ammoStatus",
+   "args": {
+    "type": "bomb"
+   },
+   "ret": {
+    "have": 0,
+    "max": 12,
+    "price": 15,
+    "ok": true,
+    "reason": ""
+   },
+   "data": {
+    "version": 3,
+    "treasury": 450,
+    "levels": {
+     "training": {
+      "stars": [
+       true,
+       true,
+       true
+      ],
+      "won": true,
+      "plays": 3,
+      "bestPowder": 45
+     },
+     "steamer": {
+      "stars": [
+       true,
+       false,
+       false
+      ],
+      "won": true,
+      "plays": 1,
+      "bestPowder": 70
+     },
+     "squadron-enters": {
+      "stars": [
+       true,
+       true,
+       true
+      ],
+      "won": true,
+      "plays": 1,
+      "bestPowder": 80
+     },
+     "signal-holds": {
+      "stars": [
+       false,
+       false,
+       false
+      ],
+      "won": false,
+      "plays": 1,
+      "bestPowder": null
+     }
+    },
+    "upgrades": {
+     "supportCount": 1,
+     "supportRange": 1,
+     "accuracy": 3
+    },
+    "ammo": {},
+    "fortSpot": "wall"
+   }
+  },
+  {
+   "op": "buyAmmo",
+   "args": {
+    "type": "bomb"
+   },
+   "ret": true,
+   "data": {
+    "version": 3,
+    "treasury": 435,
+    "levels": {
+     "training": {
+      "stars": [
+       true,
+       true,
+       true
+      ],
+      "won": true,
+      "plays": 3,
+      "bestPowder": 45
+     },
+     "steamer": {
+      "stars": [
+       true,
+       false,
+       false
+      ],
+      "won": true,
+      "plays": 1,
+      "bestPowder": 70
+     },
+     "squadron-enters": {
+      "stars": [
+       true,
+       true,
+       true
+      ],
+      "won": true,
+      "plays": 1,
+      "bestPowder": 80
+     },
+     "signal-holds": {
+      "stars": [
+       false,
+       false,
+       false
+      ],
+      "won": false,
+      "plays": 1,
+      "bestPowder": null
+     }
+    },
+    "upgrades": {
+     "supportCount": 1,
+     "supportRange": 1,
+     "accuracy": 3
+    },
+    "ammo": {
+     "bomb": 1
+    },
+    "fortSpot": "wall"
+   }
+  },
+  {
+   "op": "ammoStatus",
+   "args": {
+    "type": "heavy"
+   },
+   "ret": {
+    "have": 0,
+    "max": 12,
+    "price": 13,
+    "ok": true,
+    "reason": ""
+   },
+   "data": {
+    "version": 3,
+    "treasury": 435,
+    "levels": {
+     "training": {
+      "stars": [
+       true,
+       true,
+       true
+      ],
+      "won": true,
+      "plays": 3,
+      "bestPowder": 45
+     },
+     "steamer": {
+      "stars": [
+       true,
+       false,
+       false
+      ],
+      "won": true,
+      "plays": 1,
+      "bestPowder": 70
+     },
+     "squadron-enters": {
+      "stars": [
+       true,
+       true,
+       true
+      ],
+      "won": true,
+      "plays": 1,
+      "bestPowder": 80
+     },
+     "signal-holds": {
+      "stars": [
+       false,
+       false,
+       false
+      ],
+      "won": false,
+      "plays": 1,
+      "bestPowder": null
+     }
+    },
+    "upgrades": {
+     "supportCount": 1,
+     "supportRange": 1,
+     "accuracy": 3
+    },
+    "ammo": {
+     "bomb": 1
+    },
+    "fortSpot": "wall"
+   }
+  },
+  {
+   "op": "buyAmmo",
+   "args": {
+    "type": "heavy"
+   },
+   "ret": true,
+   "data": {
+    "version": 3,
+    "treasury": 422,
+    "levels": {
+     "training": {
+      "stars": [
+       true,
+       true,
+       true
+      ],
+      "won": true,
+      "plays": 3,
+      "bestPowder": 45
+     },
+     "steamer": {
+      "stars": [
+       true,
+       false,
+       false
+      ],
+      "won": true,
+      "plays": 1,
+      "bestPowder": 70
+     },
+     "squadron-enters": {
+      "stars": [
+       true,
+       true,
+       true
+      ],
+      "won": true,
+      "plays": 1,
+      "bestPowder": 80
+     },
+     "signal-holds": {
+      "stars": [
+       false,
+       false,
+       false
+      ],
+      "won": false,
+      "plays": 1,
+      "bestPowder": null
+     }
+    },
+    "upgrades": {
+     "supportCount": 1,
+     "supportRange": 1,
+     "accuracy": 3
+    },
+    "ammo": {
+     "bomb": 1,
+     "heavy": 1
+    },
+    "fortSpot": "wall"
+   }
+  },
+  {
+   "op": "ammoStatus",
+   "args": {
+    "type": "hot"
+   },
+   "ret": {
+    "have": 0,
+    "max": 12,
+    "price": 17,
+    "ok": false,
+    "reason": "откроется в главе 4"
+   },
+   "data": {
+    "version": 3,
+    "treasury": 422,
+    "levels": {
+     "training": {
+      "stars": [
+       true,
+       true,
+       true
+      ],
+      "won": true,
+      "plays": 3,
+      "bestPowder": 45
+     },
+     "steamer": {
+      "stars": [
+       true,
+       false,
+       false
+      ],
+      "won": true,
+      "plays": 1,
+      "bestPowder": 70
+     },
+     "squadron-enters": {
+      "stars": [
+       true,
+       true,
+       true
+      ],
+      "won": true,
+      "plays": 1,
+      "bestPowder": 80
+     },
+     "signal-holds": {
+      "stars": [
+       false,
+       false,
+       false
+      ],
+      "won": false,
+      "plays": 1,
+      "bestPowder": null
+     }
+    },
+    "upgrades": {
+     "supportCount": 1,
+     "supportRange": 1,
+     "accuracy": 3
+    },
+    "ammo": {
+     "bomb": 1,
+     "heavy": 1
+    },
+    "fortSpot": "wall"
+   }
+  },
+  {
+   "op": "buyAmmo",
+   "args": {
+    "type": "hot"
+   },
+   "ret": false,
+   "data": {
+    "version": 3,
+    "treasury": 422,
+    "levels": {
+     "training": {
+      "stars": [
+       true,
+       true,
+       true
+      ],
+      "won": true,
+      "plays": 3,
+      "bestPowder": 45
+     },
+     "steamer": {
+      "stars": [
+       true,
+       false,
+       false
+      ],
+      "won": true,
+      "plays": 1,
+      "bestPowder": 70
+     },
+     "squadron-enters": {
+      "stars": [
+       true,
+       true,
+       true
+      ],
+      "won": true,
+      "plays": 1,
+      "bestPowder": 80
+     },
+     "signal-holds": {
+      "stars": [
+       false,
+       false,
+       false
+      ],
+      "won": false,
+      "plays": 1,
+      "bestPowder": null
+     }
+    },
+    "upgrades": {
+     "supportCount": 1,
+     "supportRange": 1,
+     "accuracy": 3
+    },
+    "ammo": {
+     "bomb": 1,
+     "heavy": 1
+    },
+    "fortSpot": "wall"
+   }
+  },
+  {
+   "op": "spendAmmo",
+   "args": {
+    "type": "bomb"
+   },
+   "ret": null,
+   "data": {
+    "version": 3,
+    "treasury": 422,
+    "levels": {
+     "training": {
+      "stars": [
+       true,
+       true,
+       true
+      ],
+      "won": true,
+      "plays": 3,
+      "bestPowder": 45
+     },
+     "steamer": {
+      "stars": [
+       true,
+       false,
+       false
+      ],
+      "won": true,
+      "plays": 1,
+      "bestPowder": 70
+     },
+     "squadron-enters": {
+      "stars": [
+       true,
+       true,
+       true
+      ],
+      "won": true,
+      "plays": 1,
+      "bestPowder": 80
+     },
+     "signal-holds": {
+      "stars": [
+       false,
+       false,
+       false
+      ],
+      "won": false,
+      "plays": 1,
+      "bestPowder": null
+     }
+    },
+    "upgrades": {
+     "supportCount": 1,
+     "supportRange": 1,
+     "accuracy": 3
+    },
+    "ammo": {
+     "bomb": 0,
+     "heavy": 1
+    },
+    "fortSpot": "wall"
+   }
+  },
+  {
+   "op": "spendAmmo",
+   "args": {
+    "type": "bomb"
+   },
+   "ret": null,
+   "data": {
+    "version": 3,
+    "treasury": 422,
+    "levels": {
+     "training": {
+      "stars": [
+       true,
+       true,
+       true
+      ],
+      "won": true,
+      "plays": 3,
+      "bestPowder": 45
+     },
+     "steamer": {
+      "stars": [
+       true,
+       false,
+       false
+      ],
+      "won": true,
+      "plays": 1,
+      "bestPowder": 70
+     },
+     "squadron-enters": {
+      "stars": [
+       true,
+       true,
+       true
+      ],
+      "won": true,
+      "plays": 1,
+      "bestPowder": 80
+     },
+     "signal-holds": {
+      "stars": [
+       false,
+       false,
+       false
+      ],
+      "won": false,
+      "plays": 1,
+      "bestPowder": null
+     }
+    },
+    "upgrades": {
+     "supportCount": 1,
+     "supportRange": 1,
+     "accuracy": 3
+    },
+    "ammo": {
+     "bomb": 0,
+     "heavy": 1
+    },
+    "fortSpot": "wall"
+   }
+  },
+  {
+   "op": "setFortSpot",
+   "args": {
+    "spot": "tower"
+   },
+   "ret": null,
+   "data": {
+    "version": 3,
+    "treasury": 422,
+    "levels": {
+     "training": {
+      "stars": [
+       true,
+       true,
+       true
+      ],
+      "won": true,
+      "plays": 3,
+      "bestPowder": 45
+     },
+     "steamer": {
+      "stars": [
+       true,
+       false,
+       false
+      ],
+      "won": true,
+      "plays": 1,
+      "bestPowder": 70
+     },
+     "squadron-enters": {
+      "stars": [
+       true,
+       true,
+       true
+      ],
+      "won": true,
+      "plays": 1,
+      "bestPowder": 80
+     },
+     "signal-holds": {
+      "stars": [
+       false,
+       false,
+       false
+      ],
+      "won": false,
+      "plays": 1,
+      "bestPowder": null
+     }
+    },
+    "upgrades": {
+     "supportCount": 1,
+     "supportRange": 1,
+     "accuracy": 3
+    },
+    "ammo": {
+     "bomb": 0,
+     "heavy": 1
+    },
+    "fortSpot": "tower"
+   }
+  },
+  {
+   "op": "setFortSpot",
+   "args": {
+    "spot": "nonsense"
+   },
+   "ret": null,
+   "data": {
+    "version": 3,
+    "treasury": 422,
+    "levels": {
+     "training": {
+      "stars": [
+       true,
+       true,
+       true
+      ],
+      "won": true,
+      "plays": 3,
+      "bestPowder": 45
+     },
+     "steamer": {
+      "stars": [
+       true,
+       false,
+       false
+      ],
+      "won": true,
+      "plays": 1,
+      "bestPowder": 70
+     },
+     "squadron-enters": {
+      "stars": [
+       true,
+       true,
+       true
+      ],
+      "won": true,
+      "plays": 1,
+      "bestPowder": 80
+     },
+     "signal-holds": {
+      "stars": [
+       false,
+       false,
+       false
+      ],
+      "won": false,
+      "plays": 1,
+      "bestPowder": null
+     }
+    },
+    "upgrades": {
+     "supportCount": 1,
+     "supportRange": 1,
+     "accuracy": 3
+    },
+    "ammo": {
+     "bomb": 0,
+     "heavy": 1
+    },
+    "fortSpot": "wall"
+   }
+  },
+  {
+   "op": "maxed",
+   "args": {},
+   "ret": {
+    "version": 3,
+    "treasury": 0,
+    "levels": {},
+    "upgrades": {
+     "accuracy": 5,
+     "repair": 5,
+     "capacity": 5,
+     "resupply": 5,
+     "supportCount": 2,
+     "supportRange": 5,
+     "supportReload": 5,
+     "masonry": 5,
+     "rampart": 3
+    },
+    "ammo": {
+     "bomb": 12,
+     "heavy": 12,
+     "hot": 12
+    },
+    "fortSpot": "wall"
+   },
+   "data": {
+    "version": 3,
+    "treasury": 422,
+    "levels": {
+     "training": {
+      "stars": [
+       true,
+       true,
+       true
+      ],
+      "won": true,
+      "plays": 3,
+      "bestPowder": 45
+     },
+     "steamer": {
+      "stars": [
+       true,
+       false,
+       false
+      ],
+      "won": true,
+      "plays": 1,
+      "bestPowder": 70
+     },
+     "squadron-enters": {
+      "stars": [
+       true,
+       true,
+       true
+      ],
+      "won": true,
+      "plays": 1,
+      "bestPowder": 80
+     },
+     "signal-holds": {
+      "stars": [
+       false,
+       false,
+       false
+      ],
+      "won": false,
+      "plays": 1,
+      "bestPowder": null
+     }
+    },
+    "upgrades": {
+     "supportCount": 1,
+     "supportRange": 1,
+     "accuracy": 3
+    },
+    "ammo": {
+     "bomb": 0,
+     "heavy": 1
+    },
+    "fortSpot": "wall"
+   }
+  }
+ ],
+ "rewardFor": [
+  {
+   "record": {
+    "stars": [
+     false,
+     false,
+     false
+    ],
+    "won": true,
+    "plays": 1,
+    "bestPowder": 50
+   },
+   "res": {
+    "win": true,
+    "stars": [
+     true,
+     true,
+     true
+    ],
+    "sunkTypes": {},
+    "routedTypes": {}
+   },
+   "ret": {
+    "ships": 0,
+    "stars": 270,
+    "newStars": 3,
+    "total": 270
+   }
+  },
+  {
+   "record": {
+    "stars": [
+     true,
+     false,
+     false
+    ],
+    "won": true,
+    "plays": 1,
+    "bestPowder": 50
+   },
+   "res": {
+    "win": true,
+    "stars": [
+     true,
+     true,
+     false
+    ],
+    "sunkTypes": {},
+    "routedTypes": {}
+   },
+   "ret": {
+    "ships": 0,
+    "stars": 90,
+    "newStars": 1,
+    "total": 90
+   }
+  },
+  {
+   "record": {
+    "stars": [
+     true,
+     true,
+     true
+    ],
+    "won": true,
+    "plays": 1,
+    "bestPowder": 50
+   },
+   "res": {
+    "win": true,
+    "stars": [
+     true,
+     true,
+     true
+    ],
+    "sunkTypes": {},
+    "routedTypes": {}
+   },
+   "ret": {
+    "ships": 0,
+    "stars": 0,
+    "newStars": 0,
+    "total": 0
+   }
+  },
+  {
+   "record": {
+    "stars": [
+     false,
+     false,
+     false
+    ],
+    "won": true,
+    "plays": 1,
+    "bestPowder": 50
+   },
+   "res": {
+    "win": false,
+    "stars": [
+     true,
+     true,
+     true
+    ],
+    "sunkTypes": {
+     "frigate": 2,
+     "sloop": 1
+    },
+    "routedTypes": {}
+   },
+   "ret": {
+    "ships": 240,
+    "stars": 0,
+    "newStars": 0,
+    "total": 240
+   }
+  },
+  {
+   "record": {
+    "stars": [
+     false,
+     false,
+     false
+    ],
+    "won": true,
+    "plays": 1,
+    "bestPowder": 50
+   },
+   "res": {
+    "win": true,
+    "stars": [
+     false,
+     false,
+     false
+    ],
+    "sunkTypes": {
+     "frigate": 1,
+     "unknown": 4
+    },
+    "routedTypes": {}
+   },
+   "ret": {
+    "ships": 90,
+    "stars": 0,
+    "newStars": 0,
+    "total": 90
+   }
+  },
+  {
+   "record": {
+    "stars": [
+     false,
+     true,
+     false
+    ],
+    "won": true,
+    "plays": 1,
+    "bestPowder": 50
+   },
+   "res": {
+    "win": true,
+    "stars": [
+     true,
+     true,
+     false
+    ],
+    "sunkTypes": {},
+    "routedTypes": {
+     "steamer": 2,
+     "flagship": 1
+    }
+   },
+   "ret": {
+    "ships": 290,
+    "stars": 90,
+    "newStars": 1,
+    "total": 380
+   }
+  },
+  {
+   "record": {
+    "stars": [
+     false,
+     false,
+     false
+    ],
+    "won": true,
+    "plays": 1,
+    "bestPowder": 50
+   },
+   "res": {
+    "win": true,
+    "stars": [
+     true,
+     false,
+     true
+    ],
+    "sunkTypes": {},
+    "routedTypes": {}
+   },
+   "ret": {
+    "ships": 0,
+    "stars": 180,
+    "newStars": 2,
+    "total": 180
+   }
+  },
+  {
+   "record": {
+    "stars": [
+     false,
+     false,
+     true
+    ],
+    "won": true,
+    "plays": 1,
+    "bestPowder": 50
+   },
+   "res": {
+    "win": true,
+    "stars": [
+     false,
+     false,
+     true
+    ],
+    "sunkTypes": {
+     "sloop": 3
+    },
+    "routedTypes": {}
+   },
+   "ret": {
+    "ships": 180,
+    "stars": 0,
+    "newStars": 0,
+    "total": 180
+   }
+  },
+  {
+   "record": {
+    "stars": [
+     false,
+     false,
+     false
+    ],
+    "won": true,
+    "plays": 1,
+    "bestPowder": 50
+   },
+   "res": {
+    "win": true,
+    "stars": [
+     true,
+     true,
+     true
+    ],
+    "sunkTypes": {
+     "steamer": 1,
+     "target": 5
+    },
+    "routedTypes": {
+     "frigate": 1
+    }
+   },
+   "ret": {
+    "ships": 210,
+    "stars": 270,
+    "newStars": 3,
+    "total": 480
+   }
+  },
+  {
+   "record": {
+    "stars": [
+     true,
+     false,
+     true
+    ],
+    "won": true,
+    "plays": 1,
+    "bestPowder": 50
+   },
+   "res": {
+    "win": false,
+    "stars": [
+     false,
+     true,
+     false
+    ],
+    "sunkTypes": {
+     "steamer": 1
+    },
+    "routedTypes": {
+     "frigate": 2
+    }
+   },
+   "ret": {
+    "ships": 250,
+    "stars": 0,
+    "newStars": 0,
+    "total": 250
+   }
+  }
+ ],
+ "migrate": [
+  {
+   "raw": "{\"version\":1,\"levels\":{\"training\":{\"stars\":[true,true,false],\"won\":true,\"plays\":2,\"bestPowder\":50}},\"treasury\":10}",
+   "ret": {
+    "version": 3,
+    "treasury": 0,
+    "levels": {},
+    "upgrades": {},
+    "ammo": {},
+    "fortSpot": "wall"
+   }
+  },
+  {
+   "raw": "{\"version\":2,\"levels\":{\"training\":{\"stars\":[true,true,false],\"won\":true,\"plays\":2,\"bestPowder\":50}},\"treasury\":10}",
+   "ret": {
+    "version": 3,
+    "treasury": 0,
+    "levels": {},
+    "upgrades": {},
+    "ammo": {},
+    "fortSpot": "wall"
+   }
+  },
+  {
+   "raw": "{\"version\":3,\"treasury\":7,\"levels\":{\"training\":{\"stars\":[true,false,false],\"won\":true,\"plays\":1,\"bestPowder\":40}},\"upgrades\":{\"accuracy\":1},\"ammo\":{\"bomb\":2},\"fortSpot\":\"tower\",\"extra\":42}",
+   "ret": {
+    "version": 3,
+    "treasury": 7,
+    "levels": {
+     "training": {
+      "stars": [
+       true,
+       false,
+       false
+      ],
+      "won": true,
+      "plays": 1,
+      "bestPowder": 40
+     }
+    },
+    "upgrades": {
+     "accuracy": 1
+    },
+    "ammo": {
+     "bomb": 2
+    },
+    "fortSpot": "tower",
+    "extra": 42
+   }
+  },
+  {
+   "raw": "{\"version\":4,\"treasury\":3,\"levels\":{},\"upgrades\":{},\"ammo\":{},\"fortSpot\":\"wall\"}",
+   "ret": {
+    "version": 4,
+    "treasury": 3,
+    "levels": {},
+    "upgrades": {},
+    "ammo": {},
+    "fortSpot": "wall"
+   }
+  },
+  {
+   "raw": "{bad json",
+   "ret": {
+    "version": 3,
+    "treasury": 0,
+    "levels": {},
+    "upgrades": {},
+    "ammo": {},
+    "fortSpot": "wall"
+   }
+  },
+  {
+   "raw": "42",
+   "ret": {
+    "version": 3,
+    "treasury": 0,
+    "levels": {},
+    "upgrades": {},
+    "ammo": {},
+    "fortSpot": "wall"
+   }
+  },
+  {
+   "raw": "null",
+   "ret": {
+    "version": 3,
+    "treasury": 0,
+    "levels": {},
+    "upgrades": {},
+    "ammo": {},
+    "fortSpot": "wall"
+   }
+  },
+  {
+   "raw": "{\"treasury\": 5}",
+   "ret": {
+    "version": 3,
+    "treasury": 0,
+    "levels": {},
+    "upgrades": {},
+    "ammo": {},
+    "fortSpot": "wall"
+   }
+  },
+  {
+   "raw": "{\"version\": \"3\"}",
+   "ret": {
+    "version": 3,
+    "treasury": 0,
+    "levels": {},
+    "upgrades": {},
+    "ammo": {},
+    "fortSpot": "wall"
+   }
+  },
+  {
+   "raw": "{\"version\": 0}",
+   "ret": {
+    "version": 3,
+    "treasury": 0,
+    "levels": {},
+    "upgrades": {},
+    "ammo": {},
+    "fortSpot": "wall"
+   }
+  }
+ ]
+}

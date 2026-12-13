@@ -1,0 +1,1009 @@
+{
+ "webCommit": "88f8efe",
+ "profile": "max",
+ "passive": false,
+ "runs": 4,
+ "seedBase": 1,
+ "levels": [
+  {
+   "id": "training",
+   "n": 1,
+   "results": [
+    {
+     "id": "training",
+     "passive": false,
+     "state": "win",
+     "sunk": "5/5",
+     "routed": 0,
+     "integrity": 100,
+     "powder": 32,
+     "time": 38,
+     "accuracy": 86,
+     "stars": "111",
+     "flooded": 0,
+     "ammoLeft": {
+      "bomb": 5,
+      "heavy": 12,
+      "hot": 12
+     },
+     "seed": 1
+    },
+    {
+     "id": "training",
+     "passive": false,
+     "state": "win",
+     "sunk": "5/5",
+     "routed": 0,
+     "integrity": 100,
+     "powder": 38,
+     "time": 53,
+     "accuracy": 100,
+     "stars": "111",
+     "flooded": 0,
+     "ammoLeft": {
+      "bomb": 2,
+      "heavy": 12,
+      "hot": 12
+     },
+     "seed": 1001
+    },
+    {
+     "id": "training",
+     "passive": false,
+     "state": "win",
+     "sunk": "5/5",
+     "routed": 0,
+     "integrity": 100,
+     "powder": 30,
+     "time": 38,
+     "accuracy": 100,
+     "stars": "111",
+     "flooded": 0,
+     "ammoLeft": {
+      "bomb": 5,
+      "heavy": 12,
+      "hot": 12
+     },
+     "seed": 2001
+    },
+    {
+     "id": "training",
+     "passive": false,
+     "state": "win",
+     "sunk": "5/5",
+     "routed": 0,
+     "integrity": 100,
+     "powder": 27,
+     "time": 38,
+     "accuracy": 100,
+     "stars": "111",
+     "flooded": 0,
+     "ammoLeft": {
+      "bomb": 5,
+      "heavy": 12,
+      "hot": 12
+     },
+     "seed": 3001
+    }
+   ],
+   "wins": 4
+  },
+  {
+   "id": "steamer",
+   "n": 2,
+   "results": [
+    {
+     "id": "steamer",
+     "passive": false,
+     "state": "win",
+     "sunk": "1/1",
+     "routed": 0,
+     "integrity": 97,
+     "powder": 26,
+     "time": 41,
+     "accuracy": 100,
+     "stars": "111",
+     "flooded": 1,
+     "ammoLeft": {
+      "bomb": 5,
+      "heavy": 12,
+      "hot": 12
+     },
+     "seed": 2
+    },
+    {
+     "id": "steamer",
+     "passive": false,
+     "state": "win",
+     "sunk": "1/1",
+     "routed": 0,
+     "integrity": 99,
+     "powder": 27,
+     "time": 39,
+     "accuracy": 100,
+     "stars": "111",
+     "flooded": 0,
+     "ammoLeft": {
+      "bomb": 5,
+      "heavy": 12,
+      "hot": 12
+     },
+     "seed": 1002
+    },
+    {
+     "id": "steamer",
+     "passive": false,
+     "state": "win",
+     "sunk": "1/1",
+     "routed": 0,
+     "integrity": 99,
+     "powder": 18,
+     "time": 29,
+     "accuracy": 100,
+     "stars": "111",
+     "flooded": 1,
+     "ammoLeft": {
+      "bomb": 7,
+      "heavy": 12,
+      "hot": 12
+     },
+     "seed": 2002
+    },
+    {
+     "id": "steamer",
+     "passive": false,
+     "state": "win",
+     "sunk": "1/1",
+     "routed": 0,
+     "integrity": 94,
+     "powder": 19,
+     "time": 31,
+     "accuracy": 100,
+     "stars": "111",
+     "flooded": 1,
+     "ammoLeft": {
+      "bomb": 7,
+      "heavy": 12,
+      "hot": 12
+     },
+     "seed": 3002
+    }
+   ],
+   "wins": 4
+  },
+  {
+   "id": "squadron-enters",
+   "n": 3,
+   "results": [
+    {
+     "id": "squadron-enters",
+     "passive": false,
+     "state": "win",
+     "sunk": "4/4",
+     "routed": 0,
+     "integrity": 100,
+     "powder": 72,
+     "time": 84,
+     "accuracy": 93,
+     "stars": "111",
+     "flooded": 0,
+     "ammoLeft": {
+      "bomb": 0,
+      "heavy": 12,
+      "hot": 9
+     },
+     "seed": 3
+    },
+    {
+     "id": "squadron-enters",
+     "passive": false,
+     "state": "win",
+     "sunk": "4/4",
+     "routed": 0,
+     "integrity": 99,
+     "powder": 69,
+     "time": 84,
+     "accuracy": 93,
+     "stars": "111",
+     "flooded": 0,
+     "ammoLeft": {
+      "bomb": 0,
+      "heavy": 12,
+      "hot": 10
+     },
+     "seed": 1003
+    },
+    {
+     "id": "squadron-enters",
+     "passive": false,
+     "state": "win",
+     "sunk": "4/4",
+     "routed": 0,
+     "integrity": 99,
+     "powder": 76,
+     "time": 88,
+     "accuracy": 88,
+     "stars": "111",
+     "flooded": 0,
+     "ammoLeft": {
+      "bomb": 0,
+      "heavy": 12,
+      "hot": 8
+     },
+     "seed": 2003
+    },
+    {
+     "id": "squadron-enters",
+     "passive": false,
+     "state": "win",
+     "sunk": "4/4",
+     "routed": 0,
+     "integrity": 96,
+     "powder": 76,
+     "time": 87,
+     "accuracy": 94,
+     "stars": "111",
+     "flooded": 0,
+     "ammoLeft": {
+      "bomb": 0,
+      "heavy": 12,
+      "hot": 8
+     },
+     "seed": 3003
+    }
+   ],
+   "wins": 4
+  },
+  {
+   "id": "signal-holds",
+   "n": 4,
+   "results": [
+    {
+     "id": "signal-holds",
+     "passive": false,
+     "state": "win",
+     "sunk": "4/4",
+     "routed": 0,
+     "integrity": 96,
+     "powder": 56,
+     "time": 72,
+     "accuracy": 100,
+     "stars": "111",
+     "flooded": 0,
+     "ammoLeft": {
+      "bomb": 0,
+      "heavy": 12,
+      "hot": 11
+     },
+     "seed": 4
+    },
+    {
+     "id": "signal-holds",
+     "passive": false,
+     "state": "win",
+     "sunk": "4/4",
+     "routed": 0,
+     "integrity": 100,
+     "powder": 50,
+     "time": 62,
+     "accuracy": 100,
+     "stars": "111",
+     "flooded": 0,
+     "ammoLeft": {
+      "bomb": 1,
+      "heavy": 12,
+      "hot": 12
+     },
+     "seed": 1004
+    },
+    {
+     "id": "signal-holds",
+     "passive": false,
+     "state": "win",
+     "sunk": "3/4",
+     "routed": 1,
+     "integrity": 100,
+     "powder": 60,
+     "time": 76,
+     "accuracy": 86,
+     "stars": "111",
+     "flooded": 1,
+     "ammoLeft": {
+      "bomb": 0,
+      "heavy": 12,
+      "hot": 10
+     },
+     "seed": 2004
+    },
+    {
+     "id": "signal-holds",
+     "passive": false,
+     "state": "win",
+     "sunk": "4/4",
+     "routed": 0,
+     "integrity": 97,
+     "powder": 63,
+     "time": 74,
+     "accuracy": 100,
+     "stars": "111",
+     "flooded": 0,
+     "ammoLeft": {
+      "bomb": 0,
+      "heavy": 12,
+      "hot": 10
+     },
+     "seed": 3004
+    }
+   ],
+   "wins": 4
+  },
+  {
+   "id": "krasny-yar",
+   "n": 5,
+   "results": [
+    {
+     "id": "krasny-yar",
+     "passive": false,
+     "state": "win",
+     "sunk": "4/4",
+     "routed": 0,
+     "integrity": 100,
+     "powder": 87,
+     "time": 102,
+     "accuracy": 95,
+     "stars": "111",
+     "flooded": 0,
+     "ammoLeft": {
+      "heavy": 21,
+      "bomb": 0,
+      "hot": 5
+     },
+     "seed": 5
+    },
+    {
+     "id": "krasny-yar",
+     "passive": false,
+     "state": "win",
+     "sunk": "3/4",
+     "routed": 1,
+     "integrity": 100,
+     "powder": 77,
+     "time": 86,
+     "accuracy": 100,
+     "stars": "111",
+     "flooded": 0,
+     "ammoLeft": {
+      "heavy": 21,
+      "bomb": 0,
+      "hot": 8
+     },
+     "seed": 1005
+    },
+    {
+     "id": "krasny-yar",
+     "passive": false,
+     "state": "win",
+     "sunk": "4/4",
+     "routed": 0,
+     "integrity": 100,
+     "powder": 84,
+     "time": 97,
+     "accuracy": 95,
+     "stars": "111",
+     "flooded": 0,
+     "ammoLeft": {
+      "heavy": 21,
+      "bomb": 0,
+      "hot": 5
+     },
+     "seed": 2005
+    },
+    {
+     "id": "krasny-yar",
+     "passive": false,
+     "state": "win",
+     "sunk": "4/4",
+     "routed": 0,
+     "integrity": 100,
+     "powder": 88,
+     "time": 104,
+     "accuracy": 76,
+     "stars": "111",
+     "flooded": 0,
+     "ammoLeft": {
+      "heavy": 21,
+      "bomb": 0,
+      "hot": 3
+     },
+     "seed": 3005
+    }
+   ],
+   "wins": 4
+  },
+  {
+   "id": "isthmus-feint",
+   "n": 6,
+   "results": [
+    {
+     "id": "isthmus-feint",
+     "passive": false,
+     "state": "win",
+     "sunk": "2/2",
+     "routed": 0,
+     "integrity": 98,
+     "powder": 37,
+     "time": 48,
+     "accuracy": 100,
+     "stars": "111",
+     "flooded": 0,
+     "ammoLeft": {
+      "bomb": 4,
+      "heavy": 12,
+      "hot": 12
+     },
+     "seed": 6
+    },
+    {
+     "id": "isthmus-feint",
+     "passive": false,
+     "state": "win",
+     "sunk": "1/2",
+     "routed": 1,
+     "integrity": 96,
+     "powder": 38,
+     "time": 48,
+     "accuracy": 88,
+     "stars": "111",
+     "flooded": 1,
+     "ammoLeft": {
+      "bomb": 4,
+      "heavy": 12,
+      "hot": 12
+     },
+     "seed": 1006
+    },
+    {
+     "id": "isthmus-feint",
+     "passive": false,
+     "state": "win",
+     "sunk": "1/2",
+     "routed": 1,
+     "integrity": 94,
+     "powder": 29,
+     "time": 39,
+     "accuracy": 83,
+     "stars": "111",
+     "flooded": 0,
+     "ammoLeft": {
+      "bomb": 6,
+      "heavy": 12,
+      "hot": 12
+     },
+     "seed": 2006
+    },
+    {
+     "id": "isthmus-feint",
+     "passive": false,
+     "state": "win",
+     "sunk": "1/2",
+     "routed": 1,
+     "integrity": 96,
+     "powder": 36,
+     "time": 48,
+     "accuracy": 88,
+     "stars": "111",
+     "flooded": 0,
+     "ammoLeft": {
+      "bomb": 4,
+      "heavy": 12,
+      "hot": 12
+     },
+     "seed": 3006
+    }
+   ],
+   "wins": 4
+  },
+  {
+   "id": "aurora-defence",
+   "n": 7,
+   "results": [
+    {
+     "id": "aurora-defence",
+     "passive": false,
+     "state": "win",
+     "sunk": "4/4",
+     "routed": 0,
+     "integrity": null,
+     "allies": "2/2",
+     "powder": 56,
+     "time": 60,
+     "accuracy": 100,
+     "stars": "111",
+     "flooded": 1,
+     "ammoLeft": {
+      "bomb": 0,
+      "heavy": 12,
+      "hot": 12
+     },
+     "seed": 7
+    },
+    {
+     "id": "aurora-defence",
+     "passive": false,
+     "state": "win",
+     "sunk": "3/4",
+     "routed": 0,
+     "integrity": null,
+     "allies": "2/2",
+     "powder": 51,
+     "time": 60,
+     "accuracy": 100,
+     "stars": "111",
+     "flooded": 0,
+     "ammoLeft": {
+      "bomb": 0,
+      "heavy": 12,
+      "hot": 12
+     },
+     "seed": 1007
+    },
+    {
+     "id": "aurora-defence",
+     "passive": false,
+     "state": "win",
+     "sunk": "3/4",
+     "routed": 1,
+     "integrity": null,
+     "allies": "2/2",
+     "powder": 49,
+     "time": 55,
+     "accuracy": 82,
+     "stars": "111",
+     "flooded": 1,
+     "ammoLeft": {
+      "bomb": 1,
+      "heavy": 12,
+      "hot": 12
+     },
+     "seed": 2007
+    },
+    {
+     "id": "aurora-defence",
+     "passive": false,
+     "state": "win",
+     "sunk": "2/4",
+     "routed": 1,
+     "integrity": null,
+     "allies": "2/2",
+     "powder": 52,
+     "time": 60,
+     "accuracy": 83,
+     "stars": "111",
+     "flooded": 1,
+     "ammoLeft": {
+      "bomb": 0,
+      "heavy": 12,
+      "hot": 12
+     },
+     "seed": 3007
+    }
+   ],
+   "wins": 4
+  },
+  {
+   "id": "koshka-stands",
+   "n": 8,
+   "results": [
+    {
+     "id": "koshka-stands",
+     "passive": false,
+     "state": "win",
+     "sunk": "6/6",
+     "routed": 0,
+     "integrity": 92,
+     "powder": 111,
+     "time": 130,
+     "accuracy": 96,
+     "stars": "111",
+     "flooded": 0,
+     "ammoLeft": {
+      "bomb": 0,
+      "heavy": 12,
+      "hot": 0
+     },
+     "seed": 8
+    },
+    {
+     "id": "koshka-stands",
+     "passive": false,
+     "state": "win",
+     "sunk": "6/6",
+     "routed": 0,
+     "integrity": 98,
+     "powder": 111,
+     "time": 124,
+     "accuracy": 96,
+     "stars": "111",
+     "flooded": 0,
+     "ammoLeft": {
+      "bomb": 0,
+      "heavy": 12,
+      "hot": 1
+     },
+     "seed": 1008
+    },
+    {
+     "id": "koshka-stands",
+     "passive": false,
+     "state": "win",
+     "sunk": "6/6",
+     "routed": 0,
+     "integrity": 100,
+     "powder": 109,
+     "time": 125,
+     "accuracy": 86,
+     "stars": "111",
+     "flooded": 1,
+     "ammoLeft": {
+      "bomb": 0,
+      "heavy": 12,
+      "hot": 2
+     },
+     "seed": 2008
+    },
+    {
+     "id": "koshka-stands",
+     "passive": false,
+     "state": "win",
+     "sunk": "6/6",
+     "routed": 0,
+     "integrity": 97,
+     "powder": 126,
+     "time": 135,
+     "accuracy": 85,
+     "stars": "111",
+     "flooded": 0,
+     "ammoLeft": {
+      "bomb": 0,
+      "heavy": 9,
+      "hot": 0
+     },
+     "seed": 3008
+    }
+   ],
+   "wins": 4
+  },
+  {
+   "id": "second-feint",
+   "n": 9,
+   "results": [
+    {
+     "id": "second-feint",
+     "passive": false,
+     "state": "win",
+     "sunk": "3/3",
+     "routed": 0,
+     "integrity": 100,
+     "powder": 44,
+     "time": 53,
+     "accuracy": 89,
+     "stars": "111",
+     "flooded": 0,
+     "ammoLeft": {
+      "hot": 18,
+      "bomb": 3,
+      "heavy": 12
+     },
+     "seed": 9
+    },
+    {
+     "id": "second-feint",
+     "passive": false,
+     "state": "win",
+     "sunk": "3/3",
+     "routed": 0,
+     "integrity": 100,
+     "powder": 51,
+     "time": 62,
+     "accuracy": 100,
+     "stars": "111",
+     "flooded": 0,
+     "ammoLeft": {
+      "hot": 18,
+      "bomb": 1,
+      "heavy": 12
+     },
+     "seed": 1009
+    },
+    {
+     "id": "second-feint",
+     "passive": false,
+     "state": "win",
+     "sunk": "3/3",
+     "routed": 0,
+     "integrity": 100,
+     "powder": 48,
+     "time": 59,
+     "accuracy": 90,
+     "stars": "111",
+     "flooded": 2,
+     "ammoLeft": {
+      "hot": 18,
+      "bomb": 2,
+      "heavy": 12
+     },
+     "seed": 2009
+    },
+    {
+     "id": "second-feint",
+     "passive": false,
+     "state": "win",
+     "sunk": "3/3",
+     "routed": 0,
+     "integrity": 100,
+     "powder": 44,
+     "time": 50,
+     "accuracy": 89,
+     "stars": "111",
+     "flooded": 0,
+     "ammoLeft": {
+      "hot": 18,
+      "bomb": 3,
+      "heavy": 12
+     },
+     "seed": 3009
+    }
+   ],
+   "wins": 4
+  },
+  {
+   "id": "fog-krasny-yar",
+   "n": 10,
+   "results": [
+    {
+     "id": "fog-krasny-yar",
+     "passive": false,
+     "state": "win",
+     "sunk": "3/3",
+     "routed": 0,
+     "integrity": 100,
+     "powder": 51,
+     "time": 65,
+     "accuracy": 100,
+     "stars": "111",
+     "flooded": 1,
+     "ammoLeft": {
+      "bomb": 1,
+      "heavy": 12,
+      "hot": 12
+     },
+     "seed": 10
+    },
+    {
+     "id": "fog-krasny-yar",
+     "passive": false,
+     "state": "win",
+     "sunk": "3/3",
+     "routed": 0,
+     "integrity": 100,
+     "powder": 51,
+     "time": 66,
+     "accuracy": 100,
+     "stars": "111",
+     "flooded": 0,
+     "ammoLeft": {
+      "bomb": 1,
+      "heavy": 12,
+      "hot": 12
+     },
+     "seed": 1010
+    },
+    {
+     "id": "fog-krasny-yar",
+     "passive": false,
+     "state": "win",
+     "sunk": "3/3",
+     "routed": 0,
+     "integrity": 100,
+     "powder": 58,
+     "time": 68,
+     "accuracy": 92,
+     "stars": "111",
+     "flooded": 0,
+     "ammoLeft": {
+      "bomb": 0,
+      "heavy": 12,
+      "hot": 12
+     },
+     "seed": 2010
+    },
+    {
+     "id": "fog-krasny-yar",
+     "passive": false,
+     "state": "win",
+     "sunk": "3/3",
+     "routed": 0,
+     "integrity": 100,
+     "powder": 51,
+     "time": 66,
+     "accuracy": 100,
+     "stars": "111",
+     "flooded": 0,
+     "ammoLeft": {
+      "bomb": 1,
+      "heavy": 12,
+      "hot": 12
+     },
+     "seed": 3010
+    }
+   ],
+   "wins": 4
+  },
+  {
+   "id": "battery-7",
+   "n": 11,
+   "results": [
+    {
+     "id": "battery-7",
+     "passive": false,
+     "state": "win",
+     "sunk": "3/3",
+     "routed": 0,
+     "integrity": 100,
+     "powder": 54,
+     "time": 71,
+     "accuracy": 100,
+     "stars": "111",
+     "flooded": 1,
+     "ammoLeft": {
+      "bomb": 1,
+      "heavy": 12,
+      "hot": 12
+     },
+     "seed": 11
+    },
+    {
+     "id": "battery-7",
+     "passive": false,
+     "state": "win",
+     "sunk": "3/3",
+     "routed": 0,
+     "integrity": 97,
+     "powder": 67,
+     "time": 84,
+     "accuracy": 93,
+     "stars": "111",
+     "flooded": 1,
+     "ammoLeft": {
+      "bomb": 0,
+      "heavy": 12,
+      "hot": 9
+     },
+     "seed": 1011
+    },
+    {
+     "id": "battery-7",
+     "passive": false,
+     "state": "win",
+     "sunk": "2/3",
+     "routed": 1,
+     "integrity": 94,
+     "powder": 58,
+     "time": 80,
+     "accuracy": 86,
+     "stars": "111",
+     "flooded": 1,
+     "ammoLeft": {
+      "bomb": 0,
+      "heavy": 12,
+      "hot": 10
+     },
+     "seed": 2011
+    },
+    {
+     "id": "battery-7",
+     "passive": false,
+     "state": "win",
+     "sunk": "3/3",
+     "routed": 0,
+     "integrity": 98,
+     "powder": 75,
+     "time": 101,
+     "accuracy": 84,
+     "stars": "111",
+     "flooded": 0,
+     "ammoLeft": {
+      "bomb": 0,
+      "heavy": 12,
+      "hot": 5
+     },
+     "seed": 3011
+    }
+   ],
+   "wins": 4
+  },
+  {
+   "id": "deadly-battery",
+   "n": 12,
+   "results": [
+    {
+     "id": "deadly-battery",
+     "passive": false,
+     "state": "win",
+     "sunk": "4/6",
+     "routed": 2,
+     "integrity": 54,
+     "powder": 118,
+     "time": 176,
+     "accuracy": 81,
+     "stars": "101",
+     "flooded": 1,
+     "ammoLeft": {
+      "hot": 0,
+      "bomb": 0,
+      "heavy": 8
+     },
+     "seed": 12
+    },
+    {
+     "id": "deadly-battery",
+     "passive": false,
+     "state": "win",
+     "sunk": "4/6",
+     "routed": 2,
+     "integrity": 75,
+     "powder": 130,
+     "time": 149,
+     "accuracy": 90,
+     "stars": "101",
+     "flooded": 0,
+     "ammoLeft": {
+      "hot": 0,
+      "bomb": 0,
+      "heavy": 8
+     },
+     "seed": 1012
+    },
+    {
+     "id": "deadly-battery",
+     "passive": false,
+     "state": "win",
+     "sunk": "5/6",
+     "routed": 1,
+     "integrity": 75,
+     "powder": 120,
+     "time": 142,
+     "accuracy": 86,
+     "stars": "101",
+     "flooded": 1,
+     "ammoLeft": {
+      "hot": 0,
+      "bomb": 0,
+      "heavy": 10
+     },
+     "seed": 2012
+    },
+    {
+     "id": "deadly-battery",
+     "passive": false,
+     "state": "win",
+     "sunk": "4/6",
+     "routed": 2,
+     "integrity": 79,
+     "powder": 119,
+     "time": 136,
+     "accuracy": 90,
+     "stars": "111",
+     "flooded": 0,
+     "ammoLeft": {
+      "hot": 0,
+      "bomb": 0,
+      "heavy": 10
+     },
+     "seed": 3012
+    }
+   ],
+   "wins": 4
+  }
+ ]
+}

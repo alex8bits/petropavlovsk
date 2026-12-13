@@ -1,0 +1,908 @@
+[
+  {
+    "config": {
+      "powderStore": {
+        "start": 60
+      },
+      "fortGuns": {
+        "count": 0
+      }
+    },
+    "id": "training",
+    "n": 1,
+    "chapter": 1,
+    "battery": "signal",
+    "title": "Учебная стрельба",
+    "date": "Июль 1854 года",
+    "history": "Весть о войне с Англией и Францией дошла до Петропавловска летом 1854 года. Губернатор Камчатки генерал-майор Василий Степанович Завойко приказал строить батареи и учить прислугу стрелять.",
+    "briefing": "На воде расставлены учебные щиты — ближние и дальние. Подберите угол и заряд для каждого: чем дальше щит, тем больше пороха нужно. Ядро ложится с разбросом — пристреливайтесь.",
+    "fleet": [
+      {
+        "t": 0,
+        "type": "target",
+        "stopX": 21
+      },
+      {
+        "t": 4,
+        "type": "target",
+        "stopX": 25
+      },
+      {
+        "t": 8,
+        "type": "target",
+        "stopX": 29
+      },
+      {
+        "t": 12,
+        "type": "target",
+        "stopX": 34
+      },
+      {
+        "t": 16,
+        "type": "target",
+        "stopX": 39
+      }
+    ],
+    "tutorial": [
+      {
+        "focus": "cannon",
+        "text": "Это ваша пушка. Стрелки ↑ ↓ или колесо мыши поднимают и опускают ствол; пунктир показывает начало полёта ядра.",
+        "done": {
+          "$fn": "level/training/tutorial/0/done",
+          "src": "(g, s) => Math.abs(g.cannon.angle - s.angle) >= 5"
+        }
+      },
+      {
+        "focus": "powder",
+        "text": "Порох — сила выстрела: стрелки ← → или кнопки 1–5. Чем дальше щит, тем больше мешков нужно.",
+        "done": {
+          "$fn": "level/training/tutorial/1/done",
+          "src": "(g, s) => g.cannon.powder !== s.powder"
+        }
+      },
+      {
+        "focus": "fire",
+        "text": "Пробел или кнопка «Огонь!» — выстрел. Цельтесь в ближний щит.",
+        "done": {
+          "$fn": "level/training/tutorial/2/done",
+          "src": "(g, s) => g.shots > s.shots"
+        }
+      },
+      {
+        "text": "Пунктир — только половина пути, и ядро ложится с разбросом. Смотрите, куда упало, и поправляйте угол или заряд.",
+        "done": {
+          "$fn": "level/training/tutorial/3/done",
+          "src": "(g, s) => g.hits > s.hits || g.shots >= s.shots + 3"
+        },
+        "after": 20
+      },
+      {
+        "focus": "store",
+        "text": {
+          "$fn": "level/training/tutorial/4/text",
+          "src": "() => `Каждый мешок заряда берётся со склада, подвоз — мешок за ${fmtNum(CFG.powderStore.resupplyEvery)} с ` +\r\n      '(полоска справа от счётчика). Не хватает пороха на заряд — пушка молчит.'"
+        },
+        "after": 9
+      },
+      {
+        "text": {
+          "$fn": "level/training/tutorial/5/text",
+          "src": "g => `Третья звезда — за экономию: не больше ${g.level.stars.powder} мешков на весь бой. Ближним щитам хватает малого заряда.`"
+        },
+        "after": 9
+      },
+      {
+        "focus": "status",
+        "when": {
+          "$fn": "level/training/tutorial/6/when",
+          "src": "g => g.sunk > 0"
+        },
+        "text": "Щит потоплен! Справа — сколько уже на дне. Потопите все щиты.",
+        "after": 6
+      }
+    ],
+    "win": {
+      "type": "sinkAll"
+    },
+    "stars": {
+      "fortress": 0.75,
+      "powder": 50
+    }
+  },
+  {
+    "config": {
+      "powderStore": {
+        "start": 60
+      },
+      "fortGuns": {
+        "count": 0
+      }
+    },
+    "id": "steamer",
+    "n": 2,
+    "chapter": 1,
+    "battery": "signal",
+    "title": "Пароход у входа",
+    "date": "17 (29) августа 1854 года",
+    "history": "В полдень сигнальщики увидели эскадру из шести судов. Трёхмачтовый военный пароход подошёл к Сигнальному мысу и ко входу в гавань, промерил глубины и полным ходом ушёл к своим.",
+    "briefing": "Пароход идёт быстро и отвечает огнём. Берите упреждение: пока ядро летит, цель уходит вперёд. Разбитое колесо отнимает у него треть хода, сбитые мачты — ещё до трети. Долго он не задержится — потопите или разбейте его, пока не ушёл: разбитый уходит побеждённым.",
+    "fleet": [
+      {
+        "t": 1,
+        "type": "steamer",
+        "stopX": 28,
+        "name": "Virago",
+        "battleFlag": "usa",
+        "speedMul": 1.45,
+        "hpMul": 1.4,
+        "leaveAt": 75
+      }
+    ],
+    "tutorial": [
+      {
+        "when": {
+          "$fn": "level/steamer/tutorial/0/when",
+          "src": "shipInView(g) { return g.ships.some(s => s.alive && !s.ally && s.hull.getPosition().x < CFG.world.width - 2); }"
+        },
+        "text": "Пароход идёт быстро. Цельтесь впереди него: пока ядро летит, он уходит дальше.",
+        "after": 8
+      },
+      {
+        "focus": "status",
+        "text": "Справа — через сколько он уйдёт. Не успеете потопить или разбить — бой проигран.",
+        "after": 7
+      },
+      {
+        "text": "Гребное колесо у борта и мачты — слабые места: разбитое колесо отнимает у парохода треть хода, сбитые мачты — ещё до трети.",
+        "after": 9
+      },
+      {
+        "focus": "cannonHp",
+        "when": {
+          "$fn": "level/steamer/tutorial/3/when",
+          "src": "g => g.cannon.repair > 0"
+        },
+        "text": {
+          "$fn": "level/steamer/tutorial/3/text",
+          "src": "() => `Пушку разбило: расчёт чинит её ${fmtNum(CFG.playerCannon.repairTime)} с. Пушки врага тоже чинят — попадание по ним даёт передышку.`"
+        },
+        "done": {
+          "$fn": "level/steamer/tutorial/3/done",
+          "src": "g => g.cannon.repair <= 0"
+        }
+      }
+    ],
+    "win": {
+      "type": "sinkAll"
+    },
+    "stars": {
+      "fortress": 0.75,
+      "powder": 55
+    }
+  },
+  {
+    "config": {
+      "powderStore": {
+        "start": 80
+      }
+    },
+    "id": "squadron-enters",
+    "n": 3,
+    "chapter": 2,
+    "battery": "koshka",
+    "title": "Эскадра входит в губу",
+    "date": "18 (30) августа 1854 года",
+    "history": "Англо-французская эскадра контр-адмиралов Прайса и Феврье-Депуанта вошла в Авачинскую губу, обменялась выстрелами с батареями и стала на якорь вне досягаемости русских пушек.",
+    "briefing": "Корабли входят один за другим. Кошечная батарея — главная: стена широкая, на ней две пушки поддержки. Они бьют сами по ближайшему кораблю, вы выбираете цель.",
+    "fleet": [
+      {
+        "t": 1,
+        "type": "steamer",
+        "stopX": 30,
+        "name": "Virago"
+      },
+      {
+        "t": 16,
+        "type": "sloop",
+        "stopX": 35,
+        "name": "Obligado",
+        "flag": "france"
+      },
+      {
+        "t": 32,
+        "type": "frigate",
+        "stopX": 27,
+        "name": "Pique"
+      },
+      {
+        "t": 50,
+        "type": "sloop",
+        "stopX": 38,
+        "name": "Eurydice",
+        "flag": "france",
+        "hpMul": 1.2
+      }
+    ],
+    "tutorial": [
+      {
+        "when": {
+          "$fn": "level/squadron-enters/tutorial/0/when",
+          "src": "shipInView(g) { return g.ships.some(s => s.alive && !s.ally && s.hull.getPosition().x < CFG.world.width - 2); }"
+        },
+        "text": "Кораблей несколько. Бейте ближнего: в него проще попасть, а дальний ещё не подошёл.",
+        "after": 8
+      },
+      {
+        "focus": "fortGuns",
+        "text": {
+          "$fn": "level/squadron-enters/tutorial/1/text",
+          "src": "g => g.fortGuns.length\r\n      ? 'Пушки поддержки на крепости стреляют сами — по ближнему кораблю в пределах дальности. Враг может их разбить.'\r\n      : 'Пушек поддержки у вас нет: их ставят в мастерской за казну, которую дают потопленные корабли.'"
+        },
+        "after": 9
+      },
+      {
+        "when": {
+          "$fn": "level/squadron-enters/tutorial/2/when",
+          "src": "g => g.ships.some(s => s.routed && s.alive)"
+        },
+        "text": "Разбитый корабль отходит и больше не стреляет. Дойдёт до края — он побеждён, добивать не обязательно.",
+        "after": 8
+      }
+    ],
+    "win": {
+      "type": "sinkAll"
+    },
+    "stars": {
+      "fortress": 0.75,
+      "powder": 145
+    }
+  },
+  {
+    "config": {
+      "powderStore": {
+        "start": 70
+      }
+    },
+    "id": "signal-holds",
+    "n": 4,
+    "chapter": 3,
+    "battery": "signal",
+    "title": "Сигнальная под огнём",
+    "date": "20 августа (1 сентября) 1854 года",
+    "history": "В первый штурм фрегаты President, Pique, Forte и пароход Virago обстреляли батареи № 1, 2 и 4. Сигнальную батарею лейтенанта Гаврилова подавили; к следующему штурму её орудия исправили.",
+    "briefing": "Против одной батареи — три фрегата и пароход. Топить всех не обязательно: держитесь, пока эскадра не отойдёт, и не дайте разрушить кладку.",
+    "fleet": [
+      {
+        "t": 1,
+        "type": "steamer",
+        "stopX": 31,
+        "name": "Virago"
+      },
+      {
+        "t": 6,
+        "type": "frigate",
+        "stopX": 28,
+        "name": "President",
+        "hpMul": 1.2
+      },
+      {
+        "t": 14,
+        "type": "frigate",
+        "stopX": 34,
+        "name": "Forte",
+        "flag": "france",
+        "hpMul": 1.2
+      },
+      {
+        "t": 24,
+        "type": "frigate",
+        "stopX": 38,
+        "name": "Pique"
+      }
+    ],
+    "tutorial": [
+      {
+        "focus": "status",
+        "when": {
+          "$fn": "level/signal-holds/tutorial/0/when",
+          "src": "shipInView(g) { return g.ships.some(s => s.alive && !s.ally && s.hull.getPosition().x < CFG.world.width - 2); }"
+        },
+        "text": "Бой на удержание: продержитесь до отхода эскадры — таймер справа. Топить всех не обязательно, берегите крепость.",
+        "after": 10
+      }
+    ],
+    "win": {
+      "type": "survive",
+      "time": 150
+    },
+    "stars": {
+      "fortress": 0.75,
+      "powder": 105
+    }
+  },
+  {
+    "config": {
+      "powderStore": {
+        "start": 55
+      },
+      "ammo": {
+        "heavy": 9
+      }
+    },
+    "id": "krasny-yar",
+    "n": 5,
+    "chapter": 3,
+    "battery": "cemetery",
+    "title": "Обрыв Красного Яра",
+    "date": "20 августа (1 сентября) 1854 года",
+    "history": "Кладбищенскую батарею мичмана Попова — три 24-фунтовые пушки — подавили в первый штурм. У неё высадились около 600 французов, но отошли к шлюпкам, не приняв штыкового боя.",
+    "briefing": "Батарея стоит высоко: ядро летит сверху вниз, и далеко бить можно малым зарядом. Пороха на складе мало. На батарею выдали девять тяжёлых ядер (Q): они бьют сильнее, но заряжаются дольше. Ещё тяжёлых можно купить в мастерской.",
+    "fleet": [
+      {
+        "t": 1,
+        "type": "steamer",
+        "stopX": 30,
+        "name": "Virago"
+      },
+      {
+        "t": 12,
+        "type": "frigate",
+        "stopX": 27,
+        "name": "President"
+      },
+      {
+        "t": 36,
+        "type": "frigate",
+        "stopX": 33,
+        "name": "Forte",
+        "flag": "france"
+      },
+      {
+        "t": 60,
+        "type": "frigate",
+        "stopX": 36,
+        "name": "Pique"
+      }
+    ],
+    "tutorial": [
+      {
+        "focus": "ball",
+        "when": {
+          "$fn": "level/krasny-yar/tutorial/0/when",
+          "src": "g => g.ballTypes().length > 1"
+        },
+        "text": "Q или кнопка ядра — сменить ядро. Тяжёлое бьёт сильнее и ложится точнее, но летит медленнее и заряжается дольше.",
+        "done": {
+          "$fn": "level/krasny-yar/tutorial/0/done",
+          "src": "(g, s) => g.cannon.ballType !== s.ballType"
+        },
+        "after": 15
+      },
+      {
+        "when": {
+          "$fn": "level/krasny-yar/tutorial/1/when",
+          "src": "shipInView(g) { return g.ships.some(s => s.alive && !s.ally && s.hull.getPosition().x < CFG.world.width - 2); }"
+        },
+        "text": "Батарея стоит высоко: ядро падает сверху, и далеко бьёт даже малый заряд — берегите порох.",
+        "after": 8
+      }
+    ],
+    "win": {
+      "type": "sinkAll"
+    },
+    "stars": {
+      "fortress": 0.75,
+      "powder": 100
+    }
+  },
+  {
+    "config": {
+      "powderStore": {
+        "start": 60
+      }
+    },
+    "id": "isthmus-feint",
+    "n": 6,
+    "chapter": 3,
+    "battery": "isthmus",
+    "title": "Отвлекающий огонь",
+    "date": "20 августа (1 сентября) 1854 года",
+    "history": "Пока главные силы били по батареям № 1, 2 и 4, французские корвет Eurydice и бриг Obligado обстреливали Перешеечную батарею, а через Никольскую сопку — «Аврору» и «Двину».",
+    "briefing": "Бруствер у батареи низкий, башни нет — кладка рушится быстрее. Французы держатся далеко и подходят вторым заходом. Не тратьте порох на дальние промахи.",
+    "fleet": [
+      {
+        "t": 1,
+        "type": "sloop",
+        "stopX": 34,
+        "name": "Eurydice",
+        "flag": "france",
+        "hpMul": 1.3
+      },
+      {
+        "t": 10,
+        "type": "sloop",
+        "stopX": 38,
+        "name": "Obligado",
+        "flag": "france"
+      }
+    ],
+    "win": {
+      "type": "sinkAll"
+    },
+    "stars": {
+      "fortress": 0.75,
+      "powder": 80
+    }
+  },
+  {
+    "config": {
+      "powderStore": {
+        "start": 90,
+        "resupply": false
+      },
+      "water": {
+        "waves": [
+          [
+            0.1,
+            11,
+            1.6
+          ],
+          [
+            0.07,
+            5.3,
+            -1.1
+          ],
+          [
+            0.03,
+            2.1,
+            2.3
+          ]
+        ]
+      }
+    },
+    "id": "aurora-defence",
+    "n": 7,
+    "chapter": 3,
+    "battery": "aurora",
+    "title": "Огонь через сопку",
+    "date": "20 августа (1 сентября) 1854 года",
+    "history": "Французские корвет и бриг — Eurydice и Obligado — вели навесной огонь через Никольскую сопку, рассчитывая попасть в «Аврору» и «Двину», стоявшие в ковше за косой Кошка.",
+    "briefing": "Сопка закрывает неприятеля — бить можно только навесом. Порох в погребе «Авроры» не пополнить. Ядра ложатся и на «Двину», но главное — не дать потопить «Аврору»: продержитесь минуту.",
+    "fleet": [
+      {
+        "t": 0,
+        "type": "sloop",
+        "x0": 46,
+        "stopX": 36,
+        "name": "Obligado",
+        "flag": "france"
+      },
+      {
+        "t": 4,
+        "type": "sloop",
+        "x0": 48,
+        "stopX": 32,
+        "name": "Eurydice",
+        "flag": "france",
+        "hpMul": 1.3
+      },
+      {
+        "t": 12,
+        "type": "steamer",
+        "stopX": 34,
+        "name": "Virago"
+      },
+      {
+        "t": 24,
+        "type": "frigate",
+        "stopX": 38,
+        "name": "Forte",
+        "flag": "france"
+      }
+    ],
+    "tutorial": [
+      {
+        "focus": "angle",
+        "when": {
+          "$fn": "level/aurora-defence/tutorial/0/when",
+          "src": "g => Tutorial.shipInView(g)"
+        },
+        "text": "Сопка закрывает неприятеля: низкое ядро уйдёт в склон. Поднимите ствол выше 45° и возьмите заряд посильнее.",
+        "done": {
+          "$fn": "level/aurora-defence/tutorial/0/done",
+          "src": "(g, since) => g.shots > since.shots"
+        },
+        "after": 14
+      },
+      {
+        "focus": "store",
+        "text": "Пороха не подвезут: в погребе только то, что есть. Не тратьте заряды на промахи.",
+        "done": {
+          "$fn": "level/aurora-defence/tutorial/1/done",
+          "src": "() => false"
+        },
+        "after": 8
+      }
+    ],
+    "win": {
+      "type": "survive",
+      "time": 60,
+      "message": "«Аврора» выстояла — эскадра отходит"
+    },
+    "stars": {
+      "fortress": 0.75,
+      "powder": 62,
+      "allies": true
+    }
+  },
+  {
+    "config": {
+      "powderStore": {
+        "start": 90
+      },
+      "ships": {
+        "frigate": {
+          "fireDelay": [
+            5.8,
+            8
+          ]
+        },
+        "sloop": {
+          "fireDelay": [
+            5.2,
+            7.4
+          ]
+        }
+      }
+    },
+    "id": "koshka-stands",
+    "n": 8,
+    "chapter": 3,
+    "battery": "koshka",
+    "title": "Кошечная стоит",
+    "date": "20 августа (1 сентября) 1854 года",
+    "history": "Батарея № 2 лейтенанта Дмитрия Максутова — десять 36-фунтовых пушек на косе — весь первый штурм держалась под огнём эскадры и не была разрушена.",
+    "briefing": "Против вас все шесть кораблей эскадры. Пороха больше обычного, но и целей много: выбивайте пушки ближних кораблей, пока они не разобрали кладку.",
+    "fleet": [
+      {
+        "t": 1,
+        "type": "steamer",
+        "stopX": 32,
+        "name": "Virago"
+      },
+      {
+        "t": 8,
+        "type": "frigate",
+        "stopX": 27,
+        "name": "President"
+      },
+      {
+        "t": 26,
+        "type": "sloop",
+        "stopX": 37,
+        "name": "Obligado",
+        "flag": "france"
+      },
+      {
+        "t": 46,
+        "type": "frigate",
+        "stopX": 30,
+        "name": "Forte",
+        "flag": "france"
+      },
+      {
+        "t": 68,
+        "type": "sloop",
+        "stopX": 35,
+        "name": "Eurydice",
+        "flag": "france"
+      },
+      {
+        "t": 88,
+        "type": "frigate",
+        "stopX": 33,
+        "name": "Pique"
+      }
+    ],
+    "win": {
+      "type": "sinkAll"
+    },
+    "stars": {
+      "fortress": 0.75,
+      "powder": 150
+    }
+  },
+  {
+    "config": {
+      "powderStore": {
+        "start": 70
+      },
+      "ammo": {
+        "hot": 6
+      }
+    },
+    "id": "second-feint",
+    "n": 9,
+    "chapter": 4,
+    "battery": "signal",
+    "title": "Ложная атака",
+    "date": "24 августа (5 сентября) 1854 года",
+    "history": "Во второй штурм Pique, Eurydice и Obligado снова атаковали батареи № 1 и 4, чтобы отвлечь защитников. Орудия этих батарей мастеровые порта к тому времени полностью исправили.",
+    "briefing": "Корабли держатся на большой дистанции. Дальний выстрел требует полного заряда — рассчитывайте порох. На батарее растопили печь: шесть калёных ядер (Q) поджигают корабль, и огонь ест его, пока команда не потушит. Чем меньше на корабле людей, тем хуже тушат: подожгите уже побитый корабль. Ещё калёных можно купить в мастерской.",
+    "fleet": [
+      {
+        "t": 1,
+        "type": "sloop",
+        "stopX": 37,
+        "name": "Obligado",
+        "flag": "france"
+      },
+      {
+        "t": 10,
+        "type": "frigate",
+        "stopX": 34,
+        "name": "Pique"
+      },
+      {
+        "t": 26,
+        "type": "sloop",
+        "stopX": 39,
+        "name": "Eurydice",
+        "flag": "france",
+        "hpMul": 1.3
+      }
+    ],
+    "tutorial": [
+      {
+        "focus": "ball",
+        "when": {
+          "$fn": "level/second-feint/tutorial/0/when",
+          "src": "g => g.ammoLeft('hot') > 0"
+        },
+        "text": "Калёное ядро (Q) поджигает корабль. Команда тушит огонь, но огонь губит людей: долгий пожар ей не погасить — корабль сгорит.",
+        "done": {
+          "$fn": "level/second-feint/tutorial/0/done",
+          "src": "g => g.cannon.ballType === 'hot'"
+        },
+        "after": 15
+      }
+    ],
+    "win": {
+      "type": "sinkAll"
+    },
+    "stars": {
+      "fortress": 0.75,
+      "powder": 105
+    }
+  },
+  {
+    "config": {
+      "powderStore": {
+        "start": 55
+      },
+      "weather": {
+        "fog": 0.8
+      },
+      "water": {
+        "waves": [
+          [
+            0.45,
+            11,
+            1.8
+          ],
+          [
+            0.2,
+            5.3,
+            -1.3
+          ],
+          [
+            0.08,
+            2.1,
+            2.5
+          ]
+        ]
+      }
+    },
+    "id": "fog-krasny-yar",
+    "n": 10,
+    "chapter": 4,
+    "battery": "cemetery",
+    "title": "Туман над губой",
+    "date": "24 августа (5 сентября) 1854 года",
+    "history": "Отвлекающий отряд обстреливал и Кладбищенскую батарею. Её исправленные пушки снова отвечали с обрыва Красного Яра.",
+    "briefing": "Над водой туман: дальние корабли видно плохо. Волна раскачивает их сильнее — ловите момент, когда корабль на гребне.",
+    "fleet": [
+      {
+        "t": 1,
+        "type": "sloop",
+        "stopX": 33,
+        "name": "Obligado",
+        "flag": "france"
+      },
+      {
+        "t": 14,
+        "type": "frigate",
+        "stopX": 30,
+        "name": "Pique"
+      },
+      {
+        "t": 34,
+        "type": "sloop",
+        "stopX": 36,
+        "name": "Eurydice",
+        "flag": "france",
+        "hpMul": 1.3
+      }
+    ],
+    "tutorial": [
+      {
+        "when": {
+          "$fn": "level/fog-krasny-yar/tutorial/0/when",
+          "src": "shipInView(g) { return g.ships.some(s => s.alive && !s.ally && s.hull.getPosition().x < CFG.world.width - 2); }"
+        },
+        "text": "Туман скрывает дальние корабли, а волна сильнее их раскачивает. Бейте тех, что подошли ближе.",
+        "after": 9
+      }
+    ],
+    "win": {
+      "type": "sinkAll"
+    },
+    "stars": {
+      "fortress": 0.75,
+      "powder": 105
+    }
+  },
+  {
+    "config": {
+      "powderStore": {
+        "start": 80
+      },
+      "ships": {
+        "frigate": {
+          "fireDelay": [
+            3.9,
+            5.3
+          ]
+        },
+        "sloop": {
+          "fireDelay": [
+            3.7,
+            5.1
+          ]
+        }
+      }
+    },
+    "id": "battery-7",
+    "n": 11,
+    "chapter": 4,
+    "battery": "nikolsk",
+    "title": "У Никольской сопки",
+    "date": "24 августа (5 сентября) 1854 года",
+    "history": "Главный удар второго штурма — President, Forte и Virago — пришёлся на батареи № 3 и 7. Батарею № 7 капитан-лейтенанта Коралова подавили, у неё высадились около 700 человек.",
+    "briefing": "Фрегаты стреляют чаще обычного. Не затягивайте бой: чем дольше корабли целы, тем меньше остаётся от батареи.",
+    "fleet": [
+      {
+        "t": 1,
+        "type": "steamer",
+        "stopX": 31,
+        "name": "Virago"
+      },
+      {
+        "t": 8,
+        "type": "frigate",
+        "stopX": 27,
+        "name": "President",
+        "hpMul": 1.2
+      },
+      {
+        "t": 32,
+        "type": "frigate",
+        "stopX": 34,
+        "name": "Forte",
+        "flag": "france",
+        "hpMul": 1.2
+      }
+    ],
+    "win": {
+      "type": "sinkAll"
+    },
+    "stars": {
+      "fortress": 0.75,
+      "powder": 115
+    }
+  },
+  {
+    "config": {
+      "powderStore": {
+        "start": 90
+      },
+      "ammo": {
+        "hot": 3
+      },
+      "ships": {
+        "flagship": {
+          "fireDelay": [
+            6,
+            8.4
+          ]
+        },
+        "frigate": {
+          "fireDelay": [
+            6,
+            8.4
+          ]
+        },
+        "sloop": {
+          "fireDelay": [
+            5.4,
+            7.8
+          ]
+        },
+        "steamer": {
+          "fireDelay": [
+            5.4,
+            7.8
+          ]
+        }
+      }
+    },
+    "id": "deadly-battery",
+    "n": 12,
+    "chapter": 4,
+    "battery": "isthmus",
+    "title": "«Смертельная» батарея",
+    "date": "24 августа (5 сентября) 1854 года",
+    "history": "Батарея № 3 лейтенанта Александра Максутова почти без бруствера стояла против President и Forte, к которым подошли Pique и Eurydice. За потери её прозвали «Смертельной»; Максутов был смертельно ранен. Высадку отбили, и через три дня эскадра ушла из губы.",
+    "briefing": "Последний бой. Флагман President — три пушки, прочный корпус и большая команда: пока люди целы, он быстро чинится и откачивает воду. Кладка низкая — берегите её, выбивайте пушки и топите корабли по одному. На батарею выдали три калёных ядра.",
+    "fleet": [
+      {
+        "t": 1,
+        "type": "steamer",
+        "stopX": 32,
+        "name": "Virago"
+      },
+      {
+        "t": 6,
+        "type": "flagship",
+        "stopX": 28,
+        "name": "President"
+      },
+      {
+        "t": 20,
+        "type": "frigate",
+        "stopX": 34,
+        "name": "Forte",
+        "flag": "france",
+        "hpMul": 1.2
+      },
+      {
+        "t": 40,
+        "type": "sloop",
+        "stopX": 37,
+        "name": "Obligado",
+        "flag": "france"
+      },
+      {
+        "t": 56,
+        "type": "frigate",
+        "stopX": 31,
+        "name": "Pique"
+      },
+      {
+        "t": 72,
+        "type": "sloop",
+        "stopX": 36,
+        "name": "Eurydice",
+        "flag": "france",
+        "hpMul": 1.3
+      }
+    ],
+    "win": {
+      "type": "sinkAll"
+    },
+    "stars": {
+      "fortress": 0.75,
+      "powder": 140
+    }
+  }
+]

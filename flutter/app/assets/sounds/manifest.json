@@ -1,0 +1,470 @@
+{
+  "version": 1,
+  "sampleRate": 44100,
+  "pan": 0.8,
+  "variation": {
+    "rate": 0.06,
+    "gain": 0.1
+  },
+  "edge": {
+    "cutoff": 7000,
+    "wet": 0.5
+  },
+  "events": {
+    "blast": {
+      "gain": {
+        "a": 0,
+        "b": 0.55
+      },
+      "wet": 0.65,
+      "gap": 0.05,
+      "variants": [
+        {
+          "dry": "blast_0.ogg",
+          "wet": "blast_0_wet.ogg",
+          "dur": 5.5
+        },
+        {
+          "dry": "blast_1.ogg",
+          "wet": "blast_1_wet.ogg",
+          "dur": 5.5
+        },
+        {
+          "dry": "blast_2.ogg",
+          "wet": "blast_2_wet.ogg",
+          "dur": 6.25
+        },
+        {
+          "dry": "blast_3.ogg",
+          "wet": "blast_3_wet.ogg",
+          "dur": 4
+        }
+      ]
+    },
+    "splash": {
+      "gain": {
+        "a": 0,
+        "b": 0.7
+      },
+      "wet": 0.3,
+      "gap": 0.07,
+      "variants": [
+        {
+          "dry": "splash_0.ogg",
+          "wet": "splash_0_wet.ogg",
+          "dur": 2.17
+        }
+      ]
+    },
+    "stone": {
+      "gain": {
+        "a": 0,
+        "b": 1
+      },
+      "wet": 0.3,
+      "gap": 0.06,
+      "variants": [
+        {
+          "dry": "stone_0.ogg",
+          "wet": "stone_0_wet.ogg",
+          "dur": 0.463
+        },
+        {
+          "dry": "stone_1.ogg",
+          "wet": "stone_1_wet.ogg",
+          "dur": 0.463
+        },
+        {
+          "dry": "stone_2.ogg",
+          "wet": "stone_2_wet.ogg",
+          "dur": 0.463
+        }
+      ]
+    },
+    "wood": {
+      "gain": {
+        "a": 0,
+        "b": 0.85
+      },
+      "wet": 0.3,
+      "gap": 0.08,
+      "variants": [
+        {
+          "dry": "wood_0.ogg",
+          "wet": "wood_0_wet.ogg",
+          "dur": 1.15
+        }
+      ]
+    },
+    "metal": {
+      "gain": {
+        "a": 0,
+        "b": 1
+      },
+      "wet": 0.35,
+      "gap": 0,
+      "variants": [
+        {
+          "dry": "metal_0.ogg",
+          "wet": "metal_0_wet.ogg",
+          "dur": 0.721
+        },
+        {
+          "dry": "metal_1.ogg",
+          "wet": "metal_1_wet.ogg",
+          "dur": 0.721
+        },
+        {
+          "dry": "metal_2.ogg",
+          "wet": "metal_2_wet.ogg",
+          "dur": 0.721
+        }
+      ]
+    },
+    "earth": {
+      "gain": {
+        "a": 0,
+        "b": 1
+      },
+      "wet": 0.25,
+      "gap": 0.06,
+      "variants": [
+        {
+          "dry": "earth_0.ogg",
+          "wet": "earth_0_wet.ogg",
+          "dur": 0.256
+        },
+        {
+          "dry": "earth_1.ogg",
+          "wet": "earth_1_wet.ogg",
+          "dur": 0.259
+        },
+        {
+          "dry": "earth_2.ogg",
+          "wet": "earth_2_wet.ogg",
+          "dur": 0.251
+        }
+      ]
+    },
+    "fortShot": {
+      "gain": {
+        "a": 0,
+        "b": 0.4
+      },
+      "wet": 0.55,
+      "gap": 0,
+      "variants": [
+        {
+          "dry": "fortShot_0.ogg",
+          "wet": "fortShot_0_wet.ogg",
+          "dur": 3.729
+        },
+        {
+          "dry": "fortShot_1.ogg",
+          "wet": "fortShot_1_wet.ogg",
+          "dur": 3.729
+        },
+        {
+          "dry": "fortShot_2.ogg",
+          "wet": "fortShot_2_wet.ogg",
+          "dur": 4.237
+        },
+        {
+          "dry": "fortShot_3.ogg",
+          "wet": "fortShot_3_wet.ogg",
+          "dur": 2.712
+        }
+      ]
+    },
+    "crash": {
+      "gain": {
+        "a": 0,
+        "b": 0.8
+      },
+      "wet": 0.35,
+      "gap": 0.15,
+      "variants": [
+        {
+          "dry": "crash_0.ogg",
+          "wet": "crash_0_wet.ogg",
+          "dur": 3.3
+        },
+        {
+          "dry": "crash_1.ogg",
+          "wet": "crash_1_wet.ogg",
+          "dur": 2.4
+        }
+      ]
+    },
+    "ignite": {
+      "gain": {
+        "a": 0,
+        "b": 1
+      },
+      "wet": 0.25,
+      "gap": 0,
+      "variants": [
+        {
+          "dry": "ignite_0.ogg",
+          "wet": "ignite_0_wet.ogg",
+          "dur": 0.957
+        },
+        {
+          "dry": "ignite_1.ogg",
+          "wet": "ignite_1_wet.ogg",
+          "dur": 1.002
+        },
+        {
+          "dry": "ignite_2.ogg",
+          "wet": "ignite_2_wet.ogg",
+          "dur": 0.963
+        }
+      ]
+    },
+    "sink": {
+      "gain": {
+        "a": 0,
+        "b": 1
+      },
+      "wet": 0.4,
+      "gap": 0,
+      "variants": [
+        {
+          "dry": "sink_0.ogg",
+          "wet": "sink_0_wet.ogg",
+          "dur": 2.25
+        },
+        {
+          "dry": "sink_1.ogg",
+          "wet": "sink_1_wet.ogg",
+          "dur": 2.386
+        },
+        {
+          "dry": "sink_2.ogg",
+          "wet": "sink_2_wet.ogg",
+          "dur": 2.309
+        }
+      ]
+    },
+    "empty": {
+      "gain": {
+        "a": 1,
+        "b": 0
+      },
+      "wet": 0,
+      "gap": 0.25,
+      "variants": [
+        {
+          "dry": "empty_0.ogg",
+          "wet": null,
+          "dur": 0.101
+        },
+        {
+          "dry": "empty_1.ogg",
+          "wet": null,
+          "dur": 0.101
+        },
+        {
+          "dry": "empty_2.ogg",
+          "wet": null,
+          "dur": 0.101
+        }
+      ]
+    },
+    "shot": {
+      "gain": {
+        "a": 0.5,
+        "b": 0.4
+      },
+      "wet": 0.55,
+      "gap": 0,
+      "variants": [
+        {
+          "dry": "shot_0.ogg",
+          "wet": "shot_0_wet.ogg",
+          "dur": 4.4
+        },
+        {
+          "dry": "shot_1.ogg",
+          "wet": "shot_1_wet.ogg",
+          "dur": 4.4
+        },
+        {
+          "dry": "shot_2.ogg",
+          "wet": "shot_2_wet.ogg",
+          "dur": 5
+        },
+        {
+          "dry": "shot_3.ogg",
+          "wet": "shot_3_wet.ogg",
+          "dur": 3.2
+        }
+      ]
+    },
+    "enemyShot": {
+      "gain": {
+        "a": 0,
+        "b": 0.45
+      },
+      "wet": 0.7,
+      "gap": 0,
+      "variants": [
+        {
+          "dry": "enemyShot_0.ogg",
+          "wet": "enemyShot_0_wet.ogg",
+          "dur": 4.783
+        },
+        {
+          "dry": "enemyShot_1.ogg",
+          "wet": "enemyShot_1_wet.ogg",
+          "dur": 4.783
+        },
+        {
+          "dry": "enemyShot_2.ogg",
+          "wet": "enemyShot_2_wet.ogg",
+          "dur": 5.435
+        },
+        {
+          "dry": "enemyShot_3.ogg",
+          "wet": "enemyShot_3_wet.ogg",
+          "dur": 3.478
+        }
+      ]
+    },
+    "repaired": {
+      "gain": {
+        "a": 1,
+        "b": 0
+      },
+      "wet": 0,
+      "gap": 0,
+      "variants": [
+        {
+          "dry": "repaired_0.ogg",
+          "wet": null,
+          "dur": 0.321
+        },
+        {
+          "dry": "repaired_1.ogg",
+          "wet": null,
+          "dur": 0.321
+        },
+        {
+          "dry": "repaired_2.ogg",
+          "wet": null,
+          "dur": 0.321
+        }
+      ]
+    },
+    "win": {
+      "gain": {
+        "a": 1,
+        "b": 0
+      },
+      "wet": 0.3,
+      "gap": 0,
+      "variants": [
+        {
+          "dry": "win_0.ogg",
+          "wet": "win_0_wet.ogg",
+          "dur": 1.416
+        },
+        {
+          "dry": "win_1.ogg",
+          "wet": "win_1_wet.ogg",
+          "dur": 1.416
+        },
+        {
+          "dry": "win_2.ogg",
+          "wet": "win_2_wet.ogg",
+          "dur": 1.416
+        }
+      ]
+    },
+    "lose": {
+      "gain": {
+        "a": 1,
+        "b": 0
+      },
+      "wet": 0.3,
+      "gap": 0,
+      "variants": [
+        {
+          "dry": "lose_0.ogg",
+          "wet": "lose_0_wet.ogg",
+          "dur": 1.988
+        },
+        {
+          "dry": "lose_1.ogg",
+          "wet": "lose_1_wet.ogg",
+          "dur": 1.988
+        },
+        {
+          "dry": "lose_2.ogg",
+          "wet": "lose_2_wet.ogg",
+          "dur": 1.988
+        }
+      ]
+    },
+    "hint": {
+      "gain": {
+        "a": 1,
+        "b": 0
+      },
+      "wet": 0,
+      "gap": 0,
+      "variants": [
+        {
+          "dry": "hint_0.ogg",
+          "wet": null,
+          "dur": 0.45
+        },
+        {
+          "dry": "hint_1.ogg",
+          "wet": null,
+          "dur": 0.45
+        },
+        {
+          "dry": "hint_2.ogg",
+          "wet": null,
+          "dur": 0.45
+        }
+      ]
+    },
+    "click": {
+      "gain": {
+        "a": 1,
+        "b": 0
+      },
+      "wet": 0,
+      "gap": 0,
+      "variants": [
+        {
+          "dry": "click_0.ogg",
+          "wet": null,
+          "dur": 0.07
+        },
+        {
+          "dry": "click_1.ogg",
+          "wet": null,
+          "dur": 0.07
+        },
+        {
+          "dry": "click_2.ogg",
+          "wet": null,
+          "dur": 0.07
+        }
+      ]
+    }
+  },
+  "ambient": {
+    "low": "ambient_low.ogg",
+    "hiss": "ambient_hiss.ogg",
+    "lowGain": 0.11,
+    "hissGain": 0.035,
+    "maxLevel": 1.6,
+    "smooth": 0.3,
+    "pauseFactor": 0.6,
+    "waveNorm": 0.4
+  }
+}

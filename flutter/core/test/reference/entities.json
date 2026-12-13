@@ -1,0 +1,1373 @@
+{
+ "levels": [
+  {
+   "id": "training",
+   "n": 1,
+   "scene": "shore",
+   "groundPoints": [
+    {
+     "x": -3,
+     "y": 6.5
+    },
+    {
+     "x": 10.5,
+     "y": 6.5
+    },
+    {
+     "x": 12.6,
+     "y": -5
+    },
+    {
+     "x": 90,
+     "y": -5
+    }
+   ],
+   "fortress": {
+    "bricks": 68,
+    "jointsWithUserData": 168,
+    "totalMass": 195.19999999999982,
+    "home": [
+     {
+      "x": 1,
+      "y": 6.7
+     },
+     {
+      "x": 1.7999999999999998,
+      "y": 6.7
+     },
+     {
+      "x": 2.6,
+      "y": 6.7
+     }
+    ]
+   },
+   "fortGunSpots": [],
+   "fortGuns": [],
+   "rampart": null,
+   "cannon": {
+    "pivot": {
+     "x": 8.4,
+     "y": 7.35
+    },
+    "angle": 25,
+    "powder": 2,
+    "host": false
+   },
+   "allies": []
+  },
+  {
+   "id": "steamer",
+   "n": 2,
+   "scene": "shore",
+   "groundPoints": [
+    {
+     "x": -3,
+     "y": 6.5
+    },
+    {
+     "x": 10.5,
+     "y": 6.5
+    },
+    {
+     "x": 12.6,
+     "y": -5
+    },
+    {
+     "x": 90,
+     "y": -5
+    }
+   ],
+   "fortress": {
+    "bricks": 68,
+    "jointsWithUserData": 168,
+    "totalMass": 195.19999999999982,
+    "home": [
+     {
+      "x": 1,
+      "y": 6.7
+     },
+     {
+      "x": 1.7999999999999998,
+      "y": 6.7
+     },
+     {
+      "x": 2.6,
+      "y": 6.7
+     }
+    ]
+   },
+   "fortGunSpots": [],
+   "fortGuns": [],
+   "rampart": null,
+   "cannon": {
+    "pivot": {
+     "x": 8.4,
+     "y": 7.35
+    },
+    "angle": 25,
+    "powder": 2,
+    "host": false
+   },
+   "allies": []
+  },
+  {
+   "id": "squadron-enters",
+   "n": 3,
+   "scene": "shore",
+   "groundPoints": [
+    {
+     "x": -3,
+     "y": 3.5
+    },
+    {
+     "x": 11,
+     "y": 3.5
+    },
+    {
+     "x": 16.5,
+     "y": -5
+    },
+    {
+     "x": 90,
+     "y": -5
+    }
+   ],
+   "fortress": {
+    "bricks": 96,
+    "jointsWithUserData": 240,
+    "totalMass": 281.5999999999997,
+    "home": [
+     {
+      "x": 1,
+      "y": 3.7
+     },
+     {
+      "x": 1.7999999999999998,
+      "y": 3.7
+     },
+     {
+      "x": 2.6,
+      "y": 3.7
+     }
+    ]
+   },
+   "fortGunSpots": [],
+   "fortGuns": [],
+   "rampart": null,
+   "cannon": {
+    "pivot": {
+     "x": 8.4,
+     "y": 4.35
+    },
+    "angle": 25,
+    "powder": 2,
+    "host": false
+   },
+   "allies": []
+  },
+  {
+   "id": "signal-holds",
+   "n": 4,
+   "scene": "shore",
+   "groundPoints": [
+    {
+     "x": -3,
+     "y": 6.5
+    },
+    {
+     "x": 10.5,
+     "y": 6.5
+    },
+    {
+     "x": 12.6,
+     "y": -5
+    },
+    {
+     "x": 90,
+     "y": -5
+    }
+   ],
+   "fortress": {
+    "bricks": 68,
+    "jointsWithUserData": 168,
+    "totalMass": 195.19999999999982,
+    "home": [
+     {
+      "x": 1,
+      "y": 6.7
+     },
+     {
+      "x": 1.7999999999999998,
+      "y": 6.7
+     },
+     {
+      "x": 2.6,
+      "y": 6.7
+     }
+    ]
+   },
+   "fortGunSpots": [],
+   "fortGuns": [],
+   "rampart": null,
+   "cannon": {
+    "pivot": {
+     "x": 8.4,
+     "y": 7.35
+    },
+    "angle": 25,
+    "powder": 2,
+    "host": false
+   },
+   "allies": []
+  },
+  {
+   "id": "krasny-yar",
+   "n": 5,
+   "scene": "shore",
+   "groundPoints": [
+    {
+     "x": -3,
+     "y": 8
+    },
+    {
+     "x": 10.5,
+     "y": 8
+    },
+    {
+     "x": 12,
+     "y": -5
+    },
+    {
+     "x": 90,
+     "y": -5
+    }
+   ],
+   "fortress": {
+    "bricks": 66,
+    "jointsWithUserData": 163,
+    "totalMass": 188.79999999999984,
+    "home": [
+     {
+      "x": 1,
+      "y": 8.2
+     },
+     {
+      "x": 1.7999999999999998,
+      "y": 8.2
+     },
+     {
+      "x": 2.6,
+      "y": 8.2
+     }
+    ]
+   },
+   "fortGunSpots": [],
+   "fortGuns": [],
+   "rampart": null,
+   "cannon": {
+    "pivot": {
+     "x": 8.4,
+     "y": 8.85
+    },
+    "angle": 25,
+    "powder": 2,
+    "host": false
+   },
+   "allies": []
+  },
+  {
+   "id": "isthmus-feint",
+   "n": 6,
+   "scene": "shore",
+   "groundPoints": [
+    {
+     "x": -3,
+     "y": 4.6
+    },
+    {
+     "x": 10.5,
+     "y": 4.6
+    },
+    {
+     "x": 14,
+     "y": -5
+    },
+    {
+     "x": 90,
+     "y": -5
+    }
+   ],
+   "fortress": {
+    "bricks": 48,
+    "jointsWithUserData": 122,
+    "totalMass": 144,
+    "home": [
+     {
+      "x": 1,
+      "y": 4.8
+     },
+     {
+      "x": 1.7999999999999998,
+      "y": 4.8
+     },
+     {
+      "x": 2.6,
+      "y": 4.8
+     }
+    ]
+   },
+   "fortGunSpots": [],
+   "fortGuns": [],
+   "rampart": null,
+   "cannon": {
+    "pivot": {
+     "x": 8.4,
+     "y": 5.449999999999999
+    },
+    "angle": 25,
+    "powder": 2,
+    "host": false
+   },
+   "allies": []
+  },
+  {
+   "id": "aurora-defence",
+   "n": 7,
+   "scene": "harbour",
+   "groundPoints": [
+    {
+     "x": -3,
+     "y": 3.5
+    },
+    {
+     "x": -1,
+     "y": -5
+    },
+    {
+     "x": 13,
+     "y": -5
+    },
+    {
+     "x": 16,
+     "y": 3
+    },
+    {
+     "x": 18.5,
+     "y": 7
+    },
+    {
+     "x": 20.5,
+     "y": 8.5
+    },
+    {
+     "x": 22.5,
+     "y": 7.5
+    },
+    {
+     "x": 25,
+     "y": 3
+    },
+    {
+     "x": 28,
+     "y": -5
+    },
+    {
+     "x": 90,
+     "y": -5
+    }
+   ],
+   "fortress": {
+    "bricks": 0,
+    "jointsWithUserData": 23,
+    "totalMass": 0,
+    "home": []
+   },
+   "fortGunSpots": [],
+   "fortGuns": [],
+   "rampart": null,
+   "cannon": {
+    "pivot": {
+     "x": 9.995,
+     "y": 4.265000000000001
+    },
+    "angle": 35,
+    "powder": 4,
+    "host": true
+   },
+   "allies": [
+    {
+     "type": "aurora",
+     "facing": 1,
+     "mass": 3.7746635294117654,
+     "localCenter": {
+      "x": 0.2832570351420492,
+      "y": 0.43888683182981014
+     },
+     "inertia": 10.116347152877731,
+     "pointCount": 60,
+     "cellH": 0.306,
+     "holdArea": 7.0541470588235295,
+     "hold": [
+      {
+       "x": -2.255294117647059,
+       "y": -0.585
+      },
+      {
+       "x": 2.255294117647059,
+       "y": -0.585
+      },
+      {
+       "x": 2.9699999999999998,
+       "y": 0.765
+      },
+      {
+       "x": -2.9699999999999998,
+       "y": 0.765
+      }
+     ],
+     "halfWidthTop": 3.15,
+     "hh": 0.765,
+     "bricks": {
+      "total": 12,
+      "mass": 2.9930796,
+      "joints": 12,
+      "byTag": {
+       "mast": {
+        "count": 9,
+        "mass": 2.2154796
+       },
+       "decor": {
+        "count": 3,
+        "mass": 0.7776000000000002
+       }
+      }
+     },
+     "masts": [
+      {
+       "h": 4.6,
+       "sections": 3
+      },
+      {
+       "h": 5.2,
+       "sections": 3
+      },
+      {
+       "h": 4,
+       "sections": 3
+      }
+     ],
+     "flagMast": 1,
+     "cannons": [],
+     "wheel": null,
+     "menMax": 60,
+     "maxHp": 1000
+    },
+    {
+     "type": "dvina",
+     "facing": 1,
+     "mass": 6.450969599999999,
+     "localCenter": {
+      "x": -0.018803317261330763,
+      "y": -0.3366
+     },
+     "inertia": 17.497869665275537,
+     "pointCount": 60,
+     "cellH": 0.2448,
+     "holdArea": 4.5146541176470585,
+     "hold": [
+      {
+       "x": -1.8042352941176472,
+       "y": -0.46799999999999997
+      },
+      {
+       "x": 1.8042352941176472,
+       "y": -0.46799999999999997
+      },
+      {
+       "x": 2.376,
+       "y": 0.612
+      },
+      {
+       "x": -2.376,
+       "y": 0.612
+      }
+     ],
+     "halfWidthTop": 2.52,
+     "hh": 0.612,
+     "bricks": {
+      "total": 11,
+      "mass": 1.346056704,
+      "joints": 11,
+      "byTag": {
+       "mast": {
+        "count": 9,
+        "mass": 1.1096663039999999
+       },
+       "decor": {
+        "count": 2,
+        "mass": 0.23639039999999995
+       }
+      }
+     },
+     "masts": [
+      {
+       "h": 3.6,
+       "sections": 3
+      },
+      {
+       "h": 4,
+       "sections": 3
+      },
+      {
+       "h": 3.2,
+       "sections": 3
+      }
+     ],
+     "flagMast": 1,
+     "cannons": [],
+     "wheel": null,
+     "menMax": 30,
+     "maxHp": 780
+    }
+   ]
+  },
+  {
+   "id": "koshka-stands",
+   "n": 8,
+   "scene": "shore",
+   "groundPoints": [
+    {
+     "x": -3,
+     "y": 3.5
+    },
+    {
+     "x": 11,
+     "y": 3.5
+    },
+    {
+     "x": 16.5,
+     "y": -5
+    },
+    {
+     "x": 90,
+     "y": -5
+    }
+   ],
+   "fortress": {
+    "bricks": 96,
+    "jointsWithUserData": 240,
+    "totalMass": 281.5999999999997,
+    "home": [
+     {
+      "x": 1,
+      "y": 3.7
+     },
+     {
+      "x": 1.7999999999999998,
+      "y": 3.7
+     },
+     {
+      "x": 2.6,
+      "y": 3.7
+     }
+    ]
+   },
+   "fortGunSpots": [],
+   "fortGuns": [],
+   "rampart": null,
+   "cannon": {
+    "pivot": {
+     "x": 8.4,
+     "y": 4.35
+    },
+    "angle": 25,
+    "powder": 2,
+    "host": false
+   },
+   "allies": []
+  },
+  {
+   "id": "second-feint",
+   "n": 9,
+   "scene": "shore",
+   "groundPoints": [
+    {
+     "x": -3,
+     "y": 6.5
+    },
+    {
+     "x": 10.5,
+     "y": 6.5
+    },
+    {
+     "x": 12.6,
+     "y": -5
+    },
+    {
+     "x": 90,
+     "y": -5
+    }
+   ],
+   "fortress": {
+    "bricks": 68,
+    "jointsWithUserData": 168,
+    "totalMass": 195.19999999999982,
+    "home": [
+     {
+      "x": 1,
+      "y": 6.7
+     },
+     {
+      "x": 1.7999999999999998,
+      "y": 6.7
+     },
+     {
+      "x": 2.6,
+      "y": 6.7
+     }
+    ]
+   },
+   "fortGunSpots": [],
+   "fortGuns": [],
+   "rampart": null,
+   "cannon": {
+    "pivot": {
+     "x": 8.4,
+     "y": 7.35
+    },
+    "angle": 25,
+    "powder": 2,
+    "host": false
+   },
+   "allies": []
+  },
+  {
+   "id": "fog-krasny-yar",
+   "n": 10,
+   "scene": "shore",
+   "groundPoints": [
+    {
+     "x": -3,
+     "y": 8
+    },
+    {
+     "x": 10.5,
+     "y": 8
+    },
+    {
+     "x": 12,
+     "y": -5
+    },
+    {
+     "x": 90,
+     "y": -5
+    }
+   ],
+   "fortress": {
+    "bricks": 66,
+    "jointsWithUserData": 163,
+    "totalMass": 188.79999999999984,
+    "home": [
+     {
+      "x": 1,
+      "y": 8.2
+     },
+     {
+      "x": 1.7999999999999998,
+      "y": 8.2
+     },
+     {
+      "x": 2.6,
+      "y": 8.2
+     }
+    ]
+   },
+   "fortGunSpots": [],
+   "fortGuns": [],
+   "rampart": null,
+   "cannon": {
+    "pivot": {
+     "x": 8.4,
+     "y": 8.85
+    },
+    "angle": 25,
+    "powder": 2,
+    "host": false
+   },
+   "allies": []
+  },
+  {
+   "id": "battery-7",
+   "n": 11,
+   "scene": "shore",
+   "groundPoints": [
+    {
+     "x": -3,
+     "y": 5
+    },
+    {
+     "x": 10.5,
+     "y": 5
+    },
+    {
+     "x": 13.5,
+     "y": -5
+    },
+    {
+     "x": 90,
+     "y": -5
+    }
+   ],
+   "fortress": {
+    "bricks": 64,
+    "jointsWithUserData": 156,
+    "totalMass": 188.79999999999984,
+    "home": [
+     {
+      "x": 1,
+      "y": 5.2
+     },
+     {
+      "x": 1.7999999999999998,
+      "y": 5.2
+     },
+     {
+      "x": 2.6,
+      "y": 5.2
+     }
+    ]
+   },
+   "fortGunSpots": [],
+   "fortGuns": [],
+   "rampart": null,
+   "cannon": {
+    "pivot": {
+     "x": 8.4,
+     "y": 5.85
+    },
+    "angle": 25,
+    "powder": 2,
+    "host": false
+   },
+   "allies": []
+  },
+  {
+   "id": "deadly-battery",
+   "n": 12,
+   "scene": "shore",
+   "groundPoints": [
+    {
+     "x": -3,
+     "y": 4.6
+    },
+    {
+     "x": 10.5,
+     "y": 4.6
+    },
+    {
+     "x": 14,
+     "y": -5
+    },
+    {
+     "x": 90,
+     "y": -5
+    }
+   ],
+   "fortress": {
+    "bricks": 48,
+    "jointsWithUserData": 122,
+    "totalMass": 144,
+    "home": [
+     {
+      "x": 1,
+      "y": 4.8
+     },
+     {
+      "x": 1.7999999999999998,
+      "y": 4.8
+     },
+     {
+      "x": 2.6,
+      "y": 4.8
+     }
+    ]
+   },
+   "fortGunSpots": [],
+   "fortGuns": [],
+   "rampart": null,
+   "cannon": {
+    "pivot": {
+     "x": 8.4,
+     "y": 5.449999999999999
+    },
+    "angle": 25,
+    "powder": 2,
+    "host": false
+   },
+   "allies": []
+  }
+ ],
+ "ships": {
+  "sloop": {
+   "type": "sloop",
+   "facing": -1,
+   "mass": 6.09756,
+   "localCenter": {
+    "x": 0.09103622629379628,
+    "y": -0.32725
+   },
+   "inertia": 14.184340013740746,
+   "pointCount": 60,
+   "cellH": 0.238,
+   "holdArea": 4.267323529411764,
+   "hold": [
+    {
+     "x": -1.7541176470588236,
+     "y": -0.45499999999999996
+    },
+    {
+     "x": 1.7541176470588236,
+     "y": -0.45499999999999996
+    },
+    {
+     "x": 2.3099999999999996,
+     "y": 0.595
+    },
+    {
+     "x": -2.3099999999999996,
+     "y": 0.595
+    }
+   ],
+   "halfWidthTop": 2.4499999999999997,
+   "hh": 0.595,
+   "bricks": {
+    "total": 9,
+    "mass": 0.9867423999999998,
+    "joints": 9,
+    "byTag": {
+     "mast": {
+      "count": 6,
+      "mass": 0.6604024
+     },
+     "decor": {
+      "count": 2,
+      "mass": 0.22343999999999997
+     },
+     "bulwark": {
+      "count": 1,
+      "mass": 0.10289999999999998
+     }
+    }
+   },
+   "masts": [
+    {
+     "h": 3.6,
+     "sections": 3
+    },
+    {
+     "h": 3.2,
+     "sections": 3
+    }
+   ],
+   "flagMast": 0,
+   "cannons": [
+    {
+     "local": {
+      "x": -1.54,
+      "y": 0.819
+     },
+     "barrelRel": 2.741592653589793
+    }
+   ],
+   "wheel": null,
+   "menMax": 40,
+   "maxHp": 700
+  },
+  "frigate": {
+   "type": "frigate",
+   "facing": -1,
+   "mass": 10.079640000000001,
+   "localCenter": {
+    "x": -0.03832796528447423,
+    "y": -0.42075000000000007
+   },
+   "inertia": 32.50199919875274,
+   "pointCount": 60,
+   "cellH": 0.306,
+   "holdArea": 7.0541470588235295,
+   "hold": [
+    {
+     "x": -2.255294117647059,
+     "y": -0.585
+    },
+    {
+     "x": 2.255294117647059,
+     "y": -0.585
+    },
+    {
+     "x": 2.9699999999999998,
+     "y": 0.765
+    },
+    {
+     "x": -2.9699999999999998,
+     "y": 0.765
+    }
+   ],
+   "halfWidthTop": 3.15,
+   "hh": 0.765,
+   "bricks": {
+    "total": 13,
+    "mass": 3.1631796000000003,
+    "joints": 13,
+    "byTag": {
+     "mast": {
+      "count": 9,
+      "mass": 2.2154796
+     },
+     "decor": {
+      "count": 3,
+      "mass": 0.7776000000000002
+     },
+     "bulwark": {
+      "count": 1,
+      "mass": 0.1701
+     }
+    }
+   },
+   "masts": [
+    {
+     "h": 4.6,
+     "sections": 3
+    },
+    {
+     "h": 5.2,
+     "sections": 3
+    },
+    {
+     "h": 4,
+     "sections": 3
+    }
+   ],
+   "flagMast": 1,
+   "cannons": [
+    {
+     "local": {
+      "x": -2.3400000000000003,
+      "y": 1.053
+     },
+     "barrelRel": 2.741592653589793
+    },
+    {
+     "local": {
+      "x": -0.27,
+      "y": 1.053
+     },
+     "barrelRel": 2.741592653589793
+    }
+   ],
+   "wheel": null,
+   "menMax": 60,
+   "maxHp": 1000
+  },
+  "steamer": {
+   "type": "steamer",
+   "facing": -1,
+   "mass": 6.450969599999999,
+   "localCenter": {
+    "x": 0.016022835101253595,
+    "y": -0.3366
+   },
+   "inertia": 13.868678340982445,
+   "pointCount": 60,
+   "cellH": 0.2448,
+   "holdArea": 4.5146541176470585,
+   "hold": [
+    {
+     "x": -1.8042352941176472,
+     "y": -0.46799999999999997
+    },
+    {
+     "x": 1.8042352941176472,
+     "y": -0.46799999999999997
+    },
+    {
+     "x": 2.376,
+     "y": 0.612
+    },
+    {
+     "x": -2.376,
+     "y": 0.612
+    }
+   ],
+   "halfWidthTop": 2.52,
+   "hh": 0.612,
+   "bricks": {
+    "total": 12,
+    "mass": 1.26997632,
+    "joints": 12,
+    "byTag": {
+     "mast": {
+      "count": 9,
+      "mass": 0.92472192
+     },
+     "decor": {
+      "count": 2,
+      "mass": 0.23639039999999995
+     },
+     "bulwark": {
+      "count": 1,
+      "mass": 0.108864
+     }
+    }
+   },
+   "masts": [
+    {
+     "h": 3.4,
+     "sections": 3
+    },
+    {
+     "h": 3,
+     "sections": 3
+    },
+    {
+     "h": 2.6,
+     "sections": 3
+    }
+   ],
+   "flagMast": 0,
+   "cannons": [
+    {
+     "local": {
+      "x": -1.728,
+      "y": 0.8424
+     },
+     "barrelRel": 2.741592653589793
+    }
+   ],
+   "wheel": {
+    "local": {
+     "x": 0.216,
+     "y": 0.216
+    },
+    "r": 0.72
+   },
+   "menMax": 40,
+   "maxHp": 750
+  },
+  "flagship": {
+   "type": "flagship",
+   "facing": -1,
+   "mass": 12.443999999999999,
+   "localCenter": {
+    "x": -0.1988339762134364,
+    "y": -0.4675
+   },
+   "inertia": 42.022732487257365,
+   "pointCount": 60,
+   "cellH": 0.33999999999999997,
+   "holdArea": 8.708823529411763,
+   "hold": [
+    {
+     "x": -2.5058823529411764,
+     "y": -0.6499999999999999
+    },
+    {
+     "x": 2.5058823529411764,
+     "y": -0.6499999999999999
+    },
+    {
+     "x": 3.3,
+     "y": 0.85
+    },
+    {
+     "x": -3.3,
+     "y": 0.85
+    }
+   ],
+   "halfWidthTop": 3.5,
+   "hh": 0.85,
+   "bricks": {
+    "total": 13,
+    "mass": 4.143000000000001,
+    "joints": 13,
+    "byTag": {
+     "mast": {
+      "count": 9,
+      "mass": 2.9730000000000003
+     },
+     "decor": {
+      "count": 3,
+      "mass": 0.9600000000000001
+     },
+     "bulwark": {
+      "count": 1,
+      "mass": 0.21
+     }
+    }
+   },
+   "masts": [
+    {
+     "h": 5,
+     "sections": 3
+    },
+    {
+     "h": 5.6,
+     "sections": 3
+    },
+    {
+     "h": 4.4,
+     "sections": 3
+    }
+   ],
+   "flagMast": 1,
+   "cannons": [
+    {
+     "local": {
+      "x": -2.6,
+      "y": 1.17
+     },
+     "barrelRel": 2.741592653589793
+    },
+    {
+     "local": {
+      "x": -1.5,
+      "y": 1.17
+     },
+     "barrelRel": 2.741592653589793
+    },
+    {
+     "local": {
+      "x": 0,
+      "y": 1.17
+     },
+     "barrelRel": 2.741592653589793
+    }
+   ],
+   "wheel": null,
+   "menMax": 80,
+   "maxHp": 1350
+  },
+  "target": {
+   "type": "target",
+   "facing": -1,
+   "mass": 3.7643100000000005,
+   "localCenter": {
+    "x": 0,
+    "y": -0.25712500000000005
+   },
+   "inertia": 5.957298146439254,
+   "pointCount": 60,
+   "cellH": 0.187,
+   "holdArea": 2.634419117647059,
+   "hold": [
+    {
+     "x": -1.3782352941176472,
+     "y": -0.35750000000000004
+    },
+    {
+     "x": 1.3782352941176472,
+     "y": -0.35750000000000004
+    },
+    {
+     "x": 1.8150000000000002,
+     "y": 0.4675
+    },
+    {
+     "x": -1.8150000000000002,
+     "y": 0.4675
+    }
+   ],
+   "halfWidthTop": 1.9250000000000003,
+   "hh": 0.4675,
+   "bricks": {
+    "total": 9,
+    "mass": 1.14345,
+    "joints": 15,
+    "byTag": {
+     "shield": {
+      "count": 9,
+      "mass": 1.14345
+     }
+    }
+   },
+   "masts": [],
+   "flagMast": -1,
+   "cannons": [],
+   "wheel": null,
+   "menMax": 0,
+   "maxHp": 150
+  },
+  "aurora": {
+   "type": "aurora",
+   "facing": 1,
+   "mass": 10.079640000000001,
+   "localCenter": {
+    "x": 0.08920790742526505,
+    "y": -0.42075000000000007
+   },
+   "inertia": 42.794054203347265,
+   "pointCount": 60,
+   "cellH": 0.306,
+   "holdArea": 7.0541470588235295,
+   "hold": [
+    {
+     "x": -2.255294117647059,
+     "y": -0.585
+    },
+    {
+     "x": 2.255294117647059,
+     "y": -0.585
+    },
+    {
+     "x": 2.9699999999999998,
+     "y": 0.765
+    },
+    {
+     "x": -2.9699999999999998,
+     "y": 0.765
+    }
+   ],
+   "halfWidthTop": 3.15,
+   "hh": 0.765,
+   "bricks": {
+    "total": 12,
+    "mass": 2.9930796,
+    "joints": 12,
+    "byTag": {
+     "mast": {
+      "count": 9,
+      "mass": 2.2154796
+     },
+     "decor": {
+      "count": 3,
+      "mass": 0.7776000000000002
+     }
+    }
+   },
+   "masts": [
+    {
+     "h": 4.6,
+     "sections": 3
+    },
+    {
+     "h": 5.2,
+     "sections": 3
+    },
+    {
+     "h": 4,
+     "sections": 3
+    }
+   ],
+   "flagMast": 1,
+   "cannons": [],
+   "wheel": null,
+   "menMax": 60,
+   "maxHp": 1000
+  },
+  "dvina": {
+   "type": "dvina",
+   "facing": 1,
+   "mass": 6.450969599999999,
+   "localCenter": {
+    "x": -0.018803317261330655,
+    "y": -0.3366
+   },
+   "inertia": 17.497869665275537,
+   "pointCount": 60,
+   "cellH": 0.2448,
+   "holdArea": 4.5146541176470585,
+   "hold": [
+    {
+     "x": -1.8042352941176472,
+     "y": -0.46799999999999997
+    },
+    {
+     "x": 1.8042352941176472,
+     "y": -0.46799999999999997
+    },
+    {
+     "x": 2.376,
+     "y": 0.612
+    },
+    {
+     "x": -2.376,
+     "y": 0.612
+    }
+   ],
+   "halfWidthTop": 2.52,
+   "hh": 0.612,
+   "bricks": {
+    "total": 11,
+    "mass": 1.346056704,
+    "joints": 11,
+    "byTag": {
+     "mast": {
+      "count": 9,
+      "mass": 1.1096663039999999
+     },
+     "decor": {
+      "count": 2,
+      "mass": 0.23639039999999995
+     }
+    }
+   },
+   "masts": [
+    {
+     "h": 3.6,
+     "sections": 3
+    },
+    {
+     "h": 4,
+     "sections": 3
+    },
+    {
+     "h": 3.2,
+     "sections": 3
+    }
+   ],
+   "flagMast": 1,
+   "cannons": [],
+   "wheel": null,
+   "menMax": 30,
+   "maxHp": 600
+  }
+ },
+ "balls": {
+  "iron": {
+   "mass": 1.8158405537749005,
+   "radius": 0.17,
+   "bullet": true,
+   "filterGroupIndex": 0
+  },
+  "heavy": {
+   "mass": 3.3238050274980013,
+   "radius": 0.23,
+   "bullet": true,
+   "filterGroupIndex": 0
+  },
+  "hot": {
+   "mass": 1.8158405537749005,
+   "radius": 0.17,
+   "bullet": true,
+   "filterGroupIndex": 0
+  },
+  "bomb": {
+   "mass": 1.1309733552923256,
+   "radius": 0.2,
+   "bullet": true,
+   "filterGroupIndex": 0
+  },
+  "shard": {
+   "mass": 1,
+   "radius": 0.05,
+   "bullet": true,
+   "filterGroupIndex": -7
+  },
+  "light": {
+   "mass": 0.9047786842338604,
+   "radius": 0.12,
+   "bullet": true,
+   "filterGroupIndex": 0
+  }
+ }
+}
