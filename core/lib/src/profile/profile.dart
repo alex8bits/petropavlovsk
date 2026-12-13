@@ -227,6 +227,13 @@ class Profile {
     return (record: r, reward: reward);
   }
 
+  /// Добавочные деньги в казну (удвоение награды за просмотр рекламы — только в приложении).
+  void addTreasury(num amount) {
+    if (amount <= 0) return;
+    data['treasury'] = treasury + amount;
+    save();
+  }
+
   /// Награда за бой: `{ships, stars, newStars, total}` ([record] — запись до этого результата).
   /// Корабли — потопленные и ушедшие разбитыми, по одной цене.
   Json rewardFor(Json record, BattleResult res) {

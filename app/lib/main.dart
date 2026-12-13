@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/foundation.dart' show LicenseEntryWithLineBreaks, LicenseRegistry;
 import 'package:flutter/services.dart';
 
+import 'ads/rewarded_ads.dart';
 import 'data/asset_data.dart';
 import 'app_controller.dart';
 import 'app_shell.dart';
@@ -30,7 +31,8 @@ Future<void> main() async {
   final profile = Profile(data, storage, onWarn: debugPrint)..load();
   final settings = Settings(storage)..load();
   final audio = AudioService();
-  final controller = AppController(data: data, profile: profile, settings: settings, audio: audio);
+  final ads = YandexRewardedAds.create();
+  final controller = AppController(data: data, profile: profile, settings: settings, audio: audio, ads: ads);
   runApp(PetropavlovskApp(controller));
   audio.start(data: data, settings: settings, game: () => controller.game);
 }

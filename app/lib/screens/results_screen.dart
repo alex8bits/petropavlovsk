@@ -58,6 +58,24 @@ class ResultsScreen extends StatelessWidget {
                   ],
                 ),
               ),
+            if (c.rewardDoubled)
+              Text('Награда удвоена: ${UiText.rewardMain(r.reward['total']! as num)} за просмотр рекламы',
+                  style: IronTheme.body.copyWith(color: IronTheme.win), textAlign: TextAlign.center),
+            if (c.doubleRewardAmount > 0)
+              ValueListenableBuilder<bool>(
+                valueListenable: c.ads.ready,
+                builder: (context, ready, _) => !ready
+                    ? const SizedBox.shrink()
+                    : Padding(
+                        padding: const EdgeInsets.only(top: 10),
+                        child: Center(
+                          child: IronButton(
+                            label: 'Удвоить награду: ${UiText.rewardMain(c.doubleRewardAmount)} · реклама',
+                            onTap: c.doubleReward,
+                          ),
+                        ),
+                      ),
+              ),
             const SizedBox(height: 12),
             Wrap(
               alignment: WrapAlignment.center,

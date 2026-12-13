@@ -1,9 +1,24 @@
 ﻿# Сборка подписанного release-APK для RuStore. Windows PowerShell 5.1.
 param(
-    [string]$SymbolsRoot = "$PSScriptRoot\..\release\symbols"
+    [string]$SymbolsRoot = "$PSScriptRoot\..\release\symbols",
+    # Блок рекламы за награду из кабинета РСЯ (R-M-…); можно задать переменной среды YANDEX_REWARDED_ID.
+    [string]$AdUnitId = $env:YANDEX_REWARDED_ID,
+    # Собрать без рекламы (кнопки удвоения награды не будет).
+    [switch]$NoAds
 )
 
 $ErrorActionPreference = 'Stop'
+
+if (-not $NoAds -and -not $AdUnitId) {
+    Write-Host 'Ошибка: не задан блок рекламы. Укажите -AdUnitId R-M-... (или YANDEX_REWARDED_ID), либо -NoAds.'
+    exit 1
+}
+if ($AdUnitId -like 'demo-*') {
+    Write-Host 'Ошибка: тестовый блок рекламы в выпускную сборку не ставится.'
+    exit 1
+}
+$adDefine = @()
+if (-not $NoAds) { $adDefine = @("--dart-define=YANDEX_REWARDED_ID=$AdUnitId") }
 
 # Запуск нативной команды: stderr не должен ронять скрипт, код возврата проверяет вызывающий.
 function Invoke-Native {
@@ -149,7 +164,7 @@ New-Item -ItemType Directory -Force -Path $symbolsDir | Out-Null
 try {
     Push-Location $appDir
     try {
-        flutter build apk --release --obfuscate "--split-debug-info=$symbolsDir"
+        flutter build apk --release --obfuscate "--split-debug-info=$symbolsDir" @adDefine
         $code = $LASTEXITCODE
     } finally {
         Pop-Location

@@ -7,6 +7,7 @@ import 'dart:ui' show Size;
 
 import 'package:flutter/foundation.dart';
 
+import 'ads/rewarded_ads.dart';
 import 'audio/audio_service.dart';
 import 'battle/camera.dart';
 import 'render/scene_art.dart';
@@ -14,7 +15,8 @@ import 'render/scene_art.dart';
 enum AppScreen { menu, confirmNew, map, briefing, workshop, settings, licenses, pause, results, epilogue, battle, debug }
 
 class AppController extends ChangeNotifier {
-  AppController({required this.data, required this.profile, required this.settings, this.audio});
+  AppController({required this.data, required this.profile, required this.settings, this.audio, RewardedAds? ads})
+      : ads = ads ?? NoAds();
 
   final GameData data;
   final Profile profile;
@@ -33,6 +35,38 @@ class AppController extends ChangeNotifier {
   String? workshopSection;
   AppScreen settingsBack = AppScreen.menu;
   ResultsParams? results;
+
+  /// Реклама за награду (в тестах — [NoAds]).
+  final RewardedAds ads;
+
+  /// Награда текущих итогов уже удвоена (или идёт показ рекламы).
+  bool rewardDoubled = false;
+  bool _adShowing = false;
+
+  /// Сколько добавит удвоение: награда записанного боя; 0 — кнопки нет
+  /// (служебный бой, награды нет, уже удвоено).
+  num get doubleRewardAmount {
+    final r = results;
+    if (r == null || !r.recorded || rewardDoubled) return 0;
+    return r.reward['total']! as num;
+  }
+
+  /// Показать рекламу и, если досмотрена, удвоить награду боя.
+  Future<void> doubleReward() async {
+    final amount = doubleRewardAmount;
+    if (amount <= 0 || _adShowing) return;
+    final shown = results;
+    _adShowing = true;
+    try {
+      if (await ads.show() && identical(results, shown) && !rewardDoubled) {
+        profile.addTreasury(amount);
+        rewardDoubled = true;
+      }
+    } finally {
+      _adShowing = false;
+      notifyListeners();
+    }
+  }
 
   /// Идущий бой (жив и под паузой, и под итогами).
   Game? game;
@@ -262,6 +296,8 @@ class AppController extends ChangeNotifier {
     g.onAmmoSpent = profile.spendAmmo;
     g.onEnd = (r) {
       results = ResultsParams.record(data, profile, level, r);
+      rewardDoubled = false;
+      ads.preload();
       _go(AppScreen.results);
     };
     game = g;

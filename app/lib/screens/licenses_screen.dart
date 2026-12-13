@@ -33,6 +33,7 @@ const _code = <(String, String, String)>[
   ('flutter_soloud 5.5.2', 'MIT', 'Copyright (c) 2024 The flutter_soloud Authors'),
   ('SoLoud', 'zlib/libpng', 'Jari Komppa'),
   ('shared_preferences', 'BSD', 'The Flutter Authors'),
+  ('yandex_mobileads 8.7.0', 'Apache 2.0; SDK — лицензионное соглашение Яндекса', 'ООО «Яндекс»'),
 ];
 
 class LicensesScreen extends StatelessWidget {

@@ -27,6 +27,9 @@ class ResultsParams {
   /// Последний бой кампании выигран.
   final bool finished;
 
+  /// Результат записан в профиль (награда в казне); `false` — служебный бой.
+  final bool recorded;
+
   const ResultsParams({
     required this.level,
     required this.res,
@@ -34,6 +37,7 @@ class ResultsParams {
     required this.reward,
     required this.unlocked,
     required this.finished,
+    this.recorded = false,
   });
 
   /// Записывает результат в профиль и считает, что открылось (как `Game.onEnd` в js/app.js).
@@ -49,6 +53,7 @@ class ResultsParams {
       reward: r.reward,
       unlocked: unlocked,
       finished: res.win && next == null,
+      recorded: true,
     );
   }
 
