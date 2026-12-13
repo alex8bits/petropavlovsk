@@ -1,7 +1,7 @@
 # Петропавловск — Flutter (Android)
 
 Перенос браузерной игры «Петропавловск» (оборона берега 1854 года) на Flutter для Android.
-Эталон поведения и баланса — веб-версия в `E:\web\projects\game`.
+Эталон поведения и баланса — веб-версия в корне этого репозитория (папка `flutter/` — порт).
 Правила работы, сверка решений с вебом и отличия порта — [CLAUDE.md](CLAUDE.md).
 
 ## Структура
@@ -20,14 +20,14 @@ cd core && dart test          # тесты ядра
 cd core && dart run bin/probe.dart
 cd app && flutter run         # запуск на Android
 
-# из корня веб-репо (E:\web\projects\game), после правки данных или баланса:
+# из корня репозитория (веб), после правки данных или баланса:
 node tools/export-data.js        # → core/assets/data
 node tools/export-reference.js   # → core/test/reference
 
 # выпускная сборка (этап 7): обфусцированный общий APK, подписанный ключом из app/android/key.properties,
 # APK и символы — в release/ (в git не попадает); подробно — docs/release.md
 tool/build_release.ps1
-# из корня Flutter-репо: docs/icon-concepts/1-v2.png → иконки Android, заставка и docs/store/icon-512.png
+# из папки flutter/: docs/icon-concepts/1-v2.png → иконки Android, заставка и docs/store/icon-512.png
 powershell -NoProfile -ExecutionPolicy Bypass -File tool/export_icons.ps1
 ```
 
@@ -79,7 +79,7 @@ dart run bin/mechanics.dart --seeds 20 --compare test/reference/mechanics_web.js
 dart run tool/compare_bot.dart --web <web.json[,…]> --dart <dart.json[,…]> [--md]
 ```
 
-Обновление эталонов веба — из корня веб-репо (`E:\web\projects\game`); нужен planck 1.0.0 в
+Обновление эталонов веба — из корня репозитория; нужен planck 1.0.0 в
 `tools/.cache/planck.min.js` (или путь в `PLANCK_JS`; при отсутствии файл скачивается с jsdelivr):
 
 ```
@@ -97,7 +97,7 @@ node tools/bot-node.js --profile zero --runs 4 --passive
 ## Бой на телефоне (этап 3)
 
 Бой с простой графикой: сцена (`CustomPainter`), панель и кнопки — виджеты в `Stack`, без Flame
-(отступление от плана, решение пользователя; дизайн — `.claude/thoughts/design/` веб-репо). Логика боя — та же, что в `core/`.
+(отступление от плана, решение пользователя; дизайн — `.claude/thoughts/design/` в корне репозитория (локально, не в git)). Логика боя — та же, что в `core/`.
 
 Запуск (из корня порта):
 
@@ -169,7 +169,7 @@ cd app && flutter test
 Картинки и эталон текстов:
 
 - `app/assets/ui/` — `map_base.png` (основа карты), `title_plate.png` (доска-заголовок), `grain.png` (зерно «Чугуна»).
-  Снимаются из веба: `node tools/export-ui-art.js` в корне веб-репо (headless Edge или Chrome, нужен интернет для шрифтов).
+  Снимаются из веба: `node tools/export-ui-art.js` в корне репозитория (headless Edge или Chrome, нужен интернет для шрифтов).
   Перезапускать после правки карты, доски или зерна;
 - `core/test/reference/screens.json` — тексты экранов из веба: `node tools/export-reference.js` (там же). Тесты
   `core/test/screens/` сверяют с ним `UiText`, склонения и виды.
@@ -219,7 +219,7 @@ cd app && flutter test
 
 Эталоны и снимки:
 
-- `app/test/reference/art/` — эталоны веба для тестов рисунка: `node tools/export-art-reference.js` в корне веб-репо;
+- `app/test/reference/art/` — эталоны веба для тестов рисунка: `node tools/export-art-reference.js` в корне репозитория;
 - `app/test/web_shots/` — снимки боёв веба для сравнения глазами: `node tools/export-battle-shots.js`
   (флаги `--ids`, `--size`, `--dpr`, `--steps`, `--seed`);
 - снимки порта в PNG — `flutter test test/snapshots_test.dart test/snapshots_map_test.dart --dart-define=SNAPSHOTS=true
@@ -247,7 +247,7 @@ cd app && flutter test
 в `app` — нужен компилятор C++ (Visual Studio Build Tools с «Desktop development with C++»).
 
 Ассеты `app/assets/sounds/` (OGG и `manifest.json`) — выгрузка из веба, руками не править:
-`node tools/export-sfx.js` в корне веб-репо (`E:\web\projects\game`; флаги `--out`, `--only`, `--seed`, `--hashes`).
+`node tools/export-sfx.js` в корне репозитория (флаги `--out`, `--only`, `--seed`, `--hashes`).
 Скрипт рисует звуки в headless Edge/Chrome тем же кодом `Sound`, режет записи и кодирует OGG переносным ffmpeg
 (`tools/.cache/ffmpeg`, проверка SHA-256; путь можно задать переменной `FFMPEG`). Перезапускать после правки
 `js/audio.js` или `sounds/`. Константы панорамы и прибоя выписаны в инструменте вручную — при правке игры сверять.

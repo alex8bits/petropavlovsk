@@ -235,7 +235,7 @@ Dart быстрее Node с planck примерно в 13 раз (веб max ×1
 
 ## Воспроизведение
 
-Из корня workspace `E:\web\projects\petropavlovsk_flutter`:
+Из папки `flutter/` (тогда — корень отдельного репозитория `petropavlovsk_flutter`):
 
 ```bash
 dart run core:bot --campaign --profile max  --runs 4 --out core/build/bot/bot_dart_max.json
@@ -249,8 +249,8 @@ dart run core:bot --campaign --profile zero --runs 4 --seed 4001 --out core/buil
 Веб, прогоны 5–8 (из корня веб-репозитория; эталоны в `reference` не трогаются):
 
 ```bash
-node tools/bot-node.js --profile max  --runs 4 --seed 4001 --ids steamer,battery-7 --out ../petropavlovsk_flutter/core/build/bot/bot_web_max_x.json
-node tools/bot-node.js --profile zero --runs 4 --seed 4001 --ids steamer,isthmus-feint,aurora-defence,second-feint,fog-krasny-yar --out ../petropavlovsk_flutter/core/build/bot/bot_web_zero_x.json
+node tools/bot-node.js --profile max  --runs 4 --seed 4001 --ids steamer,battery-7 --out flutter/core/build/bot/bot_web_max_x.json
+node tools/bot-node.js --profile zero --runs 4 --seed 4001 --ids steamer,isthmus-feint,aurora-defence,second-feint,fog-krasny-yar --out flutter/core/build/bot/bot_web_zero_x.json
 ```
 
 Сравнение (из `core/`; несколько файлов через запятую сливаются, `--md` — таблица для отчёта):

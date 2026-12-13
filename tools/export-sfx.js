@@ -11,7 +11,7 @@
 // нет файла — скачивается переносная сборка gyan.dev «release essentials» (Windows x64, есть libvorbis; качает curl) вместе с её
 // SHA-256 (https://www.gyan.dev/ffmpeg/builds/ffmpeg-release-essentials.zip и .zip.sha256), сумма сверяется.
 // Если порт 8080 свободен — запускает server.js дочерним процессом и гасит его в конце; если занят — использует его.
-// Нужен интернет: planck (игра), первое скачивание ffmpeg. По умолчанию outDir — ../petropavlovsk_flutter/app/assets/sounds.
+// Нужен интернет: planck (игра), первое скачивание ffmpeg. По умолчанию outDir — flutter/app/assets/sounds.
 
 const fs = require('fs');
 const os = require('os');
@@ -47,7 +47,7 @@ const SYNTH_GAIN = {
 };
 
 function parseArgs(argv) {
-  const opt = { out: path.resolve(ROOT, '..', 'petropavlovsk_flutter', 'app', 'assets', 'sounds'), only: '', seed: 1, hashes: false };
+  const opt = { out: path.resolve(ROOT, 'flutter', 'app', 'assets', 'sounds'), only: '', seed: 1, hashes: false };
   for (let i = 2; i < argv.length; i++) {
     if (argv[i] === '--hashes') { opt.hashes = true; continue; }
     const key = KEYS[argv[i]];

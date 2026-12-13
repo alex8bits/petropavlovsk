@@ -1,13 +1,13 @@
 // Эталонные ответы JS для Dart-тестов Flutter-порта: прогоняет настоящие функции игры на фиксированных входах
 // и пишет пары «вход → ответ» в JSON (buildconfig, workshop, profile, ballistics).
-// Запуск: node tools/export-reference.js [outDir]; по умолчанию — ../../petropavlovsk_flutter/core/test/reference.
+// Запуск: node tools/export-reference.js [outDir]; по умолчанию — flutter/core/test/reference.
 // Без Math.random: сетки и «случайные» входы — из детерминированного LCG. Игра грузится через tools/node-env.js.
 
 const fs = require('fs');
 const path = require('path');
 const { loadGame } = require('./node-env');
 
-const outDir = path.resolve(process.argv[2] || path.join(__dirname, '../../petropavlovsk_flutter/core/test/reference'));
+const outDir = path.resolve(process.argv[2] || path.join(__dirname, '../flutter/core/test/reference'));
 const { run, ctx, root } = loadGame();
 
 // js/screens.js грузим целиком (функции, MapGeo, TITLE_PLATE — DOM при загрузке не трогают): из него нужны plural и экраны

@@ -1,6 +1,6 @@
 // Выгрузка данных игры для Flutter-порта: BASE_CFG, батареи, уровни, главы и эпилог, мастерская → JSON.
 // Запуск из корня веб-репо: node tools/export-data.js [outDir]
-// По умолчанию outDir — ../petropavlovsk_flutter/core/assets/data. Функции из данных (шаги обучения,
+// По умолчанию outDir — flutter/core/assets/data. Функции из данных (шаги обучения,
 // улучшения value/apply) пишутся маркером {"$fn": id, "src": текст}; Infinity у stars.powder уровней — null.
 
 const fs = require('fs');
@@ -45,7 +45,7 @@ function gitOut(cmd, root) {
 }
 
 function main() {
-  const defaultOut = path.resolve(__dirname, '../../petropavlovsk_flutter/core/assets/data');
+  const defaultOut = path.resolve(__dirname, '../flutter/core/assets/data');
   const outDir = process.argv[2] ? path.resolve(process.argv[2]) : defaultOut;
   fs.mkdirSync(outDir, { recursive: true });
 

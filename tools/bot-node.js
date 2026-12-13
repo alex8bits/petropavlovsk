@@ -1,7 +1,7 @@
 // Веб-бот в Node: настоящая физика planck, прогон кампании по зерну, эталон исходов для Dart-порта.
 // Запуск: node tools/bot-node.js --profile zero|max --runs 4 [--passive] [--ids a,b] [--seed 1] [--out <file>]
 // Каждый прогон — новый контекст (loadGame с physics), зерно = seed + runIndex·1000 + levelIndex (levelIndex — индекс боя в Levels.list).
-// Файл пишется после каждого боя; по умолчанию — ../petropavlovsk_flutter/core/test/reference/bot_web_<profile>[_passive].json.
+// Файл пишется после каждого боя; по умолчанию — flutter/core/test/reference/bot_web_<profile>[_passive].json.
 
 const fs = require('fs');
 const path = require('path');
@@ -15,7 +15,7 @@ const runs = Number(opt('runs', 4));
 const passive = args.includes('--passive');
 const ids = opt('ids', null) ? opt('ids').split(',') : null;
 const seedBase = Number(opt('seed', 1));
-const out = path.resolve(opt('out', path.join(__dirname, `../../petropavlovsk_flutter/core/test/reference/bot_web_${profile}${passive ? '_passive' : ''}.json`)));
+const out = path.resolve(opt('out', path.join(__dirname, `../flutter/core/test/reference/bot_web_${profile}${passive ? '_passive' : ''}.json`)));
 
 let webCommit = 'unknown';
 try { webCommit = execSync('git rev-parse --short HEAD', { cwd: path.resolve(__dirname, '..'), encoding: 'utf8' }).trim(); } catch (e) { /* не git */ }

@@ -26,7 +26,7 @@ const args = process.argv.slice(2);
 const opt = (name, def) => { const i = args.indexOf(`--${name}`); return i < 0 ? def : args[i + 1]; };
 const only = opt('only', null) ? opt('only').split(',') : null;
 const seeds = Number(opt('seeds', 20));
-const out = path.resolve(opt('out', path.join(__dirname, '../../petropavlovsk_flutter/core/test/reference/mechanics_web.json')));
+const out = path.resolve(opt('out', path.join(__dirname, '../flutter/core/test/reference/mechanics_web.json')));
 
 // Сцена: контекст игры, бой, корабль (если нужен)
 function scene(seed, S, { ship = true, shipX, stopX } = {}) {

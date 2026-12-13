@@ -1,13 +1,13 @@
 // Эталоны рисунка для Flutter-порта (этап 5): шум и попиксельные заготовки веба (js/render.js, js/ground.js).
 // Пишет noise, sky, caustics, sprites, ground, seabed (.json) — значения шума и выборки пикселей, числа как есть.
-// Запуск: node tools/export-art-reference.js [outDir]; по умолчанию — ../../petropavlovsk_flutter/app/test/reference/art.
+// Запуск: node tools/export-art-reference.js [outDir]; по умолчанию — flutter/app/test/reference/art.
 // Канвас — заглушка: createImageData/putImageData хранят картинку в canvas._img; Render.init не вызывается.
 
 const fs = require('fs');
 const path = require('path');
 const { loadGame } = require('./node-env');
 
-const outDir = path.resolve(process.argv[2] || path.join(__dirname, '../../petropavlovsk_flutter/app/test/reference/art'));
+const outDir = path.resolve(process.argv[2] || path.join(__dirname, '../flutter/app/test/reference/art'));
 const { run, root } = loadGame();
 
 run(`

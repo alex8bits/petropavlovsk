@@ -6,7 +6,7 @@
 // --ids — номера боёв (1-based, они же NN в имени) или id уровней. Игра не меняется: всё делается из кода страницы.
 // Если порт 8080 свободен — запускает server.js дочерним процессом и гасит его в конце; если занят — использует его.
 // Нужен интернет: planck и шрифты грузятся с CDN.
-// По умолчанию outDir — ../petropavlovsk_flutter/app/test/web_shots.
+// По умолчанию outDir — flutter/app/test/web_shots.
 
 const fs = require('fs');
 const os = require('os');
@@ -25,7 +25,7 @@ const KEYS = { '--out': 'out', '--steps': 'steps', '--size': 'size', '--dpr': 'd
 
 function parseArgs(argv) {
   const opt = {
-    out: path.resolve(ROOT, '..', 'petropavlovsk_flutter', 'app', 'test', 'web_shots'),
+    out: path.resolve(ROOT, 'flutter', 'app', 'test', 'web_shots'),
     steps: 240, size: '844x390', dpr: 2, ids: '1,5,7,10,12', seed: 1,
   };
   for (let i = 2; i < argv.length; i += 2) {

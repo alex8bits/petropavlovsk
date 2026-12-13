@@ -1,7 +1,7 @@
 // Выгрузка картинок интерфейса для Flutter-порта: неизменная часть карты-лоции (MapGeo.base(), без рамки и точек
 // батарей), памятная доска заголовка меню (TITLE_PLATE) и плитка зерна отливки (--grain) → PNG ×3 (прозрачный фон).
 // Запуск из корня веб-репо: node tools/export-ui-art.js [outDir]
-// По умолчанию outDir — ../petropavlovsk_flutter/app/assets/ui (map_base.png 1800×1200, title_plate.png 1200×600, grain.png 540×540).
+// По умолчанию outDir — flutter/app/assets/ui (map_base.png 1800×1200, title_plate.png 1200×600, grain.png 540×540).
 // Снимает headless Edge (или Chrome). Нужен интернет: шрифты (Old Standard TT, PT Serif, Playfair Display SC) — с Google Fonts.
 
 const fs = require('fs');
@@ -12,7 +12,7 @@ const { spawnSync } = require('child_process');
 const { loadGame } = require('./node-env.js');
 
 const ROOT = path.resolve(__dirname, '..');
-const OUT_DIR = path.resolve(process.argv[2] || path.join(ROOT, '..', 'petropavlovsk_flutter', 'app', 'assets', 'ui'));
+const OUT_DIR = path.resolve(process.argv[2] || path.join(ROOT, 'flutter', 'app', 'assets', 'ui'));
 const SCALE = 3;
 const FONTS = 'https://fonts.googleapis.com/css2?family=Old+Standard+TT:ital,wght@0,400;0,700;1,400&family=PT+Serif:ital,wght@0,400;0,700;1,400&family=Playfair+Display+SC:wght@900&display=swap';
 const BROWSERS = [

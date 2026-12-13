@@ -1,9 +1,9 @@
 // Выгрузка иконки и заставки Android-приложения для Flutter-порта из tools/app-icon.svg (вариант C «Медальон»,
 // слои <g id="bg"> и <g id="fg">): mipmap ic_launcher (оба слоя, центр 72 из 108, скруглённый квадрат), ic_launcher_foreground
 // и ic_launcher_background (адаптивная иконка, полный холст 108), drawable splash_icon (только fg) → PNG в res/ порта;
-// иконка магазина — ../petropavlovsk_flutter/docs/store/icon-512.png (512 px, квадрат без скругления).
+// иконка магазина — flutter/docs/store/icon-512.png (512 px, квадрат без скругления).
 // Запуск из корня веб-репо: node tools/export-app-icon.js [resDir]
-// По умолчанию resDir — ../petropavlovsk_flutter/app/android/app/src/main/res. Снимает headless Edge (или Chrome), интернет не нужен.
+// По умолчанию resDir — flutter/app/android/app/src/main/res. Снимает headless Edge (или Chrome), интернет не нужен.
 // Превью вариантов — tools/icon-previews/. Перезапускать после правки tools/app-icon.svg.
 
 const fs = require('fs');
@@ -12,8 +12,8 @@ const path = require('path');
 const { spawnSync } = require('child_process');
 
 const ROOT = path.resolve(__dirname, '..');
-const RES_DIR = path.resolve(process.argv[2] || path.join(ROOT, '..', 'petropavlovsk_flutter', 'app', 'android', 'app', 'src', 'main', 'res'));
-const STORE_ICON = path.resolve(ROOT, '..', 'petropavlovsk_flutter', 'docs', 'store', 'icon-512.png');
+const RES_DIR = path.resolve(process.argv[2] || path.join(ROOT, 'flutter', 'app', 'android', 'app', 'src', 'main', 'res'));
+const STORE_ICON = path.resolve(ROOT, 'flutter', 'docs', 'store', 'icon-512.png');
 const BROWSERS = [
   'C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe',
   'C:\\Program Files\\Microsoft\\Edge\\Application\\msedge.exe',
