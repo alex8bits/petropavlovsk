@@ -2,6 +2,7 @@ import 'package:core/core.dart';
 import 'package:flutter/widgets.dart';
 
 import '../app_controller.dart';
+import '../data/touch_text.dart';
 import '../ui/iron/iron.dart';
 
 /// Брифинг боя: справка, состав эскадры, поддержка, условия звёзд (`Screens.briefing` веба).
@@ -40,8 +41,8 @@ class _BriefingScreenState extends State<BriefingScreen> {
           children: [
             Text(v.sub, style: IronTheme.sub),
             Text(v.title, style: compact ? IronTheme.h2.copyWith(fontSize: 22) : IronTheme.h2),
-            if (v.history.isNotEmpty) HistoryBlock(v.history),
-            if (v.briefing != null) Text(v.briefing!, style: IronTheme.body),
+            if (v.history.isNotEmpty) HistoryBlock([for (final p in v.history) touchText(p)]),
+            if (v.briefing != null) Text(touchText(v.briefing!), style: IronTheme.body),
             DefList([for (final r in v.rows) _row(r)]),
             for (final cond in v.conds)
               Padding(

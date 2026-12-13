@@ -6,6 +6,8 @@ library;
 import 'package:core/core.dart';
 import 'package:flutter/foundation.dart';
 
+import '../data/touch_text.dart';
+
 /// Состояние кнопки «Огонь!».
 enum FireState { ready, reloading, repair, noPowder, ended }
 
@@ -184,7 +186,7 @@ class HudState {
                 ),
             ]
           : const [],
-      hintText: hint?.text,
+      hintText: hint == null ? null : touchText(hint.text),
       hintN: hint?.n ?? 0,
       hintTotal: hint?.total ?? 0,
       hintFocus: hint?.focus,
