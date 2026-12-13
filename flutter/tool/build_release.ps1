@@ -164,6 +164,8 @@ New-Item -ItemType Directory -Force -Path $symbolsDir | Out-Null
 try {
     Push-Location $appDir
     try {
+        # Без очистки Flutter может взять готовый код из прошлой сборки и не записать символы (*.symbols).
+        flutter clean | Out-Host
         flutter build apk --release --obfuscate "--split-debug-info=$symbolsDir" @adDefine
         $code = $LASTEXITCODE
     } finally {
